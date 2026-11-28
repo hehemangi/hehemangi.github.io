@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Hemangi Ganatra — graphic design portfolio, styled as a hand-made project folder called Proof of Work.">
-<title>Hemangi Ganatra Portfolio</title>
+<meta name="description" content="Packaging, brands, ads and writing by Hemangi Ganatra, a graphic designer in Mumbai.">
+<title>Hemangi Ganatra, graphic designer</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -93,7 +93,7 @@ p{margin:0} h1,h2,h3,h4{margin:0;font-weight:400;text-wrap:balance} ul,ol{list-s
 .kraft{background:url(binder/cover.webp) center/100% 100% no-repeat}
 .board{position:absolute;top:-14px;height:calc(100% + 28px);filter:drop-shadow(0 22px 22px rgba(0,0,0,.55))}
 .board-r{left:calc(50% + 4px);width:calc(var(--pw) + 22px)}
-.board-r .fin{position:absolute;right:calc(var(--u)*7);bottom:calc(var(--u)*6);text-align:right;color:#2a1d0e;opacity:0;transition:opacity .6s .3s}
+.board-r .fin{position:absolute;right:calc(var(--u)*7);bottom:calc(var(--u)*6);text-align:right;color:#fff4dc;opacity:0;transition:opacity .6s .3s}
 .binder.at-end .board-r .fin{opacity:1}
 .spine{position:absolute;top:-14px;bottom:-14px;left:calc(50% - 4px);width:8px;background:linear-gradient(rgba(70,34,6,.45),rgba(70,34,6,.45)),var(--kraft-d) url(binder/cover.webp) center/cover}
 /* .rings itself must NOT get a z-index — that would trap its children in their own stacking
@@ -153,7 +153,7 @@ p{margin:0} h1,h2,h3,h4{margin:0;font-weight:400;text-wrap:balance} ul,ol{list-s
 .tab[data-sec="chef"],.tab-back[data-sec="chef"]{--tc:#f6e79a}
 .tab[data-sec="mains"],.tab-back[data-sec="mains"]{--tc:#f7b8c9}
 .tab[data-sec="wear-your-stage"],.tab-back[data-sec="wear-your-stage"]{--tc:#66b1e6}
-.tab[data-sec="oak-and-awe"],.tab-back[data-sec="oak-and-awe"]{--tc:#c4e6a6}
+.tab[data-sec="drop-the-label"],.tab-back[data-sec="drop-the-label"]{--tc:#c4e6a6}
 .tab[data-sec="say-hi"],.tab-back[data-sec="say-hi"]{--tc:#d7c9f2}
 
 /* ---- PROJECT COLLAGE PAGES ----
@@ -265,6 +265,89 @@ p{margin:0} h1,h2,h3,h4{margin:0;font-weight:400;text-wrap:balance} ul,ol{list-s
 .collage .kcard.lined::after{content:"";position:absolute;inset:calc(var(--u)*-.4) calc(var(--u)*-.2);z-index:-1;pointer-events:none;
   background:repeating-linear-gradient(transparent 0 calc(var(--u)*4.4 - 1px),rgba(70,110,170,.2) calc(var(--u)*4.4 - 1px) calc(var(--u)*4.4)) 0 calc(var(--u)*1.6)}
 .collage .strip{border:2.5px solid #2a1a0a;border-radius:8px 6px 9px 5px;background:#3a302a;filter:drop-shadow(3px 5px 0 rgba(30,14,6,.26));box-shadow:none}.collage .strip i{border-radius:3px;border:1.5px solid #1a120a}
+/* ---- every inside page shares that paper system (dividers, notes, say hi, colophon too) ----
+   The skins are sliced at 120/140px so the painted highlights and the note's curl stay whole inside
+   their corners. border-image-width is wider than the border, so this costs no layout space. */
+.page.collage{background:none!important;border:1px solid transparent;border-image:url(binder/paint-kraft.webp) 120 fill / calc(var(--u)*7) stretch}
+.page.collage.l,.page.collage.r{padding:calc(var(--u)*7) calc(var(--u)*5) calc(var(--u)*6.5)}
+/* page-turn shading follows the painted outline, not the square box */
+.page.collage::after{-webkit-mask:url(binder/paint-kraft.webp) center/100% 100% no-repeat;mask:url(binder/paint-kraft.webp) center/100% 100% no-repeat}
+/* doodles sit in the kraft margin, clear of the rim and the highlights */
+.page.collage::before{background:
+  var(--heart) 72% 3.6%/calc(var(--u)*1.7) no-repeat,var(--heart) 94.5% 18%/calc(var(--u)*1.6) no-repeat,
+  var(--star) 5.5% 52%/calc(var(--u)*1.7) no-repeat,var(--heart) 94.5% 63%/calc(var(--u)*1.7) no-repeat,
+  var(--star) 62% 96.4%/calc(var(--u)*1.8) no-repeat,var(--heart) 46% 96.4%/calc(var(--u)*1.5) no-repeat}
+.collage.l > .rh{left:calc(var(--u)*17);top:calc(var(--u)*3.4)}
+.collage.l > .folio{left:calc(var(--u)*10);bottom:calc(var(--u)*2.6)}
+.collage.r > .folio{right:calc(var(--u)*10);bottom:calc(var(--u)*2.6)}
+.collage .kcard,.collage .sheet,.collage .scrap{border-image-slice:120 fill;border-image-width:calc(var(--u)*6)}
+.collage .polaroid,.collage .step.sticker{border-image-slice:120 fill;border-image-width:calc(var(--u)*4.2)}
+.collage .sticky{border-image-slice:140 fill;border-image-width:calc(var(--u)*7)}
+/* the clip grips the card's edge and stops above the first line of text */
+.collage .pclip{top:calc(var(--u)*-5.4);width:calc(var(--u)*2.4);height:calc(var(--u)*6.6)}
+
+/* dividers: just the handwritten title on the same painted paper as the other sheets
+   (the doodle art was removed on request). */
+.collage .divider-sheet{justify-content:center;align-items:center;gap:calc(var(--u)*4);padding:calc(var(--u)*4)}
+.collage .divider-sheet::before,.collage .divider-sheet::after{display:none}
+.collage .divider-sheet svg{width:38%;color:#4a2c12}
+.collage .divider-sheet .dtitle{align-self:center;text-align:center;font-size:calc(var(--u)*7.4);line-height:1;color:#2c1a0c;padding:0 .12em;
+  background:linear-gradient(transparent 55%,var(--yellow) 55% 92%,transparent 92%)}
+
+/* labels printed on a sheet are ink, not the cream used on kraft */
+.page.collage .sheet .rh{color:#4a2c12;opacity:.75}
+/* four tees must share the height on short screens */
+.collage .tee-grid{grid-template-rows:minmax(0,1fr) minmax(0,1fr)}
+.collage .tee-grid .polaroid{min-height:0}
+/* Drop the Label: brief card with a sticker beside the title, then the labels as cut-outs and the posts */
+.dtl-brief{gap:calc(var(--u)*1.6)}
+.dtl-head{display:grid;grid-template-columns:1fr auto;align-items:center;gap:calc(var(--u)*1.2)}
+.collage .dtl-sticker{width:calc(var(--u)*11);margin:0 calc(var(--u)*.4) 0 0}
+.collage .dtl-sticker .ph{aspect-ratio:1;flex:none}
+.dtl-sheet{gap:calc(var(--u)*1.4)}
+.label-grid{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:minmax(0,1fr) minmax(0,1fr);gap:calc(var(--u)*.8) calc(var(--u)*1.6);padding:0 calc(var(--u)*1)}
+.label-grid img{width:100%;height:100%;min-height:0;object-fit:contain;transform:rotate(var(--rot,0deg));filter:drop-shadow(2px 4px 0 rgba(30,14,6,.25))}
+/* photo frames that take the shape of their photo: nothing is cropped and there are no letterbox bars.
+   Each .fit-cell is a size container; the picture is capped to the cell minus the frame and caption. */
+.fit-cell{container-type:size;min-width:0;min-height:0;display:grid;place-items:center}
+.collage .fit-cell .polaroid{display:flex;flex-direction:column;width:max-content;max-width:100%;min-height:0}
+.collage .fit-cell .ph{flex:none;aspect-ratio:auto;min-height:0;display:block;background:none}
+.collage .fit-cell .ph img{display:block;width:auto;height:auto;max-width:calc(100cqw - var(--u)*5.6);max-height:calc(100cqh - var(--u)*11);object-fit:contain;transform:none}
+.collage .fit-cell figcaption{width:0;min-width:100%}
+.fit-stack{flex:1;min-height:0;display:grid;grid-template-rows:minmax(0,1fr) minmax(0,1fr);gap:calc(var(--u)*1.4)}
+/* Wear Your Stage extras: neck label across the top, caps and hats below */
+.wys-extras{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:minmax(0,1.25fr) minmax(0,1fr);gap:calc(var(--u)*1.6) calc(var(--u)*1.4);padding-top:calc(var(--u)*1.4)}
+.wys-extras .fit-cell:first-child{grid-column:1/-1}
+.collage .wys-extras + .scribble{margin-top:calc(var(--u)*1.2)}
+/* the two bottles side by side, as tall slim frames */
+.dtl-body{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:calc(var(--u)*1.4)}
+.dtl-text{display:flex;flex-direction:column;gap:calc(var(--u)*2.2)}
+.dtl-pair{min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*.4)}
+.collage .dtl-pair .polaroid{border-width:calc(var(--u)*1.1);border-image-width:calc(var(--u)*1.1);padding:calc(var(--u)*.3) calc(var(--u)*.3) 0}
+.collage .dtl-pair .ph img{max-width:calc(100cqw - var(--u)*3.4);max-height:calc(100cqh - var(--u)*7.5)}
+.collage .dtl-pair figcaption{padding:calc(var(--u)*.6) 0 calc(var(--u)*.8)}
+/* labels: the coasters carry their own shadow */
+.collage .label-grid{padding:calc(var(--u)*2) calc(var(--u)*1) calc(var(--u)*1);gap:calc(var(--u)*2.4) calc(var(--u)*2)}
+.label-grid img{filter:none}
+/* launch posts: full posts with their own shadow, two on top and one below */
+.post-grid{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:minmax(0,1fr) minmax(0,1fr);gap:calc(var(--u)*2.4) calc(var(--u)*2);align-items:center;justify-items:center}
+.post-grid img{display:block;width:100%;height:100%;min-height:0;object-fit:contain;transform:rotate(var(--rot,0deg))}
+.post-grid img:nth-child(3){grid-column:1/-1;width:calc(50% - var(--u)*1)}
+/* phones: one-line title, smaller sticker and captions so the before/after photos keep their room */
+@media not all and (min-width:900px) and (min-height:560px){ #dtl-h{font-size:34px!important;line-height:1} .collage .dtl-sticker{width:64px} .dtl-brief{gap:10px} .dtl-brief .brief-block p{font-size:14px;line-height:1.35} .collage .dtl-pair figcaption{font-size:13px;padding:5px 2px 7px} }
+
+/* notes, say hi, colophon */
+.kcard.notes-card,.kcard.hi-card{gap:calc(var(--u)*2.2)}
+.kcard.lined .ruled{background-image:none}
+.kcard.hi-card .stepbox{border:calc(var(--u)*2.2) solid transparent;padding:calc(var(--u)*.8) calc(var(--u)*1.4);
+  border-image:url(binder/paint-note.webp) 140 fill / calc(var(--u)*7) stretch;filter:drop-shadow(3px 5px 0 rgba(30,14,6,.26))}
+.sheet.colophon-sheet{justify-content:space-between;padding-top:calc(var(--u)*6)}
+.collage .go{border:2.5px solid #4a2c12;border-radius:12px 9px 13px 8px}
+@media not all and (min-width:900px) and (min-height:560px){
+  .page.collage.divider-page{min-height:135vw}
+  .collage .divider-sheet .dtitle{font-size:min(9.5vw,50px)} .collage .divider-sheet .dtitle.long{font-size:min(7.2vw,38px)}
+}
+
 
 .leaf{position:absolute;top:0;left:calc(50% + var(--gap) / 2);width:var(--pw);height:100%;transform-origin:calc(var(--gap) / -2) 50%;transform-style:preserve-3d;
   transition:transform .95s cubic-bezier(.645,.045,.355,1);cursor:pointer}
@@ -333,6 +416,9 @@ p{margin:0} h1,h2,h3,h4{margin:0;font-weight:400;text-wrap:balance} ul,ol{list-s
 .cover-title img{display:block;width:100%;height:auto}
 .exlibris{position:relative;padding:calc(var(--u)*3) calc(var(--u)*4);transform:rotate(-1.6deg);gap:calc(var(--u)*1.6)}
 .exlibris-stamp{position:absolute;top:calc(var(--u)*-2.2);left:calc(var(--u)*-3);background:var(--ink);color:var(--paper);padding:5px 11px;transform:rotate(5deg);box-shadow:2px 2px 0 rgba(0,0,0,.25)}
+/* the longer stamp line sits in the flow above the name so it never covers it */
+.exlibris .exlibris-stamp{position:relative;top:auto;left:auto;align-self:center;text-align:center;margin-top:calc(var(--u)*-5.2);transform:rotate(-2deg);line-height:1.2}
+.collage .divider-sheet .dtitle.long{font-size:calc(var(--u)*5.4)}
 
 /* divider pages */
 .divider{justify-content:space-between}
@@ -543,6 +629,35 @@ dl.cred dd{margin:0;font-size:calc(var(--u)*2.2)}
 .back-note:hover,.back-note:focus-visible{transform:rotate(-1deg) scale(1.05)}
 .back-note svg{width:22px;height:16px;flex:none}
 .about-ov .back-note{position:absolute}
+
+/* the About card and both "Back to desk" notes use the same painted paper as the folder pages */
+.about-card{background:none;border:22px solid transparent;border-radius:0;border-image:url(binder/paint-card.webp) 120 fill / 54px stretch;
+  box-shadow:none;filter:drop-shadow(6px 9px 0 rgba(20,8,2,.3));padding:clamp(10px,2vw,26px)}
+.about-card:focus{outline:none}
+.about-card .ab-photo{width:min(100%,46vh);justify-self:center;padding:2px 2px 0;background:none;border:13px solid transparent;
+  border-image:url(binder/paint-card.webp) 120 fill / 30px stretch;box-shadow:none;filter:drop-shadow(3px 5px 0 rgba(30,14,6,.26))}
+.about-card .ab-photo img{border:2px solid #4a2c12;border-radius:4px}
+.about-card .ab-note{font-size:clamp(14px,min(1.35vw,2.2vh),18px)}
+.about-card .ab-note h2{font-size:clamp(32px,min(4vw,6.4vh),54px);margin-bottom:2px;text-wrap:balance}
+.about-card .ab-note .hl{padding:0 .1em}
+.ab-where{display:grid;grid-template-columns:auto 1fr;gap:2px 16px;margin:2px 0 0;padding-top:9px;border-top:2px dashed rgba(74,44,18,.3);font-size:15px;line-height:1.35}
+.ab-where dt{color:#4a2c12}
+.ab-where dd{margin:0;opacity:.75}
+.back-note{padding:4px 9px 3px 5px;background:none;border:11px solid transparent;border-image:url(binder/paint-note.webp) 140 fill / 30px stretch;
+  box-shadow:none;filter:drop-shadow(3px 5px 0 rgba(40,18,4,.28))}
+.back-note::before{top:-18px}
+.back-note:focus-visible{outline:2px dashed #fbe58a;outline-offset:3px}
+/* narrower screens: the card starts below the note instead of sliding under it */
+@media (max-width:1399px){ .about-ov{padding-top:82px} .about-card{max-height:calc(100vh - 106px)} }
+@media (max-width:700px){ .about-ov{padding:82px 10px 14px} .about-card{border-width:18px;max-height:calc(100dvh - 96px)}
+  .about-card .ab-photo{width:72%} .ab-where{grid-template-columns:1fr;gap:0} .ab-where dd{margin-bottom:6px} }
+.about-card{scrollbar-width:thin;scrollbar-color:rgba(74,44,18,.4) transparent}
+.about-card .ab-photo figcaption{text-wrap:balance}
+body:has(#aboutOv:not([hidden])) .desk-hint{visibility:hidden}
+/* laptop heights: tighter lines so the whole note fits without scrolling */
+@media (min-width:701px) and (max-height:760px){ .about-ov{padding-bottom:12px} .about-card{padding-block:8px}
+  .about-card .ab-note{gap:6px;line-height:1.36} .about-card .ab-note .sign{font-size:20px} .ab-where{padding-top:6px;font-size:14px;line-height:1.25} }
+@media (min-width:701px) and (max-width:1399px){ .about-card{max-height:calc(100vh - 94px)} }
 #deskBack[hidden]{display:none}
 
 /* ---- landing intro: the desk gets set up, objects drop onto the mat one by one ---- */
@@ -631,7 +746,7 @@ dl.cred dd{margin:0;font-size:calc(var(--u)*2.2)}
   <a class="mono" href="#cover" style="text-decoration:none">Proof of Work</a>
   <div class="hdr-r">
     <a class="btn mono" href="#contents">Contents</a>
-    <a class="btn mono" href="#say-hi">Say hi</a>
+    <a class="btn mono" href="#say-hi">Write to me</a>
     <button class="btn burger" type="button" id="open-menu" aria-label="Open contents" aria-expanded="false" aria-controls="menu-ov"><i></i><i></i><i></i></button>
   </div>
 </header>
@@ -641,8 +756,8 @@ dl.cred dd{margin:0;font-size:calc(var(--u)*2.2)}
   <ol>
     <li><a href="#cover"><b>—</b><em>Cover</em> <small>Proof of Work</small></a></li>
     <li><a href="#wear-your-stage"><b>p.2</b><em>Wear Your Stage</em> <small>Project</small></a></li>
-    <li><a href="#oak-and-awe"><b>p.6</b><em>Oak &amp; Awe</em> <small>Project</small></a></li>
-    <li><a href="#say-hi"><b>p.12</b><em>Say hi</em> <small>Other</small></a></li>
+    <li><a href="#drop-the-label"><b>p.7</b><em>Drop the Label</em> <small>Project</small></a></li>
+    <li><a href="#say-hi"><b>p.12</b><em>Write to me</em> <small>Before you go</small></a></li>
   </ol>
   <div class="menu-top"><span class="mono">Packaging · Brand identity · Advertising · Copywriting</span><span class="note">ganatrahemangi93@gmail.com</span></div>
 </div>
@@ -661,26 +776,28 @@ dl.cred dd{margin:0;font-size:calc(var(--u)*2.2)}
       <section class="page f-front r cover kraft" id="cover" aria-label="Cover">
         <i class="hinge" aria-hidden="true"></i><i class="clip" aria-hidden="true"></i>
         <div class="label">
-          <p class="mono hl">File 01 · Mumbai · 2026</p>
+          <p class="mono hl">Mumbai, 2026</p>
           <h1 class="big cover-title"><img src="binder/cover-title.webp" alt="Proof of Work" width="531" height="194"></h1>
-          <p style="font-size:calc(var(--u)*3)">Project files from the desk of<br>Hemangi Ganatra</p>
-          <p class="mono c-muted">Packaging · Identity · Advertising · Copy</p>
+          <p style="font-size:calc(var(--u)*3)">Things made, and fussed over, by<br>Hemangi Ganatra</p>
+          <p class="mono c-muted">Packaging, brands, ads and words</p>
         </div>
       </section>
       <section class="page f-back l inside kraft" aria-label="Inside cover">
         <div class="label exlibris" style="width:68%">
-          <span class="mono exlibris-stamp">Ex libris</span>
-          <p class="big" style="font-size:calc(var(--u)*5.6)">This folder belongs to <span class="hl">Hemangi Ganatra</span></p>
-          <p class="note">If found, please return to the designer.<br>Reward: one iced coffee.</p>
+          <span class="mono exlibris-stamp">There&rsquo;s a lot of me in here.</span>
+          <p class="big" style="font-size:calc(var(--u)*5.6)">This belongs to <span class="hl">Hemangi Ganatra</span></p>
+          <p class="note">If you find it, please give it back.<br>I&rsquo;ll buy you an iced coffee.</p>
         </div>
       </section>
     </div>
 
     <!-- LEAF 3 · divider: projects / SKB spec card -->
     <div class="leaf">
-      <section class="page f-front r divider" id="mains" aria-label="Section: Projects">
-        <svg viewBox="0 0 200 170" aria-hidden="true"><use href="#ill-plate"/></svg>
-        <h2 class="dtitle">Projects</h2>
+      <section class="page f-front r collage divider-page" id="mains" aria-label="Section: Projects">
+        <i class="bclip" aria-hidden="true"></i>
+        <div class="sheet divider divider-sheet">
+          <h2 class="dtitle">The work</h2>
+        </div>
         <span class="folio">1</span>
       </section>
       <section class="page f-back l collage" id="wear-your-stage" aria-labelledby="wys-h">
@@ -690,12 +807,12 @@ dl.cred dd{margin:0;font-size:calc(var(--u)*2.2)}
           <p class="mono hl">Project 04 · UNIQLO UT × Tour de France</p>
           <h2 id="wys-h" class="big" style="font-size:calc(var(--u)*7.4)">Wear Your <span class="hl" style="display:inline-block;transform:rotate(2.5deg)">Stage.</span></h2>
           <div class="brief-block"><h3 class="brief-h">The brief</h3>
-            <p>Create a brand collaboration between UNIQLO's UT line and the Tour de France.</p></div>
+            <p>Get India to care about the Tour de France, through one global fashion brand.</p></div>
           <div class="brief-block"><h3 class="brief-h">The idea</h3>
-            <p>Skip the jerseys and team logos. Every tee is one rider's real moment from the Tour: the stage, the place, the year, and one line that says it all.</p></div>
+            <p>People follow people before they follow a sport. So each UT tee tells one rider's big stage, and you pick who to back.</p></div>
           <div class="brief-block"><h3 class="brief-h">What I made</h3>
-            <p>Four tees, back prints, neck labels, caps, bucket hats and the in-store signage.</p></div>
-          <p class="brief-foot">UNIQLO, Mumbai · ₹1,490 · Advertising, merch &amp; copy</p>
+            <p>The tees, labels, caps and store, plus a pick-your-rider idea and a monsoon ride in Mumbai.</p></div>
+          <p class="brief-foot">Student project · Advertising, merch and copy</p>
         </div>
         <span class="folio">2</span>
         <i class="tab-back" data-sec="mains" style="--t:28%;--h:7%" aria-hidden="true"></i>
@@ -710,166 +827,172 @@ dl.cred dd{margin:0;font-size:calc(var(--u)*2.2)}
       <section class="page f-front r collage" aria-label="Wear Your Stage — in store">
         <i class="bclip" aria-hidden="true"></i>
         <div class="sheet photos">
-          <figure class="polaroid wide" style="--rot:-1.4deg"><i class="tape" aria-hidden="true"></i><div class="ph ph-photo"><img src="work/wear-your-stage/mockup-01-store-sign.webp" alt="Wear Your Stage sign next to the four tees in a UNIQLO store in Mumbai" loading="lazy"></div><figcaption>in store, Mumbai</figcaption></figure>
+          <figure class="polaroid wide" style="--rot:-1.4deg"><i class="tape" aria-hidden="true"></i><div class="ph ph-photo"><img src="work/wear-your-stage/mockup-01-store-sign.webp" alt="Wear Your Stage sign next to the four tees in a UNIQLO store in Mumbai" loading="lazy"></div><figcaption>how it could look in Mumbai</figcaption></figure>
           <div class="pair">
-            <figure class="polaroid" style="--rot:2deg"><i class="tape" style="--tc:#9fd0f0" aria-hidden="true"></i><div class="ph ph-photo"><img src="work/wear-your-stage/mockup-06-store-banner.webp" alt="Wear Your Stage store banner" loading="lazy"></div><figcaption>the banner</figcaption></figure>
-            <figure class="polaroid" style="--rot:-2.4deg"><i class="tape" style="--tc:#f6e79a" aria-hidden="true"></i><div class="ph ph-photo"><img src="work/wear-your-stage/mockup-02-shopper.webp" alt="A shopper with the Wear Your Stage tees" loading="lazy"></div><figcaption>out the door</figcaption></figure>
+            <figure class="polaroid" style="--rot:2deg"><i class="tape" style="--tc:#9fd0f0" aria-hidden="true"></i><div class="ph ph-photo"><img src="work/wear-your-stage/mockup-06-store-banner.webp" alt="Wear Your Stage store banner" loading="lazy"></div><figcaption>you&rsquo;d see this first</figcaption></figure>
+            <figure class="polaroid" style="--rot:-2.4deg"><i class="tape" style="--tc:#f6e79a" aria-hidden="true"></i><div class="ph ph-photo"><img src="work/wear-your-stage/mockup-02-shopper.webp" alt="A shopper with the Wear Your Stage tees" loading="lazy"></div><figcaption>and take someone home</figcaption></figure>
           </div>
-          <p class="scribble">the sign, the banner, the bag</p>
         </div>
         <span class="folio">3</span>
       </section>
-      <section class="page f-back l collage" aria-label="Wear Your Stage — four riders, four moments">
-        <span class="rh">Four riders, four moments</span>
+      <section class="page f-back l collage" aria-label="Wear Your Stage — who would you back?">
+        <span class="rh">Who would you back?</span>
         <div class="tee-grid">
-          <figure class="polaroid" style="--rot:-2deg"><i class="tape" style="--tc:#c4e6a6" aria-hidden="true"></i><div class="ph ph-photo fit"><img src="work/wear-your-stage/tee-1-girmay-first-not-last.webp" alt="First. Not last. tee" loading="lazy"></div><figcaption>First. Not last.<small>Girmay · Turin · 2024</small></figcaption></figure>
-          <figure class="polaroid" style="--rot:1.8deg"><i class="tape" style="--tc:#f2a7b8" aria-hidden="true"></i><div class="ph ph-photo fit"><img src="work/wear-your-stage/tee-2-abrahamsen-never-waiting.webp" alt="Never waiting. tee" loading="lazy"></div><figcaption>Never waiting.<small>Abrahamsen · Toulouse · 2025</small></figcaption></figure>
-          <figure class="polaroid" style="--rot:1.2deg"><i class="tape" style="--tc:#f6e79a" aria-hidden="true"></i><div class="ph ph-photo fit"><img src="work/wear-your-stage/tee-3-thomas-not-the-plan.webp" alt="Not the plan. tee" loading="lazy"></div><figcaption>Not the plan.<small>Thomas · Tour winner · 2018</small></figcaption></figure>
-          <figure class="polaroid" style="--rot:-1.6deg"><i class="tape" style="--tc:#9fd0f0" aria-hidden="true"></i><div class="ph ph-photo fit"><img src="work/wear-your-stage/tee-4-vollering-close-the-gap.webp" alt="Close the gap. tee" loading="lazy"></div><figcaption>Close the gap.<small>Vollering · Tourmalet · 2023</small></figcaption></figure>
+          <figure class="polaroid" style="--rot:-2deg"><i class="tape" style="--tc:#c4e6a6" aria-hidden="true"></i><div class="ph ph-photo fit"><img src="work/wear-your-stage/tee-1-girmay-first-not-last.webp" alt="First. Not last. tee" loading="lazy"></div><figcaption>First. Not last.<small>Girmay, first Black African to win a stage</small></figcaption></figure>
+          <figure class="polaroid" style="--rot:1.8deg"><i class="tape" style="--tc:#f2a7b8" aria-hidden="true"></i><div class="ph ph-photo fit"><img src="work/wear-your-stage/tee-2-abrahamsen-never-waiting.webp" alt="Never waiting. tee" loading="lazy"></div><figcaption>Never waiting.<small>Abrahamsen, weeks after a broken collarbone</small></figcaption></figure>
+          <figure class="polaroid" style="--rot:1.2deg"><i class="tape" style="--tc:#f6e79a" aria-hidden="true"></i><div class="ph ph-photo fit"><img src="work/wear-your-stage/tee-3-thomas-not-the-plan.webp" alt="Not the plan. tee" loading="lazy"></div><figcaption>Not the plan.<small>Thomas, the helper who won it all</small></figcaption></figure>
+          <figure class="polaroid" style="--rot:-1.6deg"><i class="tape" style="--tc:#9fd0f0" aria-hidden="true"></i><div class="ph ph-photo fit"><img src="work/wear-your-stage/tee-4-vollering-close-the-gap.webp" alt="Close the gap. tee" loading="lazy"></div><figcaption>Close the gap.<small>Vollering, second, then first a year later</small></figcaption></figure>
         </div>
         <span class="folio">4</span>
       </section>
     </div>
 
-    <!-- LEAF 5 · WYS final sheet / O&A spec card -->
+    <!-- LEAF 5 · WYS back prints / WYS the smaller bits -->
     <div class="leaf">
-      <section class="page f-front r collage" aria-label="Wear Your Stage — beyond the tee">
+      <section class="page f-front r collage" aria-label="Wear Your Stage — from the back">
         <i class="bclip" aria-hidden="true"></i>
         <div class="sheet photos">
-          <span class="rh">Beyond the tee</span>
-          <div class="pair tall">
-            <figure class="polaroid" style="--rot:-2deg"><i class="tape" style="--tc:#c4e6a6" aria-hidden="true"></i><div class="ph ph-photo"><img src="work/wear-your-stage/mockup-04-back-print-thomas.webp" alt="Back print: Geraint Thomas, Tour winner 2018, Not the plan" loading="lazy"></div><figcaption>back print</figcaption></figure>
-            <figure class="polaroid" style="--rot:2.2deg"><i class="tape" style="--tc:#f2a7b8" aria-hidden="true"></i><div class="ph ph-photo"><img src="work/wear-your-stage/mockup-05-back-print-girmay.webp" alt="Back print for Biniam Girmay" loading="lazy"></div><figcaption>back print</figcaption></figure>
+          <span class="rh">From the back</span>
+          <div class="fit-stack">
+            <div class="fit-cell"><figure class="polaroid" style="--rot:-1.6deg"><i class="tape" style="--tc:#c4e6a6" aria-hidden="true"></i><div class="ph ph-photo"><img src="work/wear-your-stage/mockup-04-back-print-thomas.webp" alt="Back print: Geraint Thomas, Tour winner 2018, Not the plan" loading="lazy"></div><figcaption>Thomas, from the back</figcaption></figure></div>
+            <div class="fit-cell"><figure class="polaroid" style="--rot:1.6deg"><i class="tape" style="--tc:#f2a7b8" aria-hidden="true"></i><div class="ph ph-photo"><img src="work/wear-your-stage/mockup-05-back-print-girmay.webp" alt="Back print for Biniam Girmay" loading="lazy"></div><figcaption>Girmay, from the back</figcaption></figure></div>
           </div>
-          <div class="trio">
-            <figure class="polaroid mini" style="--rot:1.5deg"><div class="ph ph-photo"><img src="work/wear-your-stage/mockup-07-neck-label.webp" alt="Wear Your Stage neck label" loading="lazy"></div><figcaption>neck label</figcaption></figure>
-            <figure class="polaroid mini" style="--rot:-2deg"><div class="ph ph-photo"><img src="work/wear-your-stage/mockup-09-caps.webp" alt="Wear Your Stage caps" loading="lazy"></div><figcaption>caps</figcaption></figure>
-            <figure class="polaroid mini" style="--rot:2.4deg"><div class="ph ph-photo"><img src="work/wear-your-stage/mockup-08-bucket-hats.webp" alt="Wear Your Stage bucket hats" loading="lazy"></div><figcaption>bucket hats</figcaption></figure>
-          </div>
-          <p class="scribble">“You don't wear the team. You wear the moment.”</p>
         </div>
         <span class="folio">5</span>
       </section>
-      <section class="page f-back l collage" id="oak-and-awe" aria-labelledby="oa-h">
-        <span class="rh">Project 05</span>
-        <div class="kcard" style="--rot:1.2deg">
-          <i class="pclip" aria-hidden="true"></i><i class="tape" style="--tl:60%;--tr:-4deg;--tc:#d7c9f2" aria-hidden="true"></i>
-          <p class="mono hl">Project 05 · Packaging</p>
-          <h2 id="oa-h" class="big" style="font-size:calc(var(--u)*8.4)">Oak <span class="hl" style="display:inline-block;transform:rotate(-2deg)">&amp; Awe</span></h2>
-          <p class="lede">An Armenian brandy for the generation that wasn't supposed to drink it.</p>
-          <div class="facts-row">
-            <div><p class="mono c-muted">For</p><p>Under-30s</p></div>
-            <div><p class="mono c-muted">Discipline</p><p>Packaging</p></div>
-            <div><p class="mono c-muted">Origin</p><p>Armenia</p></div>
-          </div>
-          <figure class="polaroid grow" style="--rot:-1.8deg"><i class="tape" style="--tc:#f6e79a" aria-hidden="true"></i><div class="ph"><span class="note">[ Drop image ]</span></div><figcaption>the box, hand-assembled</figcaption></figure>
-          <div><p class="mono c-muted" style="margin-bottom:4px">What went in</p>
-            <ul class="ingredients"><li>Armenian folk patterns</li><li>Deep burgundy &amp; gold</li><li>Bold symmetry, one hand-assembled box</li></ul></div>
+      <section class="page f-back l collage" aria-label="Wear Your Stage — the smaller bits">
+        <span class="rh">The smaller bits</span>
+        <div class="wys-extras">
+          <div class="fit-cell"><figure class="polaroid" style="--rot:-1.4deg"><i class="tape" style="--tc:#f6e79a" aria-hidden="true"></i><div class="ph ph-photo"><img src="work/wear-your-stage/mockup-07-neck-label.webp" alt="Wear Your Stage neck label" loading="lazy"></div><figcaption>the story&rsquo;s inside</figcaption></figure></div>
+          <div class="fit-cell"><figure class="polaroid" style="--rot:2deg"><i class="tape" style="--tc:#9fd0f0" aria-hidden="true"></i><div class="ph ph-photo"><img src="work/wear-your-stage/mockup-09-caps.webp" alt="Wear Your Stage caps" loading="lazy"></div><figcaption>for the sun</figcaption></figure></div>
+          <div class="fit-cell"><figure class="polaroid" style="--rot:-2.2deg"><i class="tape" style="--tc:#c4e6a6" aria-hidden="true"></i><div class="ph ph-photo"><img src="work/wear-your-stage/mockup-08-bucket-hats.webp" alt="Wear Your Stage bucket hats" loading="lazy"></div><figcaption>for the monsoon</figcaption></figure></div>
         </div>
+        <p class="scribble">“Every rider has a stage. What's yours?”</p>
         <span class="folio">6</span>
-        <i class="tab-back" data-sec="oak-and-awe" style="--t:55%;--h:28%" aria-hidden="true"></i>
       </section>
-      <a class="tab" href="#oak-and-awe" data-sec="oak-and-awe" style="--t:55%;--h:28%">05 Oak</a>
     </div>
 
-    <!-- LEAF 6 · O&A photo sheet / O&A problem card -->
+    <!-- LEAF 6 · DTL brief / DTL the new labels -->
     <div class="leaf">
-      <section class="page f-front r collage" aria-label="Oak and Awe — method">
+      <section class="page f-front r collage" id="drop-the-label" aria-labelledby="dtl-h">
         <i class="bclip" aria-hidden="true"></i>
-        <div class="sheet">
-          <div class="shots">
-            <figure class="polaroid big" style="--rot:1.8deg"><i class="tape" style="--tc:#f2a7b8" aria-hidden="true"></i><div class="ph"><span class="note">[ Drop image ]</span></div><figcaption>Carpet &amp; church-wall patterns</figcaption></figure>
-            <div class="strip" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="kcard lined brief dtl-brief" style="--rot:1deg">
+          <i class="pclip" aria-hidden="true"></i><i class="tape" style="--tl:60%;--tr:-4deg;--tc:#c4e6a6" aria-hidden="true"></i>
+          <div class="dtl-head">
+            <div>
+              <p class="mono hl">Project 05 · Tuborg</p>
+              <h2 id="dtl-h" class="big" style="font-size:calc(var(--u)*6.6)">Drop the <span class="hl" style="display:inline-block;transform:rotate(-2deg)">Label.</span></h2>
+            </div>
+            <figure class="polaroid mini dtl-sticker" style="--rot:6deg"><div class="ph ph-photo"><img src="work/drop-the-label/sticker.webp" alt="Round white Drop the Label sticker with a peeling corner" loading="lazy"></div></figure>
           </div>
-          <div class="sticky" style="--rot:-1.6deg"><i class="tape" style="--tc:#c4e6a6" aria-hidden="true"></i>
-            <p><span class="k">[01]</span> The brief: we were each given a country and had to design an alcohol bottle for it. I got Armenia.</p>
-            <p><span class="k">[02]</span> Go deep into Armenian geometric folk patterns, the kind on carpets and church walls, and build the brand from that visual language.</p>
+          <div class="dtl-body">
+          <div class="dtl-text">
+          <div class="brief-block"><h3 class="brief-h">The brief</h3>
+            <p>Use Tuborg to take some pressure off young people who feel judged all the time.</p></div>
+          <div class="brief-block"><h3 class="brief-h">The idea</h3>
+            <p>We size each other up in seconds, the way we read a label. So Tuborg drops its own.</p></div>
           </div>
+          <div class="dtl-pair">
+            <div class="fit-cell"><figure class="polaroid" style="--rot:-2deg"><i class="tape" style="--tc:#9fd0f0" aria-hidden="true"></i><div class="ph ph-photo"><img src="work/drop-the-label/old-label.webp" alt="An empty Tuborg Strong bottle lying on dry leaves" loading="lazy"></div><figcaption>before</figcaption></figure></div>
+            <div class="fit-cell"><figure class="polaroid" style="--rot:2deg"><i class="tape" style="--tc:#f6e79a" aria-hidden="true"></i><div class="ph ph-photo"><img src="work/drop-the-label/bottle.webp" alt="Tuborg bottle with a Take Me As I Am neck label" loading="lazy"></div><figcaption>after</figcaption></figure></div>
+          </div>
+          </div>
+          <p class="brief-foot">Student project · Packaging, advertising and copy</p>
         </div>
         <span class="folio">7</span>
       </section>
-      <section class="page f-back l collage" aria-label="Oak and Awe — the problem">
-        <span class="rh">Process</span>
-        <div class="kcard lined" style="--rot:-1deg;justify-content:center">
-          <i class="pclip" aria-hidden="true"></i>
-          <div class="step sticker"><b>3</b><p>Know what you're fixing.</p></div>
-          <blockquote class="quote" style="font-size:calc(var(--u)*5.6)">Brandy sits on your dad's shelf and comes out at <span class="hl">funerals.</span></blockquote>
-          <p class="note c-muted">Nobody under 30 thinks it's for them. It's serious in a way that feels uninviting.</p>
+      <section class="page f-back l collage" aria-label="Drop the Label — the new labels">
+        <span class="rh">Green, Strong and Classic become&hellip;</span>
+        <div class="label-grid">
+          <img src="work/drop-the-label/coaster-take-me-as-i-am.webp" style="--rot:-4deg" alt="Tuborg label in white and gold that reads Take Me As I Am" loading="lazy">
+          <img src="work/drop-the-label/coaster-just-me.webp" style="--rot:3deg" alt="Tuborg label in green and blue that reads Just Me" loading="lazy">
+          <img src="work/drop-the-label/coaster-simply-me.webp" style="--rot:3deg" alt="Tuborg label in blue and gold that reads Simply Me" loading="lazy">
+          <img src="work/drop-the-label/coaster-unlabelled.webp" style="--rot:-3deg" alt="Tuborg label in black, gold and yellow that reads Unlabelled" loading="lazy">
         </div>
         <span class="folio">8</span>
       </section>
+      <a class="tab" href="#drop-the-label" data-sec="drop-the-label" style="--t:55%;--h:28%">05 Label</a>
     </div>
 
-    <!-- LEAF 7 · O&A final sheet / still on the desk -->
+    <!-- LEAF 7 · DTL launch posts / still on the desk -->
     <div class="leaf">
-      <section class="page f-front r collage" aria-label="Oak and Awe — final">
+      <section class="page f-front r collage" aria-label="Drop the Label — the launch posts">
         <i class="bclip" aria-hidden="true"></i>
-        <div class="sheet">
-          <span class="rh">Final</span>
-          <div class="shots">
-            <figure class="polaroid" style="--rot:-2.2deg"><i class="tape" style="--tc:#9fd0f0" aria-hidden="true"></i><div class="ph"><span class="note">[ Drop image ]</span></div><figcaption>flask in the gift set</figcaption></figure>
-            <div class="strip" aria-hidden="true"><i></i><i></i><i></i></div>
-          </div>
-          <div class="step sticker"><b>4</b><p>Build with burgundy, gold and symmetry. Assemble by hand into a real prototype.</p></div>
-          <div class="scrap" style="--rot:1.2deg"><i class="tape" style="--tc:#f6e79a" aria-hidden="true"></i>
-            <p class="mono hl">Designer's note</p>
-            <blockquote class="quote" style="font-size:calc(var(--u)*3.6)">“The goal wasn't to make brandy look young. It was to make it look worth keeping.”</blockquote>
+        <div class="sheet photos dtl-sheet">
+          <span class="rh">The launch posts</span>
+          <div class="post-grid">
+            <img src="work/drop-the-label/post-no-labels.webp" style="--rot:-2deg" alt="Instagram post from Tuborg: a crowd lifting a dancer, with the line No labels. Just vibes." loading="lazy">
+            <img src="work/drop-the-label/post-drop-the-label.webp" style="--rot:1.8deg" alt="Instagram post from Tuborg: five green bottles with #Drop the label." loading="lazy">
+            <img src="work/drop-the-label/post-come-as-you-are.webp" style="--rot:-1deg" alt="Instagram post from Tuborg: friends laughing with bottles, with the line Come as you are." loading="lazy">
           </div>
         </div>
         <span class="folio">9</span>
       </section>
-      <section class="page f-back l" id="kitchen" aria-labelledby="kit-h">
+      <section class="page f-back l collage" id="kitchen" aria-labelledby="kit-h">
         <span class="rh">Notes</span>
-        <h2 id="kit-h" class="big" style="font-size:calc(var(--u)*6.4)">Still on the <span class="hl" style="display:inline-block;transform:rotate(1.5deg)">desk</span></h2>
-        <ul class="lined-list ruled">
-          <li>Zine <small>Sketching</small></li>
-          <li>Drop the Label <small>In progress</small></li>
-          <li>Kiss Her, You Fool <small>Drafting</small></li>
-          <li>Ganatra Foods <small>In progress</small></li>
-        </ul>
-        <p class="note c-muted" style="margin-top:auto">Coming in the next edition.</p>
+        <div class="kcard lined notes-card" style="--rot:-1deg">
+          <i class="pclip" aria-hidden="true"></i><i class="tape" style="--tl:62%;--tr:4deg;--tc:#c4e6a6" aria-hidden="true"></i>
+          <h2 id="kit-h" class="big" style="font-size:calc(var(--u)*6.4)">Not finished <span class="hl" style="display:inline-block;transform:rotate(1.5deg)">yet</span></h2>
+          <ul class="lined-list ruled">
+            <li>Zine <small>still sketching</small></li>
+            <li>Kiss Her, You Fool <small>still writing</small></li>
+            <li>Ganatra Foods <small>getting there</small></li>
+          </ul>
+          <p class="note c-muted" style="margin-top:auto">I&rsquo;ll add them when they feel ready.</p>
+        </div>
         <span class="folio">10</span>
       </section>
     </div>
 
     <!-- LEAF 8 · divider: other / say hi -->
     <div class="leaf">
-      <section class="page f-front r divider" aria-label="Section: Other">
-        <svg viewBox="0 0 200 180" aria-hidden="true"><use href="#ill-cup"/></svg>
-        <h2 class="dtitle">Other</h2>
+      <section class="page f-front r collage divider-page" aria-label="Section: Other">
+        <i class="bclip" aria-hidden="true"></i>
+        <div class="sheet divider divider-sheet">
+          <h2 class="dtitle long">Before you go</h2>
+        </div>
         <span class="folio">11</span>
       </section>
-      <section class="page f-back l" id="say-hi" aria-labelledby="hi-h">
-        <span class="rh">Say hi</span>
-        <h2 id="hi-h" class="big" style="font-size:calc(var(--u)*11)">Say <span class="hl" style="display:inline-block;transform:rotate(-3deg)">hi.</span></h2>
-        <p style="font-size:calc(var(--u)*2.6)">The desk is open for new briefs.</p>
-        <div class="stepbox"><p class="mono c-muted">Step 1</p><h3>Copy my email</h3><span class="email" id="email">ganatrahemangi93@gmail.com</span><button class="go copy" type="button">Copy</button></div>
-        <div class="stepbox"><p class="mono c-muted">Step 2</p><h3>Send the brief</h3><p>Packaging, a brand, an ad, or a strong opinion about a label.</p></div>
+      <section class="page f-back l collage" id="say-hi" aria-labelledby="hi-h">
+        <span class="rh">Write to me</span>
+        <div class="kcard hi-card" style="--rot:1deg">
+          <i class="pclip" aria-hidden="true"></i><i class="tape" style="--tl:62%;--tr:4deg;--tc:#f2a7b8" aria-hidden="true"></i>
+          <h2 id="hi-h" class="big" style="font-size:calc(var(--u)*11)">Write <span class="hl" style="display:inline-block;transform:rotate(-3deg)">to me.</span></h2>
+          <p style="font-size:calc(var(--u)*2.6)">A job, a project, or just a thought about something you saw here.</p>
+          <div class="stepbox"><h3>Here&rsquo;s my email</h3><span class="email" id="email">ganatrahemangi93@gmail.com</span><button class="go copy" type="button">Copy</button></div>
+          <div class="stepbox"><h3>No need to be formal</h3><p>A few lines is plenty.</p></div>
+        </div>
         <span class="folio">12</span>
         <i class="tab-back" data-sec="say-hi" style="--t:85%;--h:15%" aria-hidden="true"></i>
       </section>
-      <a class="tab" href="#say-hi" data-sec="say-hi" style="--t:85%;--h:15%">Other</a>
+      <a class="tab" href="#say-hi" data-sec="say-hi" style="--t:85%;--h:15%">Before you go</a>
     </div>
 
     <!-- LEAF 9 · colophon / the end -->
     <div class="leaf">
-      <section class="page f-front r" aria-label="Colophon" style="justify-content:space-between">
-        <span class="rh">Colophon</span>
-        <p class="big" style="font-size:calc(var(--u)*8)">Written &amp; made <span class="hl" style="display:inline-block;transform:rotate(2deg)">by hand.</span></p>
-        <dl class="cred">
-          <dt>Designer</dt><dd>Hemangi Ganatra</dd>
-          <dt>Studio</dt><dd>Ecole Intuit Lab, Mumbai</dd>
-          <dt>Edition</dt><dd>Project 03 · Personal Branding &amp; Portfolio</dd>
-          <dt>Type</dt><dd>Mynerve &amp; Schoolbell</dd>
-        </dl>
-        <a class="go" href="#cover">← Close the folder</a>
+      <section class="page f-front r collage" aria-label="Colophon">
+        <i class="bclip" aria-hidden="true"></i>
+        <div class="sheet colophon-sheet">
+          <span class="rh">Colophon</span>
+          <p class="big" style="font-size:calc(var(--u)*8)">I wrote it <span class="hl" style="display:inline-block;transform:rotate(2deg)">and made it.</span></p>
+          <dl class="cred">
+            <dt>By</dt><dd>Hemangi Ganatra</dd>
+            <dt>College</dt><dd>Ecole Intuit Lab, Mumbai</dd>
+            <dt>Made for</dt><dd>Project 03 · Personal Branding &amp; Portfolio</dd>
+            <dt>Handwriting</dt><dd>Mynerve &amp; Schoolbell</dd>
+          </dl>
+          <a class="go" href="#cover">← Close the folder</a>
+        </div>
         <span class="folio">13</span>
       </section>
-      <section class="page f-back l alt" aria-label="The end">
+      <section class="page f-back l collage" aria-label="The end">
         <span class="rh">Notes</span>
-        <p class="big" style="font-size:calc(var(--u)*6.4)">Notes</p>
-        <p class="ruled" style="font-size:calc(var(--u)*3);line-height:calc(var(--u)*4.4)">Thanks for making it to the end.<br>Still going for the wow, same.<br>Always.</p>
-        <p class="sign" style="margin-top:calc(var(--u)*2)">— H.</p>
+        <div class="kcard lined notes-card" style="--rot:-1.1deg">
+          <i class="pclip" aria-hidden="true"></i><i class="tape" style="--tl:62%;--tr:4deg;--tc:#9fd0f0" aria-hidden="true"></i>
+          <p class="big" style="font-size:calc(var(--u)*6.4)">Notes</p>
+          <p class="ruled" style="font-size:calc(var(--u)*3);line-height:calc(var(--u)*4.4)">You read the whole thing.<br>That honestly means a lot.<br>Thank you.</p>
+          <p class="sign" style="margin-top:calc(var(--u)*2)">Hemangi</p>
+        </div>
         <span class="folio">14</span>
       </section>
     </div>
@@ -888,51 +1011,55 @@ dl.cred dd{margin:0;font-size:calc(var(--u)*2.2)}
 </main>
 
 <div class="desk-scene setting-up" id="deskScene">
-  <p class="desk-hint">My desk, mid-project &mdash; move things aside, then open the folder</p>
+  <p class="desk-hint">Sorry about the mess. My work&rsquo;s in the green folder.</p>
   <div class="desk-fixed mat" style="left:50%;top:50%;--r:-1deg" aria-hidden="true"><img src="desk/mat-wide.webp" alt="" draggable="false"></div>
   <!-- --fw = real width in inches x .0198 (see .desk-scene). Real sizes used: paper 4x6in card, sketchbook A5, notepad 5x7in,
        Portfolio book 8.5in square ring binder, pencils 7in, utility knife 6.3in, iced coffee 3.5in, cereal bowl 6in,
        earbuds ~5in coil, iPad 7x9.8in, compact camera 4.3in, phone 5.8in tall. -->
-  <div class="desk-item" data-hint="Scribbles. Keep or toss?" style="--fx:0.0542;--fy:0.5147;--fw:0.095;--mfx:0.7228;--mfy:0.8154;--r:-11deg;z-index:2" aria-hidden="true"><img src="desk/paper.webp" alt="" draggable="false"></div>
-  <div class="desk-item" data-hint="Ideas live in here" style="--fx:0.258;--fy:0.3818;--fw:0.125;--mfx:0.4258;--mfy:0.7095;--r:-9deg;z-index:3" aria-hidden="true"><img src="desk/sketchbook.webp" alt="" draggable="false"></div>
-  <div class="desk-item" data-hint="First sketch, ever" style="--fx:0.6985;--fy:0.2626;--fw:0.109;--mfx:0.0949;--mfy:0.7683;--r:5deg;z-index:4" aria-hidden="true"><img src="desk/pad.webp" alt="" draggable="false"></div>
-  <div class="desk-item ruler" data-hint="Measure twice, drag once" style="z-index:5" aria-hidden="true"><img src="desk/ruler.webp" alt="" draggable="false"></div>
-  <div class="desk-item" data-book="1" data-hint="Open me, the proof's inside" style="--fx:0.4606;--fy:0.0822;--fw:0.157;--mfx:0.0926;--mfy:0.3173;--r:4deg;z-index:6" role="button" tabindex="0" aria-label="Open the Proof of Work folder"><img src="desk/folder.webp" alt="" draggable="false"></div>
+  <div class="desk-item" data-hint="Might still need this" style="--fx:0.0542;--fy:0.5147;--fw:0.095;--mfx:0.7228;--mfy:0.8154;--r:-11deg;z-index:2" aria-hidden="true"><img src="desk/paper.webp" alt="" draggable="false"></div>
+  <div class="desk-item" data-hint="Please don't read this one" style="--fx:0.258;--fy:0.3818;--fw:0.125;--mfx:0.4258;--mfy:0.7095;--r:-9deg;z-index:3" aria-hidden="true"><img src="desk/sketchbook.webp" alt="" draggable="false"></div>
+  <div class="desk-item" data-hint="It starts out messy" style="--fx:0.6985;--fy:0.2626;--fw:0.109;--mfx:0.0949;--mfy:0.7683;--r:5deg;z-index:4" aria-hidden="true"><img src="desk/pad.webp" alt="" draggable="false"></div>
+  <div class="desk-item ruler" data-hint="I still eyeball it first" style="z-index:5" aria-hidden="true"><img src="desk/ruler.webp" alt="" draggable="false"></div>
+  <div class="desk-item" data-book="1" data-hint="The work I want you to see" style="--fx:0.4606;--fy:0.0822;--fw:0.157;--mfx:0.0926;--mfy:0.3173;--r:4deg;z-index:6" role="button" tabindex="0" aria-label="Open the Proof of Work folder"><img src="desk/folder.webp" alt="" draggable="false"></div>
   <div class="desk-item pencil-anchor" data-pencils style="--fx:0.761;--fy:0.6553;--fw:0.09;--mfx:0.4735;--mfy:0.8124;--r:70deg;z-index:7" aria-hidden="true"></div>
-  <div class="pencil" data-hint="Give it a roll" data-u=".1844" data-v=".5315" data-a="-9.52" data-w=".2624" data-h=".9133" aria-hidden="true"><div class="pencil-body" style="--m:url(desk/pencil-red.webp)"><img src="desk/pencil-red.webp" alt="" draggable="false"><i class="pencil-shade"></i></div></div>
-  <div class="pencil" data-hint="Give it a roll" data-u=".4858" data-v=".4505" data-a="2.43" data-w=".2426" data-h=".9133" aria-hidden="true"><div class="pencil-body" style="--m:url(desk/pencil-green.webp)"><img src="desk/pencil-green.webp" alt="" draggable="false"><i class="pencil-shade"></i></div></div>
-  <div class="pencil" data-hint="Give it a roll" data-u=".7808" data-v=".5609" data-a="13.8" data-w=".2673" data-h=".9" aria-hidden="true"><div class="pencil-body" style="--m:url(desk/pencil-black.webp)"><img src="desk/pencil-black.webp" alt="" draggable="false"><i class="pencil-shade"></i></div></div>
-  <div class="desk-item" data-hint="Careful, it's sharp" style="--fx:0.5368;--fy:0.553;--fw:0.1;--mfx:0.476;--mfy:0.5752;--r:8deg;z-index:8" aria-hidden="true"><img src="desk/knife.webp" alt="" draggable="false"></div>
-  <div class="desk-item" data-hint="Don't spill it!" style="--fx:0.8662;--fy:0.4257;--fw:0.075;--mfx:0.5486;--mfy:0.4496;--r:-6deg;z-index:10" data-spill aria-hidden="true"><img src="desk/coffee.webp" alt="" draggable="false"></div>
-  <div class="desk-item" data-hint="Breakfast. Always." style="--fx:0.8291;--fy:0.0573;--fw:0.139;--mfx:0.1024;--mfy:0.5754;--r:0deg;z-index:11" aria-hidden="true"><img src="desk/cereal.webp" alt="" draggable="false"></div>
+  <div class="pencil" data-hint="These always roll away" data-u=".1844" data-v=".5315" data-a="-9.52" data-w=".2624" data-h=".9133" aria-hidden="true"><div class="pencil-body" style="--m:url(desk/pencil-red.webp)"><img src="desk/pencil-red.webp" alt="" draggable="false"><i class="pencil-shade"></i></div></div>
+  <div class="pencil" data-hint="These always roll away" data-u=".4858" data-v=".4505" data-a="2.43" data-w=".2426" data-h=".9133" aria-hidden="true"><div class="pencil-body" style="--m:url(desk/pencil-green.webp)"><img src="desk/pencil-green.webp" alt="" draggable="false"><i class="pencil-shade"></i></div></div>
+  <div class="pencil" data-hint="These always roll away" data-u=".7808" data-v=".5609" data-a="13.8" data-w=".2673" data-h=".9" aria-hidden="true"><div class="pencil-body" style="--m:url(desk/pencil-black.webp)"><img src="desk/pencil-black.webp" alt="" draggable="false"><i class="pencil-shade"></i></div></div>
+  <div class="desk-item" data-hint="Mind your fingers" style="--fx:0.5368;--fy:0.553;--fw:0.1;--mfx:0.476;--mfy:0.5752;--r:8deg;z-index:8" aria-hidden="true"><img src="desk/knife.webp" alt="" draggable="false"></div>
+  <div class="desk-item" data-hint="Please don't spill this" style="--fx:0.8662;--fy:0.4257;--fw:0.075;--mfx:0.5486;--mfy:0.4496;--r:-6deg;z-index:10" data-spill aria-hidden="true"><img src="desk/coffee.webp" alt="" draggable="false"></div>
+  <div class="desk-item" data-hint="I was getting to that" style="--fx:0.8291;--fy:0.0573;--fw:0.139;--mfx:0.1024;--mfy:0.5754;--r:0deg;z-index:11" aria-hidden="true"><img src="desk/cereal.webp" alt="" draggable="false"></div>
   <!-- Earphones: only the ends are images; the cable is drawn live by the wire script below. -->
-  <svg class="desk-wire" aria-hidden="true"><path class="w-sh"/><path class="w-edge"/><path class="w-core"/><path class="w-hit" data-hint="Untangle me"/></svg>
-  <img class="desk-end" data-hint="Untangle me" data-end="budL" src="desk/ear-bud-l.webp" alt="" draggable="false" aria-hidden="true">
-  <img class="desk-end" data-hint="Untangle me" data-end="budR" src="desk/ear-bud-r.webp" alt="" draggable="false" aria-hidden="true">
-  <img class="desk-end" data-hint="Untangle me" data-end="remote" src="desk/ear-remote.webp" alt="" draggable="false" aria-hidden="true">
-  <img class="desk-end" data-hint="Untangle me" data-end="jack" src="desk/ear-usbc.webp" alt="" draggable="false" aria-hidden="true">
-  <div class="desk-item" data-hint="Scroll later, drag now" style="--fx:0.0592;--fy:0.0767;--fw:0.158;--mfx:0.0846;--mfy:0.0581;--r:-7deg;z-index:13" aria-hidden="true"><img src="desk/ipad.webp" alt="" draggable="false"></div>
-  <div class="desk-item" data-link="https://neferchipss.github.io/hemangi-portfolio-26/" data-hint="Say cheese: tap for my centrepiece" style="--fx:0.7011;--fy:0.0497;--fw:0.085;--mfx:0.5342;--mfy:0.3462;--r:9deg;z-index:14" role="link" tabindex="0" aria-label="Open my centrepiece assignment (opens in a new tab)"><img src="desk/camera.webp" alt="" draggable="false"></div>
-  <div class="desk-item" data-hint="Do not disturb" style="--fx:0.2554;--fy:0.0626;--fw:0.058;--mfx:0.4882;--mfy:0.0538;--r:13deg;z-index:15" aria-hidden="true"><img src="desk/phone.webp" alt="" draggable="false"></div>
-  <div class="desk-item id-card-item" data-about data-hint="Hi, that's me" style="--fx:0.9;--fy:0.53;--fw:0.062;--mfx:0.8;--mfy:0.62;--r:-9deg;z-index:16" role="button" tabindex="0" aria-label="About Hemangi: open the ID card">
+  <svg class="desk-wire" aria-hidden="true"><path class="w-sh"/><path class="w-edge"/><path class="w-core"/><path class="w-hit" data-hint="Tangled again, of course"/></svg>
+  <img class="desk-end" data-hint="Tangled again, of course" data-end="budL" src="desk/ear-bud-l.webp" alt="" draggable="false" aria-hidden="true">
+  <img class="desk-end" data-hint="Tangled again, of course" data-end="budR" src="desk/ear-bud-r.webp" alt="" draggable="false" aria-hidden="true">
+  <img class="desk-end" data-hint="Tangled again, of course" data-end="remote" src="desk/ear-remote.webp" alt="" draggable="false" aria-hidden="true">
+  <img class="desk-end" data-hint="Tangled again, of course" data-end="jack" src="desk/ear-usbc.webp" alt="" draggable="false" aria-hidden="true">
+  <div class="desk-item" data-hint="Too many tabs open" style="--fx:0.0592;--fy:0.0767;--fw:0.158;--mfx:0.0846;--mfy:0.0581;--r:-7deg;z-index:13" aria-hidden="true"><img src="desk/ipad.webp" alt="" draggable="false"></div>
+  <div class="desk-item" data-link="https://neferchipss.github.io/hemangi-portfolio-26/" data-hint="See my centrepiece project" style="--fx:0.7011;--fy:0.0497;--fw:0.085;--mfx:0.5342;--mfy:0.3462;--r:9deg;z-index:14" role="link" tabindex="0" aria-label="Open my centrepiece assignment (opens in a new tab)"><img src="desk/camera.webp" alt="" draggable="false"></div>
+  <div class="desk-item" data-hint="I'll reply, promise" style="--fx:0.2554;--fy:0.0626;--fw:0.058;--mfx:0.4882;--mfy:0.0538;--r:13deg;z-index:15" aria-hidden="true"><img src="desk/phone.webp" alt="" draggable="false"></div>
+  <div class="desk-item id-card-item" data-about data-hint="A bit about me" style="--fx:0.9;--fy:0.53;--fw:0.062;--mfx:0.8;--mfy:0.62;--r:-9deg;z-index:16" role="button" tabindex="0" aria-label="About Hemangi: open the ID card">
     <div class="idcard"><span class="id-top">DESIGNER</span><img class="id-photo" src="chef.jpg" alt="" draggable="false"><b class="id-name">Hemangi Ganatra</b><span class="id-sub">Mumbai · 2026</span><i class="id-bar"></i></div>
   </div>
-  <p class="desk-loading" aria-live="polite">setting up the desk<i>.</i><i>.</i><i>.</i></p>
+  <p class="desk-loading" aria-live="polite">one sec, just tidying up<i>.</i><i>.</i><i>.</i></p>
 </div>
 
 <!-- About: the desk ID card flips open into this card -->
 <div class="about-ov" id="aboutOv" role="dialog" aria-modal="true" aria-labelledby="ab-h" hidden>
   <button class="back-note" type="button" data-about-close><svg viewBox="0 0 22 16" aria-hidden="true"><path d="M20 8.5H3M8.5 2.5 2.5 8.5l6 6" fill="none" stroke="#2c1a0c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Back to desk</button>
-  <div class="about-card">
-    <figure class="ab-photo"><img src="chef.jpg" alt="Hemangi Ganatra on a footbridge in Mumbai" loading="lazy"><figcaption>Mumbai, 2026. Graphic designer, packaging nerd, judge of labels. Pictured here probably holding coffee.</figcaption></figure>
+  <div class="about-card" tabindex="-1">
+    <figure class="ab-photo"><img src="chef.jpg" alt="Hemangi Ganatra on a footbridge in Mumbai" loading="lazy"><figcaption>Me in Mumbai, 2026. For once, without an iced coffee.</figcaption></figure>
     <div class="ab-note">
-      <p class="mono hl" style="align-self:flex-start">A note from the designer</p>
-      <h2 id="ab-h" class="big">Hi. I'm <span class="hl" style="display:inline-block;transform:rotate(2deg)">Hemangi.</span></h2>
-      <p>I'm a graphic designer who somehow ended up with feelings all over her work, and honestly? Not complaining.</p>
-      <p>That green folder on my desk is my Proof of Work. Most of what's in it started with something I've lived, felt, or found deeply annoying. I figured out I was serious about packaging during an internship: something about holding a thing you made with your hands and thinking, yeah, that's it.</p>
-      <p>I work where design meets writing: packaging, brand identity, advertising and copy. Sometimes all four in one project, which is chaotic and also my favourite.</p>
-      <p class="ab-role">Junior Graphic Designer at SMDB · Visual Communication, Ecole Intuit Lab, Mumbai</p>
-      <p class="sign">— Hemangi</p>
+      <h2 id="ab-h" class="big">I get attached to <span class="hl">the things I make.</span></h2>
+      <p>Most of my work starts small. Something I felt, something that happened to me, or something that annoyed me so much I couldn't leave it alone.</p>
+      <p>I didn't plan on caring this much about packaging. Then, during an internship, I got to hold something I'd designed. A real thing, in my own hands. That's still my favourite part.</p>
+      <p>These days it's packaging, brands, ads and a lot of writing. I've never been good at keeping the words and the pictures apart, so I stopped trying.</p>
+      <p>The work is in the green folder. If any of it stays with you, I'd really like to know.</p>
+      <p class="sign">Hemangi</p>
+      <dl class="ab-where">
+        <dt>SMDB</dt><dd>Junior Graphic Designer</dd>
+        <dt>Elevate X</dt><dd>August to November 2026</dd>
+        <dt>Ecole Intuit Lab, Mumbai</dt><dd>Visual Communication</dd>
+      </dl>
     </div>
   </div>
 </div>
@@ -1082,7 +1209,7 @@ dl.cred dd{margin:0;font-size:calc(var(--u)*2.2)}
     if(!ov || !ov.hidden) return;
     lastFocus=document.activeElement;
     ov.hidden=false; void ov.offsetWidth; ov.classList.add('on');
-    ov.querySelector('[data-about-close]').focus({preventScroll:true});
+    ov.querySelector('.about-card').focus({preventScroll:true});
   };
   function closeAbout(){
     if(!ov || ov.hidden) return;
@@ -1093,6 +1220,13 @@ dl.cred dd{margin:0;font-size:calc(var(--u)*2.2)}
     ov.querySelector('[data-about-close]').addEventListener('click',closeAbout);
     ov.addEventListener('click',function(e){ if(e.target===ov) closeAbout(); });
     addEventListener('keydown',function(e){ if(e.key==='Escape') closeAbout(); },true);
+    // keep Tab inside the open card: it moves between the note and the card
+    addEventListener('keydown',function(e){
+      if(e.key!=='Tab' || ov.hidden) return;
+      e.preventDefault();
+      var btn=ov.querySelector('[data-about-close]');
+      (document.activeElement===btn ? ov.querySelector('.about-card') : btn).focus({preventScroll:true});
+    },true);
   }
 
   // "Back to desk": visible only while the desk is put away (folder open)
@@ -1813,7 +1947,7 @@ dl.cred dd{margin:0;font-size:calc(var(--u)*2.2)}
     else if(cur===1) pageno.textContent='Inside cover – page 1';
     else if(cur===N) pageno.textContent='Page 18 – back board';
     else { var a=leaves[cur-1].querySelector('.f-back .folio'), b=leaves[cur].querySelector('.f-front .folio');
-      pageno.textContent='Pages '+(a?a.textContent:'')+'–'+(b?b.textContent:'')+' / 18'; }
+      pageno.textContent='Pages '+(a?a.textContent:'')+'–'+(b?b.textContent:'')+' / 14'; }
     if(cur>0) hint.style.opacity='0';
   }
 
