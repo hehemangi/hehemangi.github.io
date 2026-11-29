@@ -333,8 +333,98 @@ p{margin:0} h1,h2,h3,h4{margin:0;font-weight:400;text-wrap:balance} ul,ol{list-s
 .post-grid{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:minmax(0,1fr) minmax(0,1fr);gap:calc(var(--u)*2.4) calc(var(--u)*2);align-items:center;justify-items:center}
 .post-grid img{display:block;width:100%;height:100%;min-height:0;object-fit:contain;transform:rotate(var(--rot,0deg))}
 .post-grid img:nth-child(3){grid-column:1/-1;width:calc(50% - var(--u)*1)}
+/* The Matchbox Family */
+.mb-brief{gap:calc(var(--u)*1.3)}
+.mb-brief .brief-block{gap:calc(var(--u)*.3)}
+.mb-brief .brief-foot{margin-top:calc(var(--u)*.6)}
+.collage .mb-family{flex:1;margin-top:calc(var(--u)*.4)}
+.collage .mb-family .polaroid{border-width:calc(var(--u)*1.2);border-image-width:calc(var(--u)*1.2);padding:calc(var(--u)*.3) calc(var(--u)*.3) 0}
+.collage .mb-family .ph img{max-width:calc(100cqw - var(--u)*3.6);max-height:calc(100cqh - var(--u)*7.4)}
+.collage .mb-family figcaption{padding:calc(var(--u)*.7) 0 calc(var(--u)*.9);font-size:calc(var(--u)*2.1)}
+
+/* page furniture as real things on the page: page names and numbers on small painted paper tags,
+   section headings handwritten on a strip of washi tape */
+.page.collage .rh,.page.collage .sheet .rh{opacity:1;z-index:4;white-space:nowrap;color:#2c1a0c;font-size:calc(var(--u)*2.15);line-height:1.15;
+  padding:calc(var(--u)*.55) calc(var(--u)*1.8) calc(var(--u)*.45);transform:rotate(-1.6deg);
+  background:repeating-linear-gradient(45deg,rgba(255,255,255,.3) 0 5px,transparent 5px 10px),color-mix(in srgb,#f6e79a 88%,transparent);
+  clip-path:polygon(1.5% 10%,99% 0,100% 32%,98% 58%,100% 94%,2% 100%,0 72%,2% 46%,0 16%);filter:none}
+.page.collage .rh.rh-tag,.page.collage .folio{background:none;clip-path:none;color:#4a2c12;opacity:1;z-index:4;
+  border:calc(var(--u)*.7) solid transparent;border-image:url(binder/paint-card.webp) 120 fill / calc(var(--u)*2) stretch;
+  padding:0 calc(var(--u)*.9);filter:drop-shadow(1px 2px 0 rgba(30,14,6,.3));transform:rotate(2deg)}
+.page.collage .sheet .rh{right:auto;background:repeating-linear-gradient(45deg,rgba(255,255,255,.3) 0 5px,transparent 5px 10px),color-mix(in srgb,#f2a7b8 90%,transparent)}
+.page.collage .rh.rh-tag{font-size:calc(var(--u)*2.05)}
+.page.collage .folio{min-width:calc(var(--u)*4.6);text-align:center;font-size:calc(var(--u)*2.2);line-height:1.2}
+.page.collage.l > .folio{transform:rotate(-3deg)}
+@media not all and (min-width:900px) and (min-height:560px){
+  .page.collage .rh,.page.collage .sheet .rh{font-size:14px;padding:4px 12px 3px;white-space:normal;max-width:calc(100% - 44px)}
+  .page.collage .rh.rh-tag{font-size:14px;padding:0 6px;border-width:5px}
+  .page.collage .folio{font-size:14px;padding:0 6px;border-width:5px;min-width:30px}
+}
+
+/* Write to me: the back of a painted postcard */
+.postcard{position:relative;flex:1;min-height:0;display:flex;flex-direction:column;gap:calc(var(--u)*1.4);margin:calc(var(--u)*3) calc(var(--u)*1) calc(var(--u)*1);
+  padding:calc(var(--u)*2.4) calc(var(--u)*2.6);border:calc(var(--u)*2.2) solid transparent;border-image:url(binder/paint-card.webp) 120 fill / calc(var(--u)*5) stretch;
+  filter:drop-shadow(4px 6px 0 rgba(30,14,6,.28));transform:rotate(var(--rot,0deg));color:#2c1a0c}
+.pc-top{display:flex;justify-content:space-between;align-items:flex-start}
+.pc-kicker{margin:0;font-family:var(--display);font-size:calc(var(--u)*2.4);letter-spacing:.12em;text-transform:uppercase;opacity:.55}
+.pc-stamp-wrap{position:relative;margin:calc(var(--u)*-.6) calc(var(--u)*-.4) 0 0}
+.pc-stamp{--r:3px;width:calc(var(--u)*9.4);padding:calc(var(--r)*2.2);background:#fffaf0;transform:rotate(4deg);filter:drop-shadow(1px 2px 0 rgba(30,14,6,.25));
+  -webkit-mask:radial-gradient(var(--r),#0000 97%,#000) round calc(-1.5*var(--r)) calc(-1.5*var(--r)) / calc(3*var(--r)) calc(3*var(--r)),linear-gradient(#000 0 0) no-repeat 50% / calc(100% - 3*var(--r)) calc(100% - 3*var(--r));
+          mask:radial-gradient(var(--r),#0000 97%,#000) round calc(-1.5*var(--r)) calc(-1.5*var(--r)) / calc(3*var(--r)) calc(3*var(--r)),linear-gradient(#000 0 0) no-repeat 50% / calc(100% - 3*var(--r)) calc(100% - 3*var(--r))}
+.pc-stamp img{display:block;width:100%;height:auto;cursor:default}
+.pc-postmark{position:absolute;left:calc(var(--u)*-6.4);top:calc(var(--u)*5.2);width:calc(var(--u)*9);height:calc(var(--u)*9);border-radius:50%;border:2px solid rgba(44,42,110,.55);
+  display:grid;place-items:center;text-align:center;font-family:var(--display);font-size:calc(var(--u)*1.7);line-height:1.05;color:rgba(44,42,110,.7);transform:rotate(-14deg);pointer-events:none}
+.pc-postmark::after{content:"";position:absolute;left:85%;top:38%;width:calc(var(--u)*8);height:calc(var(--u)*2.4);
+  background:repeating-linear-gradient(180deg,rgba(44,42,110,.5) 0 2px,transparent 2px 7px);border-radius:40%}
+.collage .pc-title{font-size:calc(var(--u)*8.4);margin:calc(var(--u)*.4) 0 0}
+.pc-msg{margin:0;font-size:calc(var(--u)*2.5);line-height:1.45;max-width:30ch}
+.pc-sign{margin:0;font-size:calc(var(--u)*3)}
+.pc-address{margin-top:auto;display:flex;flex-direction:column;gap:calc(var(--u)*.4)}
+.pc-line{display:flex;align-items:baseline;gap:calc(var(--u)*1.2);margin:0;padding:calc(var(--u)*.7) 0 calc(var(--u)*.5);border-bottom:2px solid rgba(74,44,18,.35);font-size:calc(var(--u)*2.3);min-width:0}
+.pc-k{flex:none;width:calc(var(--u)*10);font-family:var(--display);opacity:.6}
+.pc-line .email,.pc-a{flex:1;min-width:0;overflow-wrap:anywhere;color:#2c2a6e}
+.pc-a:not([href]){opacity:.45}
+.pc-line .copy{flex:none;font-size:calc(var(--u)*1.8);padding:calc(var(--u)*.3) calc(var(--u)*1.1);transform:rotate(-3deg)}
+/* the last page: thanks, the credit line and the way out */
+.collage .end-close{align-self:flex-start;margin-top:auto}
+/* inside cover: a sticky note with two tips */
+.howto{position:relative;width:64%;padding:calc(var(--u)*3.2) calc(var(--u)*3) calc(var(--u)*3.4);color:#2c1a0c;transform:rotate(-2deg);
+  border:calc(var(--u)*2.2) solid transparent;border-image:url(binder/paint-note.webp) 140 fill / calc(var(--u)*7) stretch;filter:drop-shadow(4px 6px 0 rgba(20,8,2,.3))}
+.howto-h{margin:0 0 calc(var(--u)*1.6);font-family:var(--display);font-size:calc(var(--u)*4.6);line-height:1.05}
+.howto ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:calc(var(--u)*1.2)}
+.howto li{font-size:calc(var(--u)*2.8);line-height:1.3;padding-left:calc(var(--u)*2.6);position:relative}
+.howto li::before{content:"";position:absolute;left:0;top:.45em;width:calc(var(--u)*1.2);height:calc(var(--u)*1.2);border-radius:50%;background:#e2552d}
+.howto .on-stack{display:none}
+@media not all and (min-width:900px) and (min-height:560px){ .howto .on-book{display:none} .howto .on-stack{display:inline} .howto{width:78%} .howto-h{font-size:28px} .howto li{font-size:17px} }
+@media not all and (min-width:900px) and (min-height:560px){
+  .postcard{margin:34px 6px 8px;padding:12px 14px;border-width:14px;gap:10px}
+  .pc-stamp{width:64px} .pc-postmark{width:56px;height:56px;font-size:11px;left:-40px;top:34px}
+  .collage .pc-title{font-size:44px} .pc-msg{font-size:15px} .pc-line{font-size:14px;flex-wrap:wrap;gap:6px 10px} .pc-k{width:auto;min-width:70px}
+}
+
+/* photos open large: a hover lift as the hint, a click opens the print over a dimmed desk */
+.page.collage img{cursor:zoom-in}
+@media (hover:hover){
+  .page.collage figure,.label-grid img,.post-grid img{transition:translate .2s ease,scale .2s ease}
+  .page.collage figure:hover,.label-grid img:hover,.post-grid img:hover{translate:0 -4px;scale:1.035;z-index:5}
+}
+.zoom-ov{position:fixed;inset:0;z-index:1500;display:grid;place-items:center;padding:clamp(14px,4vw,48px);background:rgba(28,14,4,.74);cursor:zoom-out;opacity:0;transition:opacity .22s}
+.zoom-ov.on{opacity:1}
+.zoom-ov[hidden]{display:none}
+.zoom-ov:focus{outline:none}
+.zoom-card{margin:0;display:flex;flex-direction:column;align-items:center;max-width:100%;max-height:100%;border:14px solid transparent;border-image:url(binder/paint-card.webp) 120 fill / 34px stretch;padding:4px 4px 0;filter:drop-shadow(5px 8px 0 rgba(20,8,2,.32));transform:rotate(-1deg) scale(.96);transition:transform .22s}
+.zoom-ov.on .zoom-card{transform:rotate(-1deg) scale(1)}
+.zoom-card img{display:block;max-width:min(1100px,calc(100vw - 2*clamp(14px,4vw,48px) - 40px));max-height:calc(100vh - 2*clamp(14px,4vw,48px) - 110px);width:auto;height:auto;border:2px solid #4a2c12;border-radius:4px}
+.zoom-card p{margin:0;padding:10px 6px 12px;font-family:var(--display);font-size:20px;line-height:1.15;color:#2c2a6e;text-align:center;max-width:60ch}
+.zoom-card p:empty{display:none;padding:6px}
+@media (prefers-reduced-motion:reduce){ .zoom-ov,.zoom-card{transition:none} }
+.front-grid{flex:1;min-height:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:calc(var(--u)*2.2) calc(var(--u)*1.2)}
+.front-grid figure{margin:0;display:flex;flex-direction:column;align-items:center;width:max-content;max-width:100%;transform:rotate(var(--rot,0deg))}
+.front-grid img{display:block;width:auto;height:auto;max-width:100cqw;max-height:calc(100cqh - var(--u)*4.4);filter:drop-shadow(2px 4px 0 rgba(30,14,6,.25))}
+.front-grid figcaption{width:0;min-width:100%;font-family:var(--display);font-size:calc(var(--u)*1.75);line-height:1.1;color:#2c2a6e;text-align:center;margin-top:calc(var(--u)*.7)}
+.mb-grid{flex:1;min-height:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:calc(var(--u)*1.8) calc(var(--u)*1.4);padding-top:calc(var(--u)*1)}
 /* phones: one-line title, smaller sticker and captions so the before/after photos keep their room */
-@media not all and (min-width:900px) and (min-height:560px){ #dtl-h{font-size:34px!important;line-height:1} .collage .dtl-sticker{width:64px} .dtl-brief{gap:10px} .dtl-brief .brief-block p{font-size:14px;line-height:1.35} .collage .dtl-pair figcaption{font-size:13px;padding:5px 2px 7px} }
+@media not all and (min-width:900px) and (min-height:560px){ #dtl-h{font-size:34px!important;line-height:1} .collage .mb-family{flex:none;height:62vw;min-height:200px} .collage .mb-grid{flex:none;grid-template-columns:1fr;grid-template-rows:repeat(4,56vw)} .collage .front-grid{flex:none;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(4,50vw)} .front-grid figcaption{font-size:13px} .collage .dtl-sticker{width:64px} .dtl-brief{gap:10px} .dtl-brief .brief-block p{font-size:14px;line-height:1.35} .collage .dtl-pair figcaption{font-size:13px;padding:5px 2px 7px} }
 
 /* notes, say hi, colophon */
 .kcard.notes-card,.kcard.hi-card{gap:calc(var(--u)*2.2)}
@@ -659,6 +749,34 @@ body:has(#aboutOv:not([hidden])) .desk-hint{visibility:hidden}
   .about-card .ab-note{gap:6px;line-height:1.36} .about-card .ab-note .sign{font-size:20px} .ab-where{padding-top:6px;font-size:14px;line-height:1.25} }
 @media (min-width:701px) and (max-width:1399px){ .about-card{max-height:calc(100vh - 94px)} }
 #deskBack[hidden]{display:none}
+/* ---- desk ID card, cobalt to match the About view ---- */
+.idcard .id-top{background:#2747c9;font-family:var(--display)!important;font-size:1.5em!important;letter-spacing:.04em!important}
+.idcard .id-name{font-size:2em}
+.idcard .id-sub{font-size:.95em!important;line-height:1.25}
+.desk-item .idcard img.id-photo{filter:none;object-position:50% 30%}
+/* ---- About: the painted paper card, with my photo printed on it and pink flowers painted over the print ---- */
+.about-card.pnt{width:min(940px,100%);grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center}
+.pf{display:block;width:min(100%,calc((100vh - 220px) * .77));height:auto;justify-self:center;overflow:visible}
+.about-card.pnt .ab-note h2{font-size:clamp(34px,min(4.4vw,7vh),60px)}
+.about-card.pnt .ab-note p{font-size:clamp(17px,min(1.9vw,3.2vh),24px);line-height:1.4}
+@media (max-width:700px){
+  .about-card.pnt{grid-template-columns:1fr}
+  .about-card.pnt .ab-note{order:-1}
+  .pf{width:min(92%,calc((100dvh - 330px) * .77))}
+}
+/* desk ID card: a small nudge every few seconds until it has been opened once */
+/* desk ID card: the same painted paper, pink and flowers as the card it opens */
+.desk-scene .idcard{background:none;border:calc(var(--matw) * .011) solid transparent;border-radius:0;overflow:visible;padding:0 7% 9%;
+  border-image:url(binder/paint-card.webp) 120 fill / calc(var(--matw) * .026) stretch}
+.desk-scene .idcard .id-top{margin:0 -9%;background:#e46d98;color:#fffdf7;border-radius:3px 3px 0 0;text-shadow:1px 1px 0 rgba(120,20,50,.35)}
+.desk-scene .idcard .id-top::before{background:#fffdf7;border-color:#9c3a5f}
+.desk-item .idcard .id-print{display:block;width:84%;height:auto;margin-top:10%;rotate:-3deg;filter:drop-shadow(2px 3px 0 rgba(44,26,12,.28));pointer-events:none}
+.desk-scene .idcard .id-name{margin-top:9%;color:#2c1a0c}
+.desk-scene .idcard .id-sub{color:#8e2a4b;opacity:1}
+@keyframes idNudge{0%,84%,100%{rotate:0deg;translate:0 0}87%{rotate:-5deg;translate:0 -3px}90%{rotate:4deg;translate:0 -3px}93%{rotate:-2.5deg;translate:0 0}96%{rotate:1deg}}
+.id-card-item:not(.seen):not(.dragging) .idcard{animation:idNudge 4.5s ease-in-out 2.5s infinite;transform-origin:50% 10%}
+.desk-scene.setting-up .idcard,.desk-scene.dropping .idcard{animation:none!important}
+@media (prefers-reduced-motion:reduce){ .id-card-item .idcard{animation:none!important} }
 
 /* ---- landing intro: the desk gets set up, objects drop onto the mat one by one ---- */
 .desk-scene.setting-up .desk-fixed.mat,.desk-scene.setting-up .desk-item,.desk-scene.setting-up .pencil,.desk-scene.setting-up .desk-end,
@@ -757,7 +875,8 @@ body:has(#aboutOv:not([hidden])) .desk-hint{visibility:hidden}
     <li><a href="#cover"><b>—</b><em>Cover</em> <small>Proof of Work</small></a></li>
     <li><a href="#wear-your-stage"><b>p.2</b><em>Wear Your Stage</em> <small>Project</small></a></li>
     <li><a href="#drop-the-label"><b>p.7</b><em>Drop the Label</em> <small>Project</small></a></li>
-    <li><a href="#say-hi"><b>p.12</b><em>Write to me</em> <small>Before you go</small></a></li>
+    <li><a href="#matchbox-family"><b>p.10</b><em>The Matchbox Family</em> <small>Project</small></a></li>
+    <li><a href="#say-hi"><b>p.15</b><em>Write to me</em> <small>Before you go</small></a></li>
   </ol>
   <div class="menu-top"><span class="mono">Packaging · Brand identity · Advertising · Copywriting</span><span class="note">ganatrahemangi93@gmail.com</span></div>
 </div>
@@ -768,7 +887,7 @@ body:has(#aboutOv:not([hidden])) .desk-hint{visibility:hidden}
 
 <main class="stage" id="stage" aria-label="Proof of Work folder">
   <div class="binder at-start" id="binder">
-    <div class="board board-r kraft" aria-hidden="true"><p class="fin"><span class="big" style="font-size:calc(var(--u)*8);display:block">Fin.</span><span class="mono">Every project made for a real brief</span></p></div>
+    <div class="board board-r kraft" aria-hidden="true"><p class="fin"><span class="big" style="font-size:calc(var(--u)*5.4);display:block">Thanks for flipping through.</span></p></div>
     <div class="spine kraft" aria-hidden="true"></div>
 
     <!-- LEAF 0 · cover / inside cover -->
@@ -776,17 +895,19 @@ body:has(#aboutOv:not([hidden])) .desk-hint{visibility:hidden}
       <section class="page f-front r cover kraft" id="cover" aria-label="Cover">
         <i class="hinge" aria-hidden="true"></i><i class="clip" aria-hidden="true"></i>
         <div class="label">
-          <p class="mono hl">Mumbai, 2026</p>
-          <h1 class="big cover-title"><img src="binder/cover-title.webp" alt="Proof of Work" width="531" height="194"></h1>
-          <p style="font-size:calc(var(--u)*3)">Things made, and fussed over, by<br>Hemangi Ganatra</p>
+          <h1 class="big cover-title"><img src="binder/cover-title.webp" alt="Proof of Work" width="531" height="124"></h1>
+          <p style="font-size:calc(var(--u)*3)">Work I&rsquo;d show you first.</p>
           <p class="mono c-muted">Packaging, brands, ads and words</p>
         </div>
       </section>
       <section class="page f-back l inside kraft" aria-label="Inside cover">
-        <div class="label exlibris" style="width:68%">
-          <span class="mono exlibris-stamp">There&rsquo;s a lot of me in here.</span>
-          <p class="big" style="font-size:calc(var(--u)*5.6)">This belongs to <span class="hl">Hemangi Ganatra</span></p>
-          <p class="note">If you find it, please give it back.<br>I&rsquo;ll buy you an iced coffee.</p>
+        <div class="howto">
+          <i class="tape" style="--tl:34%;--tr:-4deg;--tc:#9fd0f0" aria-hidden="true"></i>
+          <p class="howto-h">How to read this</p>
+          <ul>
+            <li><span class="on-book">Tap a page to turn it.</span><span class="on-stack">Scroll down to keep reading.</span></li>
+            <li>Tap a photo to see it big.</li>
+          </ul>
         </div>
       </section>
     </div>
@@ -794,16 +915,15 @@ body:has(#aboutOv:not([hidden])) .desk-hint{visibility:hidden}
     <!-- LEAF 3 · divider: projects / SKB spec card -->
     <div class="leaf">
       <section class="page f-front r collage divider-page" id="mains" aria-label="Section: Projects">
-        <i class="bclip" aria-hidden="true"></i>
         <div class="sheet divider divider-sheet">
           <h2 class="dtitle">The work</h2>
         </div>
         <span class="folio">1</span>
       </section>
       <section class="page f-back l collage" id="wear-your-stage" aria-labelledby="wys-h">
-        <span class="rh">Project 04</span>
+        <span class="rh rh-tag">Project 04</span>
         <div class="kcard lined brief" style="--rot:-1deg">
-          <i class="pclip" aria-hidden="true"></i><i class="tape" style="--tl:64%;--tr:5deg" aria-hidden="true"></i>
+          <i class="tape" style="--tl:64%;--tr:5deg" aria-hidden="true"></i>
           <p class="mono hl">Project 04 · UNIQLO UT × Tour de France</p>
           <h2 id="wys-h" class="big" style="font-size:calc(var(--u)*7.4)">Wear Your <span class="hl" style="display:inline-block;transform:rotate(2.5deg)">Stage.</span></h2>
           <div class="brief-block"><h3 class="brief-h">The brief</h3>
@@ -825,7 +945,6 @@ body:has(#aboutOv:not([hidden])) .desk-hint{visibility:hidden}
     <!-- LEAF 4 · WYS in-store sheet / WYS the four tees -->
     <div class="leaf">
       <section class="page f-front r collage" aria-label="Wear Your Stage — in store">
-        <i class="bclip" aria-hidden="true"></i>
         <div class="sheet photos">
           <figure class="polaroid wide" style="--rot:-1.4deg"><i class="tape" aria-hidden="true"></i><div class="ph ph-photo"><img src="work/wear-your-stage/mockup-01-store-sign.webp" alt="Wear Your Stage sign next to the four tees in a UNIQLO store in Mumbai" loading="lazy"></div><figcaption>how it could look in Mumbai</figcaption></figure>
           <div class="pair">
@@ -850,7 +969,6 @@ body:has(#aboutOv:not([hidden])) .desk-hint{visibility:hidden}
     <!-- LEAF 5 · WYS back prints / WYS the smaller bits -->
     <div class="leaf">
       <section class="page f-front r collage" aria-label="Wear Your Stage — from the back">
-        <i class="bclip" aria-hidden="true"></i>
         <div class="sheet photos">
           <span class="rh">From the back</span>
           <div class="fit-stack">
@@ -875,15 +993,13 @@ body:has(#aboutOv:not([hidden])) .desk-hint{visibility:hidden}
     <!-- LEAF 6 · DTL brief / DTL the new labels -->
     <div class="leaf">
       <section class="page f-front r collage" id="drop-the-label" aria-labelledby="dtl-h">
-        <i class="bclip" aria-hidden="true"></i>
         <div class="kcard lined brief dtl-brief" style="--rot:1deg">
-          <i class="pclip" aria-hidden="true"></i><i class="tape" style="--tl:60%;--tr:-4deg;--tc:#c4e6a6" aria-hidden="true"></i>
+          <i class="tape" style="--tl:60%;--tr:-4deg;--tc:#c4e6a6" aria-hidden="true"></i>
           <div class="dtl-head">
             <div>
               <p class="mono hl">Project 05 · Tuborg</p>
               <h2 id="dtl-h" class="big" style="font-size:calc(var(--u)*6.6)">Drop the <span class="hl" style="display:inline-block;transform:rotate(-2deg)">Label.</span></h2>
             </div>
-            <figure class="polaroid mini dtl-sticker" style="--rot:6deg"><div class="ph ph-photo"><img src="work/drop-the-label/sticker.webp" alt="Round white Drop the Label sticker with a peeling corner" loading="lazy"></div></figure>
           </div>
           <div class="dtl-body">
           <div class="dtl-text">
@@ -914,10 +1030,9 @@ body:has(#aboutOv:not([hidden])) .desk-hint{visibility:hidden}
       <a class="tab" href="#drop-the-label" data-sec="drop-the-label" style="--t:55%;--h:28%">05 Label</a>
     </div>
 
-    <!-- LEAF 7 · DTL launch posts / still on the desk -->
+    <!-- LEAF 7 · DTL launch posts / Matchbox brief -->
     <div class="leaf">
       <section class="page f-front r collage" aria-label="Drop the Label — the launch posts">
-        <i class="bclip" aria-hidden="true"></i>
         <div class="sheet photos dtl-sheet">
           <span class="rh">The launch posts</span>
           <div class="post-grid">
@@ -928,73 +1043,112 @@ body:has(#aboutOv:not([hidden])) .desk-hint{visibility:hidden}
         </div>
         <span class="folio">9</span>
       </section>
-      <section class="page f-back l collage" id="kitchen" aria-labelledby="kit-h">
-        <span class="rh">Notes</span>
-        <div class="kcard lined notes-card" style="--rot:-1deg">
-          <i class="pclip" aria-hidden="true"></i><i class="tape" style="--tl:62%;--tr:4deg;--tc:#c4e6a6" aria-hidden="true"></i>
-          <h2 id="kit-h" class="big" style="font-size:calc(var(--u)*6.4)">Not finished <span class="hl" style="display:inline-block;transform:rotate(1.5deg)">yet</span></h2>
-          <ul class="lined-list ruled">
-            <li>Zine <small>still sketching</small></li>
-            <li>Kiss Her, You Fool <small>still writing</small></li>
-            <li>Ganatra Foods <small>getting there</small></li>
-          </ul>
-          <p class="note c-muted" style="margin-top:auto">I&rsquo;ll add them when they feel ready.</p>
+      <section class="page f-back l collage" id="matchbox-family" aria-labelledby="mb-h">
+        <span class="rh rh-tag">Project 06</span>
+        <div class="kcard lined brief mb-brief" style="--rot:-1deg">
+          <i class="tape" style="--tl:62%;--tr:4deg;--tc:#f2a7b8" aria-hidden="true"></i>
+          <p class="mono hl">Project 06 · Nostalgia on Fire</p>
+          <h2 id="mb-h" class="big" style="font-size:calc(var(--u)*6.6)">The Matchbox <span class="hl" style="display:inline-block;transform:rotate(2deg)">Family.</span></h2>
+          <div class="brief-block"><h3 class="brief-h">The brief</h3>
+            <p>Pick a direction from an old era and turn it into a set of matchboxes.</p></div>
+          <div class="brief-block"><h3 class="brief-h">The idea</h3>
+            <p>I picked Indian kitchens from 1940 to 2000. Eight old kitchen things, each a flavour of love, with a two-word rhyme and a love line like an old Indian ad.</p></div>
+          <div class="fit-cell mb-family"><figure class="polaroid" style="--rot:1.2deg"><i class="tape" style="--tc:#f6e79a" aria-hidden="true"></i><div class="ph ph-photo"><img src="work/matchbox-family/family.webp" alt="All eight matchboxes laid out on an orange table, some half open with coloured match heads" loading="lazy"></div><figcaption>all eight, together</figcaption></figure></div>
+          <p class="brief-foot">Student project · Art direction, packaging and copy</p>
         </div>
         <span class="folio">10</span>
       </section>
     </div>
 
-    <!-- LEAF 8 · divider: other / say hi -->
+    <!-- LEAF 8 · Matchbox fronts / up close 1 -->
     <div class="leaf">
-      <section class="page f-front r collage divider-page" aria-label="Section: Other">
-        <i class="bclip" aria-hidden="true"></i>
-        <div class="sheet divider divider-sheet">
-          <h2 class="dtitle long">Before you go</h2>
+      <section class="page f-front r collage" aria-label="The Matchbox Family — eight fronts">
+        <div class="sheet photos">
+          <span class="rh">Eight fronts</span>
+          <div class="front-grid">
+            <div class="fit-cell"><figure style="--rot:-2deg"><img src="work/matchbox-family/front-01-barni.webp" alt="Barni Co. front: a pickle jar between the words achaar vichaar" loading="lazy"><figcaption>Barni Co.</figcaption></figure></div>
+            <div class="fit-cell"><figure style="--rot:1.5deg"><img src="work/matchbox-family/front-02-chai.webp" alt="Chai Co. front: a steel kettle between the words kadak tadak" loading="lazy"><figcaption>Chai Co.</figcaption></figure></div>
+            <div class="fit-cell"><figure style="--rot:-1deg"><img src="work/matchbox-family/front-03-kulhad.webp" alt="Kulhad Wale and Sons front: a clay cup between the words kulhad hullad" loading="lazy"><figcaption>Kulhad Wale &amp; Sons</figcaption></figure></div>
+            <div class="fit-cell"><figure style="--rot:2deg"><img src="work/matchbox-family/front-04-soda.webp" alt="Soda Singh Ltd. front: a marble soda bottle between the words thandi aag" loading="lazy"><figcaption>Soda Singh Ltd.</figcaption></figure></div>
+            <div class="fit-cell"><figure style="--rot:1.5deg"><img src="work/matchbox-family/front-05-khalbatta.webp" alt="Khalbatta Works front: a stone mortar and pestle between the words koot neeti" loading="lazy"><figcaption>Khalbatta Works</figcaption></figure></div>
+            <div class="fit-cell"><figure style="--rot:-2deg"><img src="work/matchbox-family/front-06-dabba.webp" alt="Dabba Lovers Co. front: a steel tiffin between the words dabba gul" loading="lazy"><figcaption>Dabba Lovers Co.</figcaption></figure></div>
+            <div class="fit-cell"><figure style="--rot:1deg"><img src="work/matchbox-family/front-07-lota.webp" alt="Lota Line front: a copper lota between the words lota lota" loading="lazy"><figcaption>Lota Line</figcaption></figure></div>
+            <div class="fit-cell"><figure style="--rot:-1.5deg"><img src="work/matchbox-family/front-08-matka.webp" alt="Matka Mahal front: a clay matka between the words matka jhatka" loading="lazy"><figcaption>Matka Mahal</figcaption></figure></div>
+          </div>
+          <p class="scribble">No fixed references. Just old packaging, print, utensils and street signs.</p>
         </div>
         <span class="folio">11</span>
       </section>
-      <section class="page f-back l collage" id="say-hi" aria-labelledby="hi-h">
-        <span class="rh">Write to me</span>
-        <div class="kcard hi-card" style="--rot:1deg">
-          <i class="pclip" aria-hidden="true"></i><i class="tape" style="--tl:62%;--tr:4deg;--tc:#f2a7b8" aria-hidden="true"></i>
-          <h2 id="hi-h" class="big" style="font-size:calc(var(--u)*11)">Write <span class="hl" style="display:inline-block;transform:rotate(-3deg)">to me.</span></h2>
-          <p style="font-size:calc(var(--u)*2.6)">A job, a project, or just a thought about something you saw here.</p>
-          <div class="stepbox"><h3>Here&rsquo;s my email</h3><span class="email" id="email">ganatrahemangi93@gmail.com</span><button class="go copy" type="button">Copy</button></div>
-          <div class="stepbox"><h3>No need to be formal</h3><p>A few lines is plenty.</p></div>
+      <section class="page f-back l collage" aria-label="The Matchbox Family — up close, boxes one to four">
+        <span class="rh">Up close</span>
+        <div class="mb-grid">
+          <div class="fit-cell"><figure class="polaroid" style="--rot:-1.5deg"><i class="tape" style="--tc:#c4e6a6" aria-hidden="true"></i><div class="ph ph-photo"><img src="work/matchbox-family/trio-01-barni.webp" alt="Barni Co. matchbox: back, front and open tray with red match heads" loading="lazy"></div><figcaption>Pickled in love since 1952.</figcaption></figure></div>
+          <div class="fit-cell"><figure class="polaroid" style="--rot:1.6deg"><i class="tape" style="--tc:#f6e79a" aria-hidden="true"></i><div class="ph ph-photo"><img src="work/matchbox-family/trio-02-chai.webp" alt="Chai Co. matchbox: back, front and open tray with orange match heads" loading="lazy"></div><figcaption>Boiling over since 1949.</figcaption></figure></div>
+          <div class="fit-cell"><figure class="polaroid" style="--rot:1.2deg"><i class="tape" style="--tc:#f2a7b8" aria-hidden="true"></i><div class="ph ph-photo"><img src="work/matchbox-family/trio-03-kulhad.webp" alt="Kulhad Wale and Sons matchbox: back, front and open tray with pink match heads, next to a kulhad of chai" loading="lazy"></div><figcaption>Baked in mitti, served with mohabbat.</figcaption></figure></div>
+          <div class="fit-cell"><figure class="polaroid" style="--rot:-1.8deg"><i class="tape" style="--tc:#9fd0f0" aria-hidden="true"></i><div class="ph ph-photo"><img src="work/matchbox-family/trio-04-soda.webp" alt="Soda Singh Ltd. matchbox: back, front and open tray with pink match heads, next to a glass marble" loading="lazy"></div><figcaption>Fizz first, feelings later.</figcaption></figure></div>
         </div>
         <span class="folio">12</span>
-        <i class="tab-back" data-sec="say-hi" style="--t:85%;--h:15%" aria-hidden="true"></i>
       </section>
-      <a class="tab" href="#say-hi" data-sec="say-hi" style="--t:85%;--h:15%">Before you go</a>
     </div>
 
-    <!-- LEAF 9 · colophon / the end -->
+    <!-- LEAF 9 · Matchbox up close 2 / divider: before you go -->
     <div class="leaf">
-      <section class="page f-front r collage" aria-label="Colophon">
-        <i class="bclip" aria-hidden="true"></i>
-        <div class="sheet colophon-sheet">
-          <span class="rh">Colophon</span>
-          <p class="big" style="font-size:calc(var(--u)*8)">I wrote it <span class="hl" style="display:inline-block;transform:rotate(2deg)">and made it.</span></p>
-          <dl class="cred">
-            <dt>By</dt><dd>Hemangi Ganatra</dd>
-            <dt>College</dt><dd>Ecole Intuit Lab, Mumbai</dd>
-            <dt>Made for</dt><dd>Project 03 · Personal Branding &amp; Portfolio</dd>
-            <dt>Handwriting</dt><dd>Mynerve &amp; Schoolbell</dd>
-          </dl>
-          <a class="go" href="#cover">← Close the folder</a>
+      <section class="page f-front r collage" aria-label="The Matchbox Family — up close, boxes five to eight">
+        <div class="sheet photos">
+          <span class="rh">And four more</span>
+          <div class="mb-grid">
+            <div class="fit-cell"><figure class="polaroid" style="--rot:1.4deg"><i class="tape" style="--tc:#f6e79a" aria-hidden="true"></i><div class="ph ph-photo"><img src="work/matchbox-family/trio-05-khalbatta.webp" alt="Khalbatta Works matchbox: back, front and open tray with orange match heads, next to red chillies" loading="lazy"></div><figcaption>Grinding gossip since forever.</figcaption></figure></div>
+            <div class="fit-cell"><figure class="polaroid" style="--rot:-1.6deg"><i class="tape" style="--tc:#c4e6a6" aria-hidden="true"></i><div class="ph ph-photo"><img src="work/matchbox-family/trio-06-dabba.webp" alt="Dabba Lovers Co. matchbox: back, front and open tray with green match heads" loading="lazy"></div><figcaption>Three tiers of pure pyaar.</figcaption></figure></div>
+            <div class="fit-cell"><figure class="polaroid" style="--rot:-1.2deg"><i class="tape" style="--tc:#f2a7b8" aria-hidden="true"></i><div class="ph ph-photo"><img src="work/matchbox-family/trio-07-lota.webp" alt="Lota Line matchbox: back, front and open tray with teal match heads" loading="lazy"></div><figcaption>Polished, proud and always full.</figcaption></figure></div>
+            <div class="fit-cell"><figure class="polaroid" style="--rot:1.8deg"><i class="tape" style="--tc:#9fd0f0" aria-hidden="true"></i><div class="ph ph-photo"><img src="work/matchbox-family/trio-08-matka.webp" alt="Matka Mahal matchbox: back, front and open tray with teal match heads" loading="lazy"></div><figcaption>Naturally cool, never cold.</figcaption></figure></div>
+          </div>
         </div>
         <span class="folio">13</span>
       </section>
-      <section class="page f-back l collage" aria-label="The end">
-        <span class="rh">Notes</span>
-        <div class="kcard lined notes-card" style="--rot:-1.1deg">
-          <i class="pclip" aria-hidden="true"></i><i class="tape" style="--tl:62%;--tr:4deg;--tc:#9fd0f0" aria-hidden="true"></i>
-          <p class="big" style="font-size:calc(var(--u)*6.4)">Notes</p>
-          <p class="ruled" style="font-size:calc(var(--u)*3);line-height:calc(var(--u)*4.4)">You read the whole thing.<br>That honestly means a lot.<br>Thank you.</p>
-          <p class="sign" style="margin-top:calc(var(--u)*2)">Hemangi</p>
+      <section class="page f-back l collage divider-page" aria-label="Section: Before you go">
+        <div class="sheet divider divider-sheet">
+          <h2 class="dtitle long">Before you go</h2>
         </div>
         <span class="folio">14</span>
       </section>
+    </div>
+
+    <!-- LEAF 10 · write to me (postcard) / the end -->
+    <div class="leaf">
+      <section class="page f-front r collage" id="say-hi" aria-labelledby="hi-h">
+        <span class="rh rh-tag">Write to me</span>
+        <div class="postcard" style="--rot:1.2deg">
+          <i class="tape" style="--tl:40%;--tr:-3deg;--tc:#f2a7b8" aria-hidden="true"></i>
+          <div class="pc-top">
+            <p class="pc-kicker">Post card</p>
+            <div class="pc-stamp-wrap" aria-hidden="true">
+              <div class="pc-stamp"><img src="work/matchbox-family/front-08-matka.webp" alt=""></div>
+              <span class="pc-postmark">Mumbai<br>2026</span>
+            </div>
+          </div>
+          <h2 id="hi-h" class="big pc-title">Write <span class="hl" style="display:inline-block;transform:rotate(-3deg)">to me.</span></h2>
+          <p class="pc-msg">A job, a project, or just a thought about something you saw here. A few lines is plenty.</p>
+          <p class="sign pc-sign">Hemangi</p>
+          <div class="pc-address">
+            <p class="pc-line"><span class="pc-k">To</span><span class="email" id="email">ganatrahemangi93@gmail.com</span><button class="go copy" type="button">Copy</button></p>
+            <p class="pc-line"><span class="pc-k">Instagram</span><a class="pc-a" href="https://www.instagram.com/hemangiganatra_/" target="_blank" rel="noopener">@hemangiganatra_</a></p>
+            <p class="pc-line"><span class="pc-k">LinkedIn</span><a class="pc-a" href="https://www.linkedin.com/in/hemangi-ganatra-50985a340/" target="_blank" rel="noopener">Connect with me</a></p>
+          </div>
+        </div>
+        <span class="folio">15</span>
+        <i class="tab-back" data-sec="say-hi" style="--t:85%;--h:15%" aria-hidden="true"></i>
+      </section>
+      <section class="page f-back l collage" aria-label="The end">
+        <span class="rh rh-tag">The end</span>
+        <div class="kcard lined notes-card end-card" style="--rot:-1.1deg">
+          <i class="tape" style="--tl:62%;--tr:4deg;--tc:#9fd0f0" aria-hidden="true"></i>
+          <p class="big" style="font-size:calc(var(--u)*6.4)">Thank you.</p>
+          <p class="ruled" style="font-size:calc(var(--u)*3);line-height:calc(var(--u)*4.4)">You read the whole thing.<br>That honestly means a lot.</p>
+          <a class="go end-close" href="#cover">&larr; Close the folder</a>
+        </div>
+        <span class="folio">16</span>
+      </section>
+      <a class="tab" href="#say-hi" data-sec="say-hi" style="--t:85%;--h:15%">Before you go</a>
     </div>
 
     <div class="rings rings-inside" aria-hidden="true">
@@ -1037,8 +1191,24 @@ body:has(#aboutOv:not([hidden])) .desk-hint{visibility:hidden}
   <div class="desk-item" data-hint="Too many tabs open" style="--fx:0.0592;--fy:0.0767;--fw:0.158;--mfx:0.0846;--mfy:0.0581;--r:-7deg;z-index:13" aria-hidden="true"><img src="desk/ipad.webp" alt="" draggable="false"></div>
   <div class="desk-item" data-link="https://neferchipss.github.io/hemangi-portfolio-26/" data-hint="See my centrepiece project" style="--fx:0.7011;--fy:0.0497;--fw:0.085;--mfx:0.5342;--mfy:0.3462;--r:9deg;z-index:14" role="link" tabindex="0" aria-label="Open my centrepiece assignment (opens in a new tab)"><img src="desk/camera.webp" alt="" draggable="false"></div>
   <div class="desk-item" data-hint="I'll reply, promise" style="--fx:0.2554;--fy:0.0626;--fw:0.058;--mfx:0.4882;--mfy:0.0538;--r:13deg;z-index:15" aria-hidden="true"><img src="desk/phone.webp" alt="" draggable="false"></div>
-  <div class="desk-item id-card-item" data-about data-hint="A bit about me" style="--fx:0.9;--fy:0.53;--fw:0.062;--mfx:0.8;--mfy:0.62;--r:-9deg;z-index:16" role="button" tabindex="0" aria-label="About Hemangi: open the ID card">
-    <div class="idcard"><span class="id-top">DESIGNER</span><img class="id-photo" src="chef.jpg" alt="" draggable="false"><b class="id-name">Hemangi Ganatra</b><span class="id-sub">Mumbai · 2026</span><i class="id-bar"></i></div>
+  <div class="desk-item id-card-item" data-about data-hint="Start here: a bit about me" style="--fx:0.425;--fy:0.47;--fw:0.08;--mfx:0.38;--mfy:0.42;--r:-6deg;z-index:16" role="button" tabindex="0" aria-label="About Hemangi: open the ID card">
+    <div class="idcard"><span class="id-top">Designer</span><svg class="id-print" viewBox="0 0 200 226" aria-hidden="true">
+      <defs>
+        <filter id="idPaint" x="-20%" y="-20%" width="140%" height="140%">
+          <feTurbulence type="fractalNoise" baseFrequency=".07" numOctaves="2" seed="3" result="w"/>
+          <feDisplacementMap in="SourceGraphic" in2="w" scale="6" xChannelSelector="R" yChannelSelector="G"/>
+        </filter>
+        <g id="idFlower"><ellipse cx="0" cy="-27" rx="21" ry="29"/><ellipse cx="0" cy="-27" rx="21" ry="29" transform="rotate(72)"/><ellipse cx="0" cy="-27" rx="21" ry="29" transform="rotate(144)"/><ellipse cx="0" cy="-27" rx="21" ry="29" transform="rotate(216)"/><ellipse cx="0" cy="-27" rx="21" ry="29" transform="rotate(288)"/><circle r="15" fill="#fbe3a2"/></g>
+      </defs>
+      <rect width="200" height="226" fill="#fffdf7"/>
+      <image href="about/me-id.webp" x="11" y="11" width="178" height="178"/>
+      <g filter="url(#idPaint)">
+        <use href="#idFlower" fill="#ef8fb1" transform="translate(16,20) rotate(14) scale(.5)"/>
+        <use href="#idFlower" fill="#e46d98" transform="translate(186,58) rotate(-18) scale(.42)"/>
+        <use href="#idFlower" fill="#e46d98" transform="translate(178,196) rotate(24) scale(.55)"/>
+        <use href="#idFlower" fill="#f3a3c0" transform="translate(20,168) rotate(-6) scale(.38)"/>
+      </g>
+    </svg><b class="id-name">Hemangi Ganatra</b><span class="id-sub">Packaging · Brands · Ads · Copy</span></div>
   </div>
   <p class="desk-loading" aria-live="polite">one sec, just tidying up<i>.</i><i>.</i><i>.</i></p>
 </div>
@@ -1046,20 +1216,45 @@ body:has(#aboutOv:not([hidden])) .desk-hint{visibility:hidden}
 <!-- About: the desk ID card flips open into this card -->
 <div class="about-ov" id="aboutOv" role="dialog" aria-modal="true" aria-labelledby="ab-h" hidden>
   <button class="back-note" type="button" data-about-close><svg viewBox="0 0 22 16" aria-hidden="true"><path d="M20 8.5H3M8.5 2.5 2.5 8.5l6 6" fill="none" stroke="#2c1a0c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Back to desk</button>
-  <div class="about-card" tabindex="-1">
-    <figure class="ab-photo"><img src="chef.jpg" alt="Hemangi Ganatra on a footbridge in Mumbai" loading="lazy"><figcaption>Me in Mumbai, 2026. For once, without an iced coffee.</figcaption></figure>
+  <div class="about-card pnt" tabindex="-1">
+    <svg class="pf" viewBox="0 0 600 780" role="img" aria-label="A photo of Hemangi in Mumbai with pink flowers painted over it">
+      <defs>
+        <filter id="pfPaint" x="-20%" y="-20%" width="140%" height="140%">
+          <feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="3" result="w"/>
+          <feDisplacementMap in="SourceGraphic" in2="w" scale="14" xChannelSelector="R" yChannelSelector="G" result="d"/>
+          <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="8" result="g"/>
+          <feColorMatrix in="g" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .5 -.12" result="gw"/>
+          <feComposite in="gw" in2="d" operator="in" result="tex"/>
+          <feMerge><feMergeNode in="d"/><feMergeNode in="tex"/></feMerge>
+        </filter>
+        <filter id="pfShadow" x="-5%" y="-5%" width="115%" height="115%"><feDropShadow dx="5" dy="7" stdDeviation="0" flood-color="#2c1a0c" flood-opacity=".28"/></filter>
+        <g id="pfFlower">
+          <ellipse cx="0" cy="-27" rx="21" ry="29"/>
+          <ellipse cx="0" cy="-27" rx="21" ry="29" transform="rotate(72)"/>
+          <ellipse cx="0" cy="-27" rx="21" ry="29" transform="rotate(144)"/>
+          <ellipse cx="0" cy="-27" rx="21" ry="29" transform="rotate(216)"/>
+          <ellipse cx="0" cy="-27" rx="21" ry="29" transform="rotate(288)"/>
+          <circle r="15" fill="#fbe3a2"/>
+        </g>
+      </defs>
+      <g filter="url(#pfShadow)" transform="rotate(-1.5 300 390)">
+        <rect x="40" y="40" width="520" height="700" fill="#fffdf7"/>
+        <image href="about/me.webp" x="62" y="62" width="476" height="636" preserveAspectRatio="xMidYMin slice"/>
+      </g>
+      <g filter="url(#pfPaint)">
+        <use href="#pfFlower" fill="#ef8fb1" transform="translate(92,118) rotate(12) scale(1.7)"/>
+        <use href="#pfFlower" fill="#e46d98" transform="translate(522,62) rotate(-20) scale(1.4)"/>
+        <use href="#pfFlower" fill="#ef8fb1" transform="translate(548,330) rotate(30) scale(1.8)"/>
+        <use href="#pfFlower" fill="#f3a3c0" transform="translate(64,420) rotate(-8) scale(1.5)"/>
+        <use href="#pfFlower" fill="#e46d98" transform="translate(500,640) rotate(18) scale(1.9)"/>
+        <use href="#pfFlower" fill="#ef8fb1" transform="translate(118,700) rotate(40) scale(1.3)"/>
+        <use href="#pfFlower" fill="#f3a3c0" transform="translate(462,190) rotate(5) scale(.9)"/>
+        <use href="#pfFlower" fill="#f3a3c0" transform="translate(160,560) rotate(-30) scale(.8)"/>
+      </g>
+    </svg>
     <div class="ab-note">
       <h2 id="ab-h" class="big">I get attached to <span class="hl">the things I make.</span></h2>
-      <p>Most of my work starts small. Something I felt, something that happened to me, or something that annoyed me so much I couldn't leave it alone.</p>
-      <p>I didn't plan on caring this much about packaging. Then, during an internship, I got to hold something I'd designed. A real thing, in my own hands. That's still my favourite part.</p>
-      <p>These days it's packaging, brands, ads and a lot of writing. I've never been good at keeping the words and the pictures apart, so I stopped trying.</p>
-      <p>The work is in the green folder. If any of it stays with you, I'd really like to know.</p>
-      <p class="sign">Hemangi</p>
-      <dl class="ab-where">
-        <dt>SMDB</dt><dd>Junior Graphic Designer</dd>
-        <dt>Elevate X</dt><dd>August to November 2026</dd>
-        <dt>Ecole Intuit Lab, Mumbai</dt><dd>Visual Communication</dd>
-      </dl>
+      <p>I design packaging, brands and ads, and I write the words that go on them.</p>
     </div>
   </div>
 </div>
@@ -1208,6 +1403,7 @@ body:has(#aboutOv:not([hidden])) .desk-hint{visibility:hidden}
   window.openAbout=function(){
     if(!ov || !ov.hidden) return;
     lastFocus=document.activeElement;
+    var idc=scene.querySelector('.id-card-item'); if(idc) idc.classList.add('seen');
     ov.hidden=false; void ov.offsetWidth; ov.classList.add('on');
     ov.querySelector('.about-card').focus({preventScroll:true});
   };
@@ -1947,7 +2143,7 @@ body:has(#aboutOv:not([hidden])) .desk-hint{visibility:hidden}
     else if(cur===1) pageno.textContent='Inside cover – page 1';
     else if(cur===N) pageno.textContent='Page 18 – back board';
     else { var a=leaves[cur-1].querySelector('.f-back .folio'), b=leaves[cur].querySelector('.f-front .folio');
-      pageno.textContent='Pages '+(a?a.textContent:'')+'–'+(b?b.textContent:'')+' / 14'; }
+      pageno.textContent='Pages '+(a?a.textContent:'')+'–'+(b?b.textContent:'')+' / 16'; }
     if(cur>0) hint.style.opacity='0';
   }
 
@@ -2028,7 +2224,7 @@ body:has(#aboutOv:not([hidden])) .desk-hint{visibility:hidden}
     var side=e.clientX>=mid?'next':'prev';
     var idx= side==='next'? cur : cur-1;
     if(idx<0||idx>=N) return;
-    drag={side:side,idx:idx,x:e.clientX,pw:pw,p:0,moved:0,leaf:leaves[idx]};
+    drag={side:side,idx:idx,x:e.clientX,pw:pw,p:0,moved:0,leaf:leaves[idx],zoom:window.zoomTarget?window.zoomTarget(e.target):null};
     if(stage.setPointerCapture) stage.setPointerCapture(e.pointerId);
   });
   stage.addEventListener('pointermove',function(e){
@@ -2061,7 +2257,7 @@ body:has(#aboutOv:not([hidden])) .desk-hint{visibility:hidden}
     if(!drag) return;
     var d=drag, lf=d.leaf; drag=null;
     lf.classList.remove('drag');
-    if(d.moved<6){ if(Date.now()>=busy){ d.side==='next'?next():prev(); } return; }
+    if(d.moved<6){ if(d.zoom){ window.openZoom(d.zoom); return; } if(Date.now()>=busy){ d.side==='next'?next():prev(); } return; }
     lf.style.transform='';
     if(d.p>0.28){ d.side==='next'?goTo(cur+1,false):goTo(cur-1,false); }
     else { lf.classList.add('moving'); lf.style.zIndex=300; setTimeout(function(){ lf.classList.remove('moving'); render(); },1000); }
@@ -2120,4 +2316,36 @@ body:has(#aboutOv:not([hidden])) .desk-hint{visibility:hidden}
 })();
 </script>
 
+<div class="zoom-ov" id="zoomOv" role="dialog" aria-modal="true" aria-label="Photo, enlarged" tabindex="-1" hidden><figure class="zoom-card"><img alt=""><p></p></figure></div>
+<script>
+(function(){
+  var ov=document.getElementById('zoomOv'), img=ov.querySelector('img'), cap=ov.querySelector('p'), last=null;
+  var still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  window.zoomTarget=function(t){ var im=t&&t.closest&&t.closest('.page.collage img'); return im||null; };
+  window.openZoom=function(im){
+    if(!im) return;
+    last=document.activeElement;
+    img.src=im.currentSrc||im.src; img.alt=im.alt||'';
+    var f=im.closest('figure'), fc=f&&f.querySelector('figcaption');
+    cap.textContent= fc? fc.textContent.replace(/\s+/g,' ').trim() : '';
+    ov.setAttribute('aria-label', im.alt||'Photo, enlarged');
+    ov.hidden=false; void ov.offsetWidth; ov.classList.add('on'); ov.focus({preventScroll:true});
+  };
+  function close(){
+    if(ov.hidden) return;
+    ov.classList.remove('on');
+    setTimeout(function(){ ov.hidden=true; img.removeAttribute('src'); if(last&&last.focus) last.focus({preventScroll:true}); }, still?0:220);
+  }
+  ov.addEventListener('click',close);
+  addEventListener('keydown',function(e){ if(!ov.hidden && (e.key==='Escape'||e.key==='Enter'||e.key===' ')){ e.preventDefault(); e.stopPropagation(); close(); } else if(!ov.hidden && e.key!=='Tab'){ e.stopPropagation(); } },true);
+  // stacked pages (phones and short screens): a plain tap opens the photo
+  document.addEventListener('click',function(e){
+    if(!ov.hidden) return;
+    var bk=document.querySelector('.binder'); if(!bk) return;
+    var stacked=!matchMedia('(min-width:900px) and (min-height:560px)').matches;
+    if(!stacked) return;
+    var im=window.zoomTarget(e.target); if(im){ e.preventDefault(); window.openZoom(im); }
+  });
+})();
+</script>
 </body></html>
