@@ -1,3 +1,4 @@
+1
 <!doctype html>
 <html lang="en" class="loading">
 <head>
@@ -127,9 +128,23 @@ button.card:hover .card-in,button.card:focus-visible .card-in{transform:translat
 .ct-t .ln2{text-align:right}
 .ct-row{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap}
 .ct-p{color:var(--w);font-size:clamp(20px,2.2vw,32px);line-height:1.2;max-width:24ch;margin:0}
-.mail{display:flex;flex-direction:column;align-items:flex-start;gap:6px;background:var(--y);color:var(--k);padding:20px 28px 18px;border-radius:999px;transition:transform .35s var(--ease)}
-.mail:hover{transform:rotate(-2deg) scale(1.03)}
-.mail em{font-family:var(--disp);font-style:normal;font-weight:800;font-size:clamp(28px,3.4vw,52px);font-stretch:125%;text-transform:uppercase;line-height:.9}
+.mail-w{display:flex;flex-direction:column;align-items:center;gap:14px}
+.mail-q{color:var(--w)}
+.mail{position:relative;width:clamp(210px,19vw,270px);aspect-ratio:1;border-radius:50%;background:var(--y);color:var(--k);display:grid;place-items:center;padding:0;transform:rotate(-9deg);transition:transform .45s var(--ease)}
+.mail .ring{position:absolute;inset:0;width:100%;height:100%;animation:mring 22s linear infinite}
+.mail .ring text{font-family:var(--disp);font-weight:800;font-size:15.5px;letter-spacing:.06em;font-stretch:125%;fill:var(--k)}
+.mail .mid{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
+.mail .ad{font-family:var(--mono);font-size:clamp(13px,1.25vw,16.5px);line-height:1.15;font-weight:500}
+.mail .ad i{font-style:normal;opacity:.65}
+.mail #mail-s{font-size:11px;border-top:1.5px solid;padding-top:5px}
+.mail::after{content:'';position:absolute;right:9%;bottom:9%;width:24%;height:24%;border-radius:0 0 0 100%;background:linear-gradient(135deg,transparent 49%,#fff8b8 50%,#e6c400 100%);box-shadow:-4px -4px 8px rgba(0,0,0,.18);transform-origin:100% 100%;transform:scale(.35);transition:transform .45s var(--ease)}
+.mail:hover{transform:rotate(-3deg) scale(1.04)}
+.mail:hover::after,.mail:focus-visible::after{transform:scale(1)}
+.mail.got{animation:mgot .9s var(--ease)}
+.mail.got .ring{animation-duration:2.5s}
+@keyframes mring{to{transform:rotate(360deg)}}
+@keyframes mgot{0%{transform:rotate(-3deg) scale(1.04)}30%{transform:rotate(-30deg) scale(.86) translateY(-6px)}65%{transform:rotate(372deg) scale(1.12)}100%{transform:rotate(351deg) scale(1)}}
+@media (prefers-reduced-motion:reduce){.mail .ring,.mail.got{animation:none}}
 .soc{display:flex;gap:26px;list-style:none;margin:0;padding:0}
 .soc a{text-decoration:none;border-bottom:1.5px solid}
 .foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--w);opacity:.7}
@@ -153,7 +168,81 @@ button.card:hover .card-in,button.card:focus-visible .card-in{transform:translat
 .strip.grab{cursor:grabbing;user-select:none}
 .strip figure{margin:0;flex:0 0 auto;width:clamp(260px,34vw,520px)}
 .strip img{width:100%;aspect-ratio:4/5;object-fit:cover;border:2px solid var(--k);background:#eee}
+.strip.fit figure{width:min(420px,78vw)}
+.strip.fit img{aspect-ratio:auto;height:auto;object-fit:contain}
 .strip figcaption{padding-top:8px;font-size:14px}
+.bt{display:grid;grid-template-columns:minmax(240px,420px) minmax(0,1fr);gap:clamp(24px,6vw,96px);align-items:center;padding:10px var(--pad) 46px;max-width:1160px}
+.bt-stage{position:relative;background:var(--y);height:min(78vh,660px);display:flex;justify-content:center;align-items:flex-end;overflow:hidden;perspective:900px}
+.bt-rig{position:relative;height:93%;aspect-ratio:420/1308;transition:transform .6s var(--ease);filter:drop-shadow(18px 4px 9px rgba(70,45,0,.38))}
+.bt-rig canvas,.bt-shine{position:absolute;inset:0;width:100%;height:100%;display:block}
+.bt-lbl{transform-origin:50% 72%}
+.bt-shine{mix-blend-mode:screen;pointer-events:none;background:linear-gradient(100deg,transparent 38%,rgba(255,255,255,.26) 47%,rgba(255,255,255,.05) 54%,transparent 62%) 50% 0/300% 100% no-repeat;transition:background-position .6s var(--ease);-webkit-mask-size:100% 100%;mask-size:100% 100%}
+.bt-side .hd{margin:0 0 10px;font-family:var(--disp);font-weight:800;text-transform:uppercase;font-stretch:125%;font-size:clamp(28px,3.2vw,48px);line-height:.9}
+.bt-cap{margin:0 0 24px;min-height:3.2em}
+.bt-cap b{display:block;font-family:var(--disp);font-weight:800;text-transform:uppercase;font-stretch:115%;font-size:22px}
+.bt-pick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,2vw,26px);max-width:560px}
+.bt-s{display:flex;flex-direction:column;align-items:center;gap:12px;padding:6px 0 0;background:none;border:0;cursor:pointer;color:var(--k);text-align:center}
+.bt-t{display:block;width:100%;aspect-ratio:1;border-radius:50%;overflow:hidden;transition:transform .45s var(--ease),filter .45s var(--ease)}
+.bt-t img{width:100%;height:100%;object-fit:cover;transform:scale(1.3);display:block}
+.bt-t.cut{border-radius:0;overflow:visible;filter:drop-shadow(0 3px 2px rgba(0,0,0,.18))}
+.bt-t.cut img{transform:none;object-fit:contain}
+.bt-n{font-size:10.5px;line-height:1.3;opacity:.55;padding-bottom:5px;border-bottom:2px solid transparent;transition:opacity .3s,border-color .3s}
+.bt-s:nth-child(odd) .bt-t{transform:rotate(-4deg)}
+.bt-s:nth-child(even) .bt-t{transform:rotate(5deg)}
+.bt-s:hover .bt-t{transform:translateY(-4px) rotate(-9deg) scale(1.05)}
+.bt-s[aria-checked="true"] .bt-t{transform:translateY(-8px) rotate(-6deg) scale(1.1);filter:drop-shadow(0 12px 10px rgba(0,0,0,.28))}
+.bt-s[aria-checked="true"] .bt-n{opacity:1;border-color:var(--k)}
+.bt-s:focus-visible{outline:2px solid var(--k);outline-offset:6px}
+.bt-hint{margin-top:22px;opacity:.7;display:flex;align-items:center;gap:8px}
+.ws{padding:10px var(--pad) 50px}
+.ws-store{position:relative;background:linear-gradient(#f5f4f2 0,#f5f4f2 calc(100% - 46px),#e7e4df calc(100% - 46px));padding-bottom:46px;overflow:hidden}
+.ws-sign{display:flex;align-items:center;flex-wrap:wrap}
+.ws-sign b{background:#e60012;color:#fff;font-family:var(--disp);font-weight:800;text-transform:uppercase;font-stretch:120%;font-size:clamp(17px,2vw,28px);line-height:1;padding:13px 18px 12px}
+.ws-sign span{padding:8px 16px;opacity:.7}
+.ws-shop{display:grid;grid-template-columns:clamp(84px,13%,150px) minmax(0,1fr);align-items:end;gap:clamp(8px,2vw,30px);max-width:1240px;margin:0 auto;padding:0 clamp(10px,3vw,50px) 22px;background:linear-gradient(transparent calc(100% - 22px),#e7e4df 0)}
+.ws-standee{position:relative;aspect-ratio:204/434;margin-bottom:6px;background:#fff url(work/wear-your-stage/mockup-01-store-sign.webp) no-repeat;background-size:539.2% auto;background-position:14.53% 33.69%;box-shadow:0 12px 18px rgba(0,0,0,.16);outline:3px solid #b98a55;z-index:2}
+.ws-standee::after{content:'';position:absolute;left:12%;right:12%;bottom:-12px;height:12px;background:linear-gradient(#a37445,#7d5630)}
+.ws-rail{position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(4px,1.2vw,18px);padding:30px clamp(4px,1vw,14px) 0}
+.ws-bar2{display:none}
+.ws-bar{position:absolute;left:-6px;right:-6px;top:45px;height:7px;border-radius:4px;background:linear-gradient(#ffffff,#c9c9c9 40%,#8d8d8d 70%,#d6d6d6);box-shadow:0 3px 4px rgba(0,0,0,.18)}
+.ws-bar::before,.ws-bar::after{content:'';position:absolute;top:-6px;width:7px;height:19px;border-radius:2px;background:linear-gradient(90deg,#bdbdbd,#f4f4f4,#9c9c9c)}
+.ws-bar::before{left:-4px}.ws-bar::after{right:-4px}
+.ws-tee{position:relative;padding:0;background:none;border:0;cursor:pointer;transform-origin:50% 1%;transition:transform .55s var(--ease),opacity .55s var(--ease);z-index:1}
+.ws-tee img{width:100%;display:block;filter:drop-shadow(0 10px 8px rgba(0,0,0,.12));transition:opacity .5s}
+.ws-tee:hover{animation:wsswing 1.2s var(--ease)}
+@keyframes wsswing{25%{transform:rotate(3.5deg)}55%{transform:rotate(-2.5deg)}80%{transform:rotate(1deg)}}
+.ws-tee[aria-checked="true"]{transform:translateY(-14px);opacity:.25;animation:none}
+.ws-tag{position:absolute;left:59%;top:15%;background:#fff;border:1px solid #d4d4d4;font-family:var(--mono);font-size:clamp(8px,.8vw,10.5px);text-transform:uppercase;padding:3px 6px;transform:rotate(7deg);box-shadow:0 1px 3px rgba(0,0,0,.14);white-space:nowrap}
+.ws-tag b{color:#e60012;font-weight:500}
+.ws-look{display:grid;grid-template-columns:minmax(200px,400px) minmax(0,1fr);gap:clamp(22px,6vw,90px);align-items:center;padding:36px clamp(14px,5vw,80px) 6px;max-width:1080px;margin:0 auto}
+.ws-fit{position:relative}
+.ws-big{width:100%;display:block;transform-origin:0 0;filter:drop-shadow(0 16px 14px rgba(0,0,0,.15));transition:opacity .4s}
+.ws-worn{position:absolute;right:-14%;top:4%;width:31%;aspect-ratio:1;background-color:#fff;background-repeat:no-repeat;border:6px solid #fff;box-shadow:0 10px 18px rgba(0,0,0,.2);transform:rotate(5deg);transform-origin:50% -20px}
+.ws-worn::before{content:'';position:absolute;left:50%;top:-30px;width:1.5px;height:24px;background:#8d8d8d}
+.ws-worn::after{content:'';position:absolute;left:calc(50% - 5px);top:-36px;width:11px;height:11px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff,#9a9a9a)}
+.ws-worn[hidden]{display:none}
+.ws-at{color:#e60012}
+.ws-story h4{font-family:var(--disp);font-weight:800;text-transform:uppercase;font-stretch:125%;font-size:clamp(34px,4.6vw,70px);line-height:.88;margin:8px 0 14px}
+.ws-story p{margin:0 0 28px;max-width:36ch;font-size:17px;line-height:1.4}
+.ws-acc-h{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.ws-accs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;max-width:440px}
+.ws-a{display:flex;flex-direction:column;gap:7px;padding:0;background:none;border:0;cursor:pointer;color:var(--k);text-align:left}
+.ws-ph{display:block;width:100%;aspect-ratio:1;background-color:#fff;background-repeat:no-repeat;border:1.5px solid #d9d9d9;transition:border-color .3s,transform .4s var(--ease)}
+.ws-a:hover .ws-ph{transform:translateY(-3px)}
+.ws-a[aria-pressed="true"] .ws-ph{border-color:#e60012;box-shadow:inset 0 0 0 2px #e60012}
+.ws-an{font-family:var(--mono);font-size:9.5px;text-transform:uppercase;line-height:1.25;opacity:.7}
+.ws-camp{display:grid;grid-template-columns:8fr 3fr 3fr;gap:clamp(8px,1.4vw,18px);max-width:1240px;margin:44px auto 0;padding:0 clamp(10px,3vw,50px)}
+.ws-camp figure{margin:0;min-width:0}
+.ws-camp img{width:100%;display:block;border:2px solid var(--k);background:#eee}
+.ws-camp figcaption{padding-top:8px;font-size:14px}
+.ws-camp figcaption b{display:block;font-family:var(--disp);font-weight:800;text-transform:uppercase;font-stretch:115%;font-size:18px}
+@media (max-width:700px){.ws-look{grid-template-columns:1fr}.ws-fit{max-width:300px;margin:0 auto}.ws-tag{display:none}
+  .ws-rail{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:22px}
+  .ws-rail .ws-bar{position:relative;left:auto;right:auto;top:auto;grid-column:1/-1;grid-row:1;align-self:start;margin:15px -6px 0;display:block}
+  .ws-rail .ws-bar2{grid-row:2}
+  .ws-tee:nth-of-type(-n+3){grid-row:1}.ws-tee:nth-of-type(n+4){grid-row:2}.ws-tee:nth-of-type(3n+1){grid-column:1}.ws-tee:nth-of-type(3n+2){grid-column:2}.ws-tee:nth-of-type(3n){grid-column:3}
+  .ws-camp{grid-template-columns:1fr 1fr}.ws-camp figure:first-child{grid-column:1/-1}}
+@media (max-width:700px){.bt{grid-template-columns:1fr}.bt-stage{height:62vh}.bt-pick{gap:10px}.bt-n{font-size:9px}}
 .strip figcaption b{display:block;font-family:var(--disp);font-weight:800;text-transform:uppercase;font-stretch:115%;font-size:18px}
 .drag-n{padding:0 var(--pad) 30px;display:flex;align-items:center;gap:8px}
 .grid8{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;padding:20px var(--pad) 40px}
@@ -265,8 +354,9 @@ button.card:hover .card-in,button.card:focus-visible .card-in{transform:translat
     <h2 id="contact-h" class="ct-t disp"><span class="ln ln1" data-split>Let&rsquo;s</span><span class="ln ln2" data-split>talk.</span></h2>
     <div class="ct-row">
       <p class="ct-p ser">Write first. A job, a project, or just a thought about something you saw here. From Mumbai to wherever you are, a few lines is plenty.</p>
-      <div style="display:flex;flex-direction:column;gap:22px;align-items:flex-start">
-        <button class="mail" id="mail" data-mail="ganatrahemangi93@gmail.com"><span class="lbl">First step to making something together?</span><em>Copy my email</em><small class="lbl" id="mail-s">ganatrahemangi93@gmail.com &middot; click to copy</small></button>
+      <div class="mail-w">
+        <span class="lbl mail-q">First step to making something together?</span>
+        <button class="mail" id="mail" data-mail="ganatrahemangi93@gmail.com" aria-label="Copy my email, ganatrahemangi93@gmail.com"><svg class="ring" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="mail-c" d="M100,100 m-82,0 a82,82 0 1,1 164,0 a82,82 0 1,1 -164,0"/></defs><circle cx="100" cy="100" r="66" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 4"/><text><textPath href="#mail-c" textLength="510">COPY MY EMAIL &#10022; COPY MY EMAIL &#10022; </textPath></text></svg><span class="mid"><span class="ad">ganatrahemangi93<br><i>@gmail.com</i></span><small class="lbl" id="mail-s">click to copy</small></span></button>
         <ul class="soc lbl">
           <li><a href="https://www.instagram.com/hemangiganatra_/" target="_blank" rel="noopener">Instagram &#8599;</a></li>
           <li><a href="https://www.linkedin.com/in/hemangi-ganatra-50985a340/" target="_blank" rel="noopener">LinkedIn &#8599;</a></li>
@@ -328,30 +418,13 @@ button.card:hover .card-in,button.card:focus-visible .card-in{transform:translat
       brief:'Get India to care about the Tour de France, through one global fashion brand.',
       idea:'People follow people before they follow a sport. So each UT tee tells one rider’s big stage, and you pick who to back.',
       made:'The tees, labels, caps and store, plus a pick-your-rider idea and a monsoon ride in Mumbai.',
-      g:[['wear-your-stage/mockup-01-store-sign.webp','Wear Your Stage sign next to the four tees in a UNIQLO store in Mumbai','In store','how it could look in Mumbai'],
-         ['wear-your-stage/mockup-06-store-banner.webp','Wear Your Stage store banner','The banner','you’d see this first'],
-         ['wear-your-stage/mockup-02-shopper.webp','A shopper with the Wear Your Stage tees','The bag','and take someone home'],
-         ['wear-your-stage/tee-1-girmay-first-not-last.webp','First. Not last. tee','First. Not last.','Girmay, first Black African to win a stage'],
-         ['wear-your-stage/tee-2-abrahamsen-never-waiting.webp','Never waiting. tee','Never waiting.','Abrahamsen, weeks after a broken collarbone'],
-         ['wear-your-stage/tee-3-thomas-not-the-plan.webp','Not the plan. tee','Not the plan.','Thomas, the helper who won it all'],
-         ['wear-your-stage/tee-4-vollering-close-the-gap.webp','Close the gap. tee','Close the gap.','Vollering, second, then first a year later'],
-         ['wear-your-stage/mockup-04-back-print-thomas.webp','Back print: Geraint Thomas, Tour winner 2018, Not the plan','From the back','Thomas'],
-         ['wear-your-stage/mockup-05-back-print-girmay.webp','Back print for Biniam Girmay','From the back','Girmay'],
-         ['wear-your-stage/mockup-07-neck-label.webp','Wear Your Stage neck label','The neck label','the story’s inside'],
-         ['wear-your-stage/mockup-09-caps.webp','Wear Your Stage caps','Caps','for the sun'],
-         ['wear-your-stage/mockup-08-bucket-hats.webp','Wear Your Stage bucket hats','Bucket hats','for the monsoon']]},
+      g:[]},
     dtl:{n:'02',key:'dtl',slug:'drop-the-label',client:'Tuborg',title:'Drop the Label.',hero:'drop-the-label/hero.webp',
       q:'Green, Strong and Classic become…',role:'Student project · Packaging, advertising and copy',
       brief:'Use Tuborg to take some pressure off young people who feel judged all the time.',
       idea:'We size each other up in seconds, the way we read a label. So Tuborg drops its own.',
       made:'Four new labels, a neck label and the launch posts.',
-      g:[['drop-the-label/old-label.webp','An empty Tuborg Strong bottle lying on dry leaves','Before','the old label'],
-         ['drop-the-label/bottle.webp','Tuborg bottle with a Take Me As I Am neck label','After','Take Me As I Am'],
-         ['drop-the-label/coaster-take-me-as-i-am.webp','Tuborg label in white and gold that reads Take Me As I Am','Take Me As I Am',''],
-         ['drop-the-label/coaster-just-me.webp','Tuborg label in green and blue that reads Just Me','Just Me',''],
-         ['drop-the-label/coaster-simply-me.webp','Tuborg label in blue and gold that reads Simply Me','Simply Me',''],
-         ['drop-the-label/coaster-unlabelled.webp','Tuborg label in black, gold and yellow that reads Unlabelled','Unlabelled',''],
-         ['drop-the-label/post-drop-the-label.webp','Instagram post from Tuborg: five green bottles with #Drop the label.','Launch post','#DropTheLabel'],
+      g:[['drop-the-label/post-drop-the-label.webp','Instagram post from Tuborg: five green bottles with #Drop the label.','Launch post','#DropTheLabel'],
          ['drop-the-label/post-come-as-you-are.webp','Instagram post from Tuborg: friends laughing with bottles, with the line Come as you are.','Launch post','Come as you are.'],
          ['drop-the-label/post-no-labels.webp','Instagram post from Tuborg: a crowd lifting a dancer, with the line No labels. Just vibes.','Launch post','No labels. Just vibes.']]},
     mbx:{n:'03',key:'mbx',slug:'the-matchbox-family',client:'Nostalgia on Fire',title:'The Matchbox Family.',hero:'matchbox-family/family.webp',
@@ -437,12 +510,13 @@ button.card:hover .card-in,button.card:focus-visible .card-in{transform:translat
     h+='<div class="pj-bar"><span><b>'+p.n+'</b>'+esc(p.title.replace('.',''))+'</span><button class="pj-x" id="pj-x">Close <i aria-hidden="true">&times;</i></button></div>';
     h+='<div class="pj-hero"><div class="cl lbl">'+p.n+' &middot; '+esc(p.client)+'</div><h2 id="pj-h" class="hd">'+esc(p.title)+'</h2><div class="q">'+esc(p.q)+'</div></div>';
     h+='<div class="pj-cols"><div><h4 class="lbl">'+STAR+'The brief</h4><p>'+esc(p.brief)+'</p></div><div><h4 class="lbl">'+STAR+'The idea</h4><p>'+esc(p.idea)+'</p></div><div><h4 class="lbl">'+STAR+(k==='mbx'?'How I made it':'What I made')+'</h4><p>'+esc(p.made)+'</p></div></div>';
-    h+='<div class="pj-role lbl">'+esc(p.role)+'</div><div class="strip" tabindex="0" aria-label="Photos, scroll sideways">';
+    h+='<div class="pj-role lbl">'+esc(p.role)+'</div>';if(k==='dtl')h+=bottleHTML();if(k==='wys')h+=railHTML();
+    if(p.g.length){h+='<div class="strip'+(k==='dtl'?' fit':'')+'" tabindex="0" aria-label="Photos, scroll sideways">';
     p.g.forEach(function(g){h+='<figure><img src="'+W+g[0]+'" alt="'+esc(g[1])+'" loading="lazy" draggable="false"><figcaption><b>'+esc(g[2])+'</b>'+esc(g[3])+'</figcaption></figure>';});
-    h+='</div><div class="drag-n lbl">'+STAR+'Drag or scroll sideways</div>';
+    h+='</div><div class="drag-n lbl">'+STAR+'Drag or scroll sideways</div>';}
     if(p.fronts){h+='<div class="grid8"><h4 class="hd">Eight fronts</h4>';p.fronts.forEach(function(f){h+='<figure><img src="'+W+'matchbox-family/'+f[0]+'.webp" alt="'+esc(f[1])+' front: '+esc(f[2])+'" loading="lazy"><figcaption class="lbl">'+esc(f[1])+'</figcaption></figure>';});h+='</div>';}
     h+='<button class="pj-next" data-next="'+nx.key+'"><small class="lbl">Next project</small><span class="hd">'+esc(nx.title)+' &rarr;</span></button>';
-    pj.innerHTML=h;pj.dataset.p=k;pj.scrollTop=0;stripDrag(pj.querySelector('.strip'));
+    pj.innerHTML=h;pj.dataset.p=k;pj.scrollTop=0;var sp=pj.querySelector('.strip');if(sp)stripDrag(sp);if(k==='dtl')bottleInit();if(k==='wys')railInit();
   }
   function openP(k,e){
     if(!P[k])return;last=document.activeElement;cur=k;
@@ -460,6 +534,9 @@ button.card:hover .card-in,button.card:focus-visible .card-in{transform:translat
   }
   pj.addEventListener('click',function(e){
     if(e.target.closest('#pj-x'))return closeP();
+    var bs=e.target.closest('.bt-s');if(bs)return relabel(+bs.dataset.i);
+    var wt=e.target.closest('.ws-tee');if(wt)return pickRider(+wt.dataset.i);
+    var wa=e.target.closest('.ws-a');if(wa)return wearAcc(+wa.dataset.a);
     var n=e.target.closest('.pj-next');if(n){var k=n.dataset.next;cur=k;render(k);history.replaceState(null,'','#'+P[k].slug);var x=document.getElementById('pj-x');if(x)x.focus({preventScroll:true});}
   });
   addEventListener('keydown',function(e){if(e.key==='Escape'&&cur)closeP();
@@ -474,11 +551,180 @@ button.card:hover .card-in,button.card:focus-visible .card-in{transform:translat
     s.addEventListener('wheel',function(e){if(Math.abs(e.deltaY)>Math.abs(e.deltaX)&&s.scrollWidth>s.clientWidth){var b=s.scrollLeft;s.scrollLeft+=e.deltaY;if(s.scrollLeft!==b)e.preventDefault();}},{passive:false});
   }
 
+  /* ---------- Drop the Label: the real bottle, relabelled ----------
+     The After photo is lifted off its blue backdrop. Each new label is cut from its coaster, laid flat,
+     wrapped round the glass a column at a time, then shaded and wetted so it sits in the photo. */
+  var LBL=[
+    {img:'drop-the-label/coaster-take-me-as-i-am.webp',name:'Take Me As I Am',sub:'White and gold, the one that launched it.',orig:1},
+    {img:'drop-the-label/coaster-just-me.webp',name:'Just Me',sub:'Green and blue.',neck:['JUST','ME'],band:'#3aa845',ink:'#ffffff'},
+    {img:'drop-the-label/coaster-simply-me.webp',name:'Simply Me',sub:'Blue and gold.',neck:['SIMPLY','ME'],band:'#1f3c8f',ink:'#e8c35a'},
+    {img:'drop-the-label/coaster-unlabelled.webp',name:'Unlabelled',sub:'Black, gold and yellow.',neck:['UN-','LABELLED'],band:'#151515',ink:'#ffdf1b'}];
+  var BT={cx:223,R:196,T:[352,784,2.9,1.2,1.1],cur:0,on:0,busy:false,lay:{}},btP={};
+  function btImg(s){return btP[s]||(btP[s]=new Promise(function(ok,no){var i=new Image();i.onload=function(){ok(i);};i.onerror=no;i.src=W+s;}));}
+  function btCv(w,h){var c=document.createElement('canvas');c.width=w;c.height=h;return c;}
+  /* lift the photo off its backdrop: only blue reachable from the edges (row by row) goes, so the navy type stays */
+  function btKey(b){var w=b.width,h=b.height,K=btCv(w,h),x=K.getContext('2d');x.drawImage(b,0,0);
+    var im=x.getImageData(0,0,w,h),d=im.data,N=w*h,kk=new Float32Array(N),seen=new Uint8Array(N),row=new Uint8Array(N),st=[],p,i,X,Y;
+    for(p=0;p<N;p++){i=p*4;kk[p]=d[i+2]-Math.max(d[i],d[i+1]);}
+    for(Y=0;Y<h;Y++){for(X=0;X<w&&kk[Y*w+X]>4;X++)row[Y*w+X]=1;for(X=w-1;X>=0&&kk[Y*w+X]>4;X--)row[Y*w+X]=1;}
+    function go(q){if(!seen[q]&&kk[q]>4){seen[q]=1;st.push(q);}}
+    for(X=0;X<w;X++){go(X);go((h-1)*w+X);}for(Y=0;Y<h;Y++){go(Y*w);go(Y*w+w-1);}
+    while(st.length){p=st.pop();X=p%w;if(X>0)go(p-1);if(X<w-1)go(p+1);if(p>=w)go(p-w);if(p<N-w)go(p+w);}
+    for(p=0;p<N;p++)if(seen[p]&&(row[p]||p<w*200)){i=p*4;var a=Math.max(0,Math.min(1,1-(kk[p]-14)/30));d[i+3]=a*255;d[i+2]-=kk[p]*(1-a)*.9;}
+    x.putImageData(im,0,0);K.px=d;return K;}
+  /* a coaster's label, cut out of the grey coaster round it */
+  function btCut(c){var w=c.width,h=c.height,S=btCv(w,h),x=S.getContext('2d');x.drawImage(c,0,0);
+    var im=x.getImageData(0,0,w,h),d=im.data,N=w*h,ok=new Uint8Array(N),seen=new Uint8Array(N),st=[],p,i,g=(Math.round(h*.5)*w+Math.round(w*.09))*4,G=[d[g],d[g+1],d[g+2]];
+    for(p=0;p<N;p++){i=p*4;ok[p]=d[i+3]>200&&!(Math.abs(d[i]-G[0])<16&&Math.abs(d[i+1]-G[1])<16&&Math.abs(d[i+2]-G[2])<16);}
+    p=(h>>1)*w+(w>>1);seen[p]=1;st.push(p);
+    while(st.length){p=st.pop();var X=p%w;[X>0?p-1:-1,X<w-1?p+1:-1,p-w,p+w].forEach(function(n){if(n>=0&&n<N&&!seen[n]&&ok[n]){seen[n]=1;st.push(n);}});}
+    for(p=0;p<N;p++)if(!seen[p])d[p*4+3]=0;x.putImageData(im,0,0);return S;}
+  /* the old label photo, unwrapped off its own bottle */
+  function btPlace(f,T,src,ax,ay,grow){f.save();f.translate(T[0],T[1]);f.rotate(T[2]*Math.PI/180);f.scale(T[3]*T[4]*(grow||1),T[3]*(grow||1));f.translate(-ax,-ay);f.drawImage(src,0,0);f.restore();}
+  function btLabish(d,i){var r=d[i],g=d[i+1],b=d[i+2],l=(r+g+b)/3;return d[i+3]>200&&((l>150&&g-r<40)||(r>110&&r>g-5));}
+  /* build one label as a layer the size of the photo */
+  function btLayer(L){if(BT.lay[L.img])return BT.lay[L.img];
+    BT.lay[L.img]=Promise.all([btImg(L.img)]).then(function(r){
+      var K=BT.K,w=K.width,h=K.height,F=btCv(w,h),f=F.getContext('2d'),C=btCv(w,h),c=C.getContext('2d'),cx=BT.cx,R=BT.R,x,y;
+      btPlace(f,BT.T,btCut(r[0]),395,115);
+      for(x=Math.ceil(cx-R);x<cx+R;x++)c.drawImage(F,cx+R*Math.asin((x+.5-cx)/R),0,1,h,x,0,1,h);
+      c.globalCompositeOperation='destination-in';c.drawImage(K,0,0);c.globalCompositeOperation='source-over';
+      /* where the photo's label wraps further round than ours, stretch our edge over it */
+      var im=c.getImageData(0,0,w,h),d=im.data,P=K.px;
+      var A=[],Z=[];for(y=0;y<h;y++){A[y]=Z[y]=-1;if(y<640)continue;for(x=0;x<w;x++)if(d[(y*w+x)*4+3]>200){if(A[y]<0)A[y]=x;Z[y]=x;}}
+      for(y=648;y<h;y++){var a=A[y],z=Z[y];if(a<0||z-a<220)continue;
+        [[a,-1,A],[z,1,Z]].forEach(function(e){if(Math.abs(e[2][y-8]-e[0])>12)return;var s=(y*w+e[0])*4,q,j,run=[],hit=0;
+          for(q=e[0]+e[1];q>=0&&q<w&&P[(y*w+q)*4+3]>128&&run.length<30;q+=e[1]){run.push(q);if(btLabish(P,(y*w+q)*4))hit++;}
+          if(run.length&&hit/run.length>.4)run.forEach(function(q){j=(y*w+q)*4;d[j]=d[s];d[j+1]=d[s+1];d[j+2]=d[s+2];d[j+3]=255;});});}
+      c.putImageData(im,0,0);
+      /* the neck band, over the photo's */
+      var tl=function(X){return 237-.325*(X-170);};
+      c.save();c.beginPath();c.moveTo(100,tl(100));c.quadraticCurveTo(215,tl(215)+10,330,tl(330));c.lineTo(330,tl(330)+131);c.quadraticCurveTo(215,tl(215)+141,100,tl(100)+131);c.closePath();c.clip();
+      var bg=L.band;if(bg==='gold'){bg=c.createLinearGradient(120,0,315,0);bg.addColorStop(0,'#8a6a1c');bg.addColorStop(.4,'#f3d77a');bg.addColorStop(.62,'#c9a640');bg.addColorStop(1,'#6d5212');}
+      c.fillStyle=bg;c.fillRect(90,140,250,300);
+      c.translate(214,302);c.rotate(-.315);c.fillStyle=L.ink;c.textAlign='center';c.font='800 '+(L.neck.length>1?44:50)+'px Anybody, sans-serif';
+      if(L.neck.length>1){c.fillText(L.neck[0],0,-6);c.fillText(L.neck[1],0,40);}else c.fillText(L.neck[0],0,18);
+      c.restore();c.globalCompositeOperation='destination-in';c.drawImage(K,0,0);
+      /* light: round the glass, a soft highlight, then the wet */
+      c.globalCompositeOperation='source-atop';
+      var gr=c.createLinearGradient(cx-R,0,cx+R,0);var dk=1;gr.addColorStop(0,'rgba(0,25,5,'+.62*dk+')');gr.addColorStop(.1,'rgba(0,25,5,'+.3*dk+')');gr.addColorStop(.3,'rgba(0,25,5,'+.04*dk+')');gr.addColorStop(.62,'rgba(0,25,5,'+.08*dk+')');gr.addColorStop(.86,'rgba(0,25,5,'+.32*dk+')');gr.addColorStop(1,'rgba(0,25,5,'+.66*dk+')');
+      c.fillStyle=gr;c.fillRect(0,0,w,h);
+      var hi=c.createLinearGradient(cx-R,0,cx+R,0);hi.addColorStop(.22,'rgba(255,255,255,0)');hi.addColorStop(.33,'rgba(255,255,255,.22)');hi.addColorStop(.4,'rgba(255,255,255,0)');
+      c.fillStyle=hi;c.fillRect(0,0,w,h);
+      var sd=11,rnd=function(){sd=(sd*16807)%2147483647;return sd/2147483647;};
+      for(var n=0;n<520;n++){x=cx+(rnd()*2-1)*R*.97;y=150+rnd()*(h-150);var rr=1+Math.pow(rnd(),2.2)*7,sq=Math.sqrt(1-Math.pow((x-cx)/R,2));
+        c.save();c.translate(x,y);c.scale(Math.max(.35,sq),1);
+        c.fillStyle='rgba(0,30,10,.16)';c.beginPath();c.ellipse(rr*.25,rr*.3,rr,rr*1.15,0,0,7);c.fill();
+        c.fillStyle='rgba(255,255,255,.22)';c.beginPath();c.ellipse(0,0,rr,rr*1.15,0,0,7);c.fill();
+        c.fillStyle='rgba(255,255,255,.85)';c.beginPath();c.ellipse(-rr*.35,-rr*.45,rr*.32,rr*.26,-.5,0,7);c.fill();c.restore();}
+      c.globalCompositeOperation='destination-in';c.drawImage(K,0,0);
+      return C;});
+    return BT.lay[L.img];}
+  function bottleHTML(){
+    return '<div class="bt"><div class="bt-stage" id="bt-stage"><div class="bt-rig" id="bt-rig" role="img" aria-label="A green Tuborg bottle wearing the Take Me As I Am label">'+
+      '<canvas id="bt-base"></canvas><canvas class="bt-lbl" id="bt-l0"></canvas><canvas class="bt-lbl" id="bt-l1"></canvas><i class="bt-shine" id="bt-shine"></i></div></div>'+
+      '<div class="bt-side"><h4 class="hd">Peel it. Pick one.</h4><p class="bt-cap" aria-live="polite"><b id="bt-name">'+LBL[0].name+'</b><span id="bt-sub">'+LBL[0].sub+'</span></p>'+
+      '<div class="bt-pick" role="radiogroup" aria-label="Choose a label for the bottle">'+LBL.map(function(L,j){return '<button class="bt-s" role="radio" aria-checked="'+(j?'false':'true')+'" data-i="'+j+'"><span class="bt-t"><img src="'+W+L.img+'" alt="" draggable="false"></span><span class="bt-n lbl">'+esc(L.name)+'</span></button>';}).join('')+
+      '</div><p class="lbl bt-hint">'+STAR+'Tap a label to stick it on</p></div></div>';}
+  function btSize(cv){cv.width=BT.K.width;cv.height=BT.K.height;return cv.getContext('2d');}
+  function bottleInit(){var base=document.getElementById('bt-base');if(!base)return;BT.cur=0;BT.on=0;BT.busy=false;
+    (BT.K?Promise.resolve(BT.K):btImg('drop-the-label/bottle.webp').then(function(b){BT.K=btKey(b);BT.mask=BT.K.toDataURL();return BT.K;})).then(function(K){
+      btSize(base).drawImage(K,0,0);btSize(document.getElementById('bt-l0'));btSize(document.getElementById('bt-l1'));
+      var sh=document.getElementById('bt-shine');sh.style.webkitMaskImage=sh.style.maskImage='url('+BT.mask+')';
+      return 0;}).then(function(){
+      LBL.forEach(function(L){if(!L.orig)btLayer(L);});});
+    pj.querySelectorAll('.bt-s img').forEach(function(im,j){btImg(LBL[j].img).then(function(c){if(!im.isConnected)return;var S=btCut(c),d=S.getContext('2d').getImageData(0,0,S.width,S.height).data,x0=S.width,y0=S.height,x1=0,y1=0;
+      for(var y=0;y<S.height;y+=2)for(var x=0;x<S.width;x+=2)if(d[(y*S.width+x)*4+3]>40){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y;}
+      var s=Math.max(x1-x0,y1-y0)+8,T=btCv(240,240);T.getContext('2d').drawImage(S,(x0+x1-s)/2,(y0+y1-s)/2,s,s,0,0,240,240);im.src=T.toDataURL();im.parentNode.classList.add('cut');});});
+    /* turn it a little and slide the shine as the pointer moves */
+    var st=document.getElementById('bt-stage'),rig=document.getElementById('bt-rig'),sh=document.getElementById('bt-shine');
+    if(!reduce&&matchMedia('(hover:hover)').matches)st.addEventListener('pointermove',function(e){var r=st.getBoundingClientRect(),mx=(e.clientX-r.left)/r.width-.5,my=(e.clientY-r.top)/r.height-.5;
+      rig.style.transform='rotateY('+(mx*14).toFixed(2)+'deg) rotateX('+(-my*4).toFixed(2)+'deg)';sh.style.backgroundPosition=(50-mx*90).toFixed(1)+'% 0';});
+    st.addEventListener('pointerleave',function(){rig.style.transform='';sh.style.backgroundPosition='';});}
+  function relabel(i){var L=LBL[i];if(!BT.K||BT.busy||i===BT.cur)return;BT.cur=i;
+    pj.querySelectorAll('.bt-s').forEach(function(b){b.setAttribute('aria-checked',b.dataset.i==i?'true':'false');});
+    document.getElementById('bt-name').textContent=L.name;document.getElementById('bt-sub').textContent=L.sub;
+    document.getElementById('bt-rig').setAttribute('aria-label','A green Tuborg bottle wearing the '+L.name+' label');
+    var oldC=document.getElementById('bt-l'+BT.on),newC=document.getElementById('bt-l'+(1-BT.on));BT.busy=true;
+    (L.orig?Promise.resolve(null):btLayer(L)).then(function(C){if(!newC)return;var n=newC.getContext('2d');n.clearRect(0,0,newC.width,newC.height);if(C)n.drawImage(C,0,0);
+      function done(){oldC.getContext('2d').clearRect(0,0,oldC.width,oldC.height);oldC.style.opacity='';newC.style.opacity='1';BT.on=1-BT.on;BT.busy=false;}
+      if(reduce||!oldC.animate){done();return;}
+      oldC.style.zIndex=2;newC.style.zIndex=1;newC.style.opacity='1';
+      /* the old one peels off up and away, the new one is pressed on */
+      oldC.animate([{transform:'none',opacity:1,clipPath:'inset(0 0 0 0)'},{transform:'translate(30%,-8%) rotate(16deg)',opacity:0,clipPath:'inset(0 0 0 0)'}],{duration:420,easing:'cubic-bezier(.5,0,.9,.4)'}).onfinish=done;
+      if(C)newC.animate([{transform:'scale(1.06)',opacity:0,filter:'brightness(1.25)'},{offset:.6,transform:'scale(.995)',opacity:1,filter:'brightness(1.05)'},{transform:'none',opacity:1,filter:'none'}],{duration:620,delay:140,easing:'cubic-bezier(.2,.9,.3,1.1)',fill:'backwards'});});}
+
+  /* ---------- Wear Your Stage: a UT rail you pick a rider off ----------
+     The four tee photos are lifted off their backdrop and hung on a rail. Pick one and it comes off
+     the rail and forward, with its rider's story. Each rider has a cap or a bucket hat to go with it. */
+  var RIDERS=[
+    {img:'wear-your-stage/tee-1-girmay-first-not-last.webp',no:'01',name:'Biniam Girmay',line:'First. Not last.',at:'Stage 3 · Turin · 2024',story:'The first Black African rider to win a stage of the Tour.',acc:0},
+    {img:'wear-your-stage/tee-2-abrahamsen-never-waiting.webp',no:'02',name:'Jonas Abrahamsen',line:'Never waiting.',at:'Stage 11 · Toulouse · 2025',story:'Weeks after a broken collarbone, he rode away, 2:47 ahead of the peloton.',acc:3},
+    {img:'wear-your-stage/tee-3-thomas-not-the-plan.webp',no:'03',name:'Geraint Thomas',line:'Not the plan.',at:'Tour winner · 2018',story:'He was there to help his leader win. He won it all himself.',acc:2},
+    {img:'wear-your-stage/tee-4-vollering-close-the-gap.webp',no:'04',name:'Demi Vollering',line:'Close the gap.',at:'Col du Tourmalet · 2023',story:'Second one year, first the next.',acc:1},
+    {img:'wear-your-stage/tee-5-pogacar-too-young-to-wait.jpg',no:'05',name:'Tadej Pogačar',line:'Too young to wait.',at:'Tour winner · 2020 · 2021',story:'He won his first Tour at 21, the youngest winner since 1904.',acc:0},
+    {img:'wear-your-stage/tee-6-bernal-still-riding.jpg',no:'06',name:'Egan Bernal',line:'Still riding.',at:'Tour winner 2019 · back in 2023',story:'A crash in 2022 nearly ended his career. A year later he was back at the Tour.',acc:2}];
+  var ACC=[
+    {src:'wear-your-stage/mockup-09-caps.webp',W:1100,H:619,r:[10,0,540],name:'Cap',sub:'First. Not last.'},
+    {src:'wear-your-stage/mockup-09-caps.webp',W:1100,H:619,r:[540,79,540],name:'Cap',sub:'Close the gap.'},
+    {src:'wear-your-stage/mockup-08-bucket-hats.webp',W:1100,H:619,r:[245,0,600],name:'Bucket hat',sub:'Not the plan.'},
+    {src:'wear-your-stage/mockup-08-bucket-hats.webp',W:1100,H:619,r:[330,190,429],name:'Bucket hat',sub:'Never waiting.'}];
+  var WS={cur:0,acc:-1,cut:{}};
+  function accBg(a){return 'background-image:url('+W+a.src+');background-size:'+(a.W/a.r[2]*100).toFixed(2)+'% auto;background-position:'+(a.r[0]/(a.W-a.r[2])*100).toFixed(2)+'% '+(a.r[1]/Math.max(1,a.H-a.r[2])*100).toFixed(2)+'%';}
+  /* lift a tee off its beige backdrop: only beige reachable from the edges goes, judged on a softened copy */
+  function teeCut(img){var w=img.width,h=img.height,K=btCv(w,h),x=K.getContext('2d'),B=btCv(w,h),bx=B.getContext('2d');bx.filter='blur(3px)';bx.drawImage(img,0,0);x.drawImage(img,0,0);
+    var bd=bx.getImageData(0,0,w,h).data,im=x.getImageData(0,0,w,h),d=im.data,N=w*h,bg=new Float32Array(N),seen=new Uint8Array(N),st=[],p,X,Y;
+    for(p=0;p<N;p++){var r=bd[p*4],b=bd[p*4+2],l=(r+bd[p*4+1]+b)/3,c=r-b;bg[p]=(l>204||c<12||c>32)?0:Math.min(1,(204-l)/6)*Math.min(1,(c-12)/3);}
+    function go(q){if(!seen[q]&&bg[q]>0){seen[q]=1;st.push(q);}}
+    for(X=0;X<w;X++){go(X);go((h-1)*w+X);}for(Y=0;Y<h;Y++){go(Y*w);go(Y*w+w-1);}
+    while(st.length){p=st.pop();X=p%w;if(X>0)go(p-1);if(X<w-1)go(p+1);if(p>=w)go(p-w);if(p<N-w)go(p+w);}
+    var A=btCv(w,h),ax=A.getContext('2d'),ai=ax.createImageData(w,h);for(p=0;p<N;p++)ai.data[p*4+3]=seen[p]?255*(1-Math.min(1,bg[p])):255;ax.putImageData(ai,0,0);
+    var A2=btCv(w,h),a2=A2.getContext('2d');a2.filter='blur(1.2px)';a2.drawImage(A,0,0);var ad=a2.getImageData(0,0,w,h).data;
+    for(p=0;p<N;p++)d[p*4+3]=ad[p*4+3];
+    /* drop specks that aren't joined to the tee */
+    var keep=new Uint8Array(N);p=Math.round(h*.63)*w+(w>>1);keep[p]=1;st=[p];
+    while(st.length){p=st.pop();X=p%w;[X>0?p-1:-1,X<w-1?p+1:-1,p-w,p+w].forEach(function(n){if(n>=0&&n<N&&!keep[n]&&d[n*4+3]>60){keep[n]=1;st.push(n);}});}
+    for(p=0;p<N;p++)if(!keep[p])d[p*4+3]=0;
+    x.putImageData(im,0,0);return K.toDataURL('image/webp',.9);}
+  function wsCut(i){var R=RIDERS[i];return WS.cut[i]||(WS.cut[i]=btImg(R.img).then(teeCut));}
+  function railHTML(){var R=RIDERS[0],a=ACC[R.acc];
+    return '<div class="ws"><div class="ws-store"><div class="ws-sign"><b>Wear Your Stage</b><span class="lbl">UT &times; Tour de France &middot; pick your rider</span></div>'+
+      '<div class="ws-shop"><div class="ws-standee" role="img" aria-label="The in-store board: UNIQLO × Tour de France, Wear Your Stage, ₹1,490"></div>'+
+      '<div class="ws-rail" role="radiogroup" aria-label="Pick a rider’s tee"><i class="ws-bar" aria-hidden="true"></i><i class="ws-bar ws-bar2" aria-hidden="true"></i>'+RIDERS.map(function(r,j){return '<button class="ws-tee" role="radio" aria-checked="'+(j?'false':'true')+'" data-i="'+j+'" aria-label="'+esc(r.line+' tee, '+r.name)+'"><img src="'+W+r.img+'" alt="" draggable="false"><span class="ws-tag"><b>'+r.no+'</b> '+esc(r.name.split(' ').pop())+'</span></button>';}).join('')+'</div></div>'+
+      '<div class="ws-look"><div class="ws-fit"><img class="ws-big" id="ws-big" src="'+W+R.img+'" alt="'+esc(R.line+' tee')+'" draggable="false"><span class="ws-worn" id="ws-worn" role="img" hidden></span></div>'+
+      '<div class="ws-story" aria-live="polite"><span class="lbl ws-at" id="ws-at">'+esc(R.at)+'</span><h4 id="ws-line">'+esc(R.line)+'</h4><p><b id="ws-who">'+esc(R.name)+'.</b> <span id="ws-say">'+esc(R.story)+'</span></p>'+
+      '<div class="ws-acc-h lbl">'+STAR+'Complete the look</div><div class="ws-accs">'+ACC.map(function(a,j){return '<button class="ws-a" aria-pressed="false" data-a="'+j+'" aria-label="'+esc(a.name+', '+a.sub)+'"><span class="ws-ph" style="'+accBg(a)+'"></span><span class="ws-an">'+esc(a.sub)+'</span></button>';}).join('')+'</div></div></div></div>'+campHTML()+'</div>';}
+  /* the campaign, out of the store: the lightbox over the rail, then the tees out on the street */
+  var CAMP=[['mockup-10-banner-six.jpg','A store lightbox over the rail: six friends on the Marine Drive sea wall, each in one of the six tees, under a UNIQLO × Tour de France lockup.','In store','The lightbox over the rail.'],
+    ['mockup-11-street-mumbai.jpg','Three friends seen from behind on a Fort, Mumbai street, the back prints for Thomas, Girmay and Pogačar on their tees, one pushing a bike.','On the street','The back prints, out in Fort.'],
+    ['mockup-12-close-the-gap-ride.jpg','A woman riding an old black bicycle against a blue sky, the Close the Gap print on the back of her tee.','On the bike','Close the gap.']];
+  function campHTML(){return '<div class="ws-camp">'+CAMP.map(function(c){return '<figure><img src="'+W+'wear-your-stage/'+c[0]+'" alt="'+esc(c[1])+'" loading="lazy" draggable="false"><figcaption><b>'+esc(c[2])+'</b>'+esc(c[3])+'</figcaption></figure>';}).join('')+'</div>';}
+  function railInit(){if(!document.getElementById('ws-big'))return;WS.cur=0;WS.acc=-1;
+    pj.querySelectorAll('.ws-tee img').forEach(function(im,j){im.style.opacity=0;wsCut(j).then(function(u){if(!im.isConnected)return;im.src=u;im.style.opacity='';if(j===WS.cur){var b=document.getElementById('ws-big');if(b)b.src=u;}});});
+    var b=document.getElementById('ws-big');b.style.opacity=0;wsCut(0).then(function(u){if(b.isConnected){b.src=u;b.style.opacity='';}});}
+  function pickRider(i){var R=RIDERS[i];if(i===WS.cur)return;var prev=WS.cur;WS.cur=i;
+    var tees=pj.querySelectorAll('.ws-tee'),big=document.getElementById('ws-big');tees.forEach(function(t){t.setAttribute('aria-checked',t.dataset.i==i?'true':'false');});
+    ['at','line','who','say'].forEach(function(k){var e=document.getElementById('ws-'+k);if(e&&e.animate)e.animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:450,easing:'cubic-bezier(.2,.8,.2,1)'});});
+    document.getElementById('ws-at').textContent=R.at;document.getElementById('ws-line').textContent=R.line;document.getElementById('ws-who').textContent=R.name+'.';document.getElementById('ws-say').textContent=R.story;
+    big.alt=R.line+' tee';
+    wsCut(i).then(function(u){if(!big.isConnected||WS.cur!==i)return;
+      var from=tees[i].querySelector('img').getBoundingClientRect();big.src=u;
+      if(reduce||!big.animate)return;
+      /* off the rail and forward: start where the rail tee hangs, end in front */
+      var to=big.getBoundingClientRect(),s=from.width/to.width;
+      big.animate([{transform:'translate('+(from.left-to.left)+'px,'+(from.top-to.top)+'px) scale('+s+')',opacity:.6},{offset:.7,transform:'translate(0,-10px) rotate(-1.5deg)',opacity:1},{transform:'none',opacity:1}],{duration:750,easing:'cubic-bezier(.3,.7,.2,1)'});});}
+  function wearAcc(j){var worn=document.getElementById('ws-worn');if(!worn)return;WS.acc=WS.acc===j?-1:j;
+    pj.querySelectorAll('.ws-a').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.a==WS.acc?'true':'false');});
+    if(WS.acc<0){worn.hidden=true;return;}
+    var a=ACC[WS.acc];worn.setAttribute('style',accBg(a));worn.setAttribute('aria-label','Worn with the '+a.sub+' '+a.name.toLowerCase());worn.hidden=false;
+    if(!reduce&&worn.animate)worn.animate([{transform:'translateY(-40px) rotate(-10deg)',opacity:0},{offset:.6,transform:'translateY(4px) rotate(8deg)',opacity:1},{transform:'rotate(5deg)',opacity:1}],{duration:650,easing:'cubic-bezier(.3,.7,.2,1)'});}
+
   /* ---------- email: copy on click ---------- */
   var mail=document.getElementById('mail'),ms=document.getElementById('mail-s');
   mail.addEventListener('click',function(){var a=mail.dataset.mail;
+    mail.classList.remove('got');void mail.offsetWidth;mail.classList.add('got');
     (navigator.clipboard?navigator.clipboard.writeText(a):Promise.reject()).then(function(){ms.textContent='copied! talk soon';},function(){location.href='mailto:'+a;})
-    .finally(function(){setTimeout(function(){ms.innerHTML=a+' &middot; click to copy';},2200);});});
+    .finally(function(){setTimeout(function(){ms.textContent='click to copy';mail.classList.remove('got');},2200);});});
 
   /* ---------- the noodle cat: a flat black cat that walks the page as you scroll ---------- */
   var nc=document.getElementById('nc'),ncg=document.getElementById('nc-g'),$=function(id){return document.getElementById(id);},
@@ -502,55 +748,41 @@ button.card:hover .card-in,button.card:focus-visible .card-in{transform:translat
       dipEls=[].concat([].slice.call(L1),[].slice.call(L2),[].slice.call(words),[].slice.call(C1),[].slice.call(C2)),dips=new Map(),bumps=[];
   function baseS(){return Math.max(.55,Math.min(1.1,innerWidth/1300));}
 
-  /* ---- the route ----
-     Each page is its own walk ("piece"). A piece starts off-screen left (brk) and ends off-screen right, so the cat
-     leaves on the right and turns up on the next page from the left. Some walks have fixed scroll ranges (pinned pages),
-     the rest arrive when the type reaches the middle of the screen. */
-  function route(){var vh=innerHeight,vw=innerWidth,sy=scrollY,A=[],G=[],i,r,n=L1.length,k=words.length,off=280*baseS();
-    function grp(range){G.push({i0:A.length,range:range});}
-    function add(p,o){if(o)for(var q in o)p[q]=o[q];A.push(p);return p;}
-    function enter(y,boost){add({x:-off,y:y},{brk:1,boost:boost});}
-    function leave(y){add({x:vw+off,y:y});}
-    /* home: asleep on the I (the three letters before it are where the body lies once it uncurls), then down onto TRA and away */
-    grp([0,vh*.32]);
-    for(i=n-4;i<n-1;i++)add(topPt(L1[i],.5,.05),{pre:1});
-    add(topPt(L1[n-1],.5,.05),{start:1});
-    for(i=L2.length-3;i<L2.length;i++)add(topPt(L2[i],.5,.05));
-    leave(topPt(L2[L2.length-1],.5,.05).y);
-    /* the statement: it walks each line like a cursor, off the right end and back in on the left of the next */
-    r=say.getBoundingClientRect();var sTop=r.top+sy,sLen=r.height-vh;
-    grp([sTop-vh*.25,sTop+sLen]);
-    var lines=[],cur=null;
-    for(i=0;i<k;i++){var wr=words[i].getBoundingClientRect();if(!cur||Math.abs(wr.top-cur.top)>fsOf(words[i])*.5){cur={top:wr.top,w:[]};lines.push(cur);}cur.w.push(i);}
-    lines.forEach(function(L,li){var a=topPt(words[L.w[0]],.5,.06);enter(a.y,li===0);
-      L.w.forEach(function(wi){add(topPt(words[wi],.3,.06));add(topPt(words[wi],.75,.06));});
-      leave(topPt(words[L.w[L.w.length-1]],.5,.06).y);});
-    /* about: in along the title, down onto the photo, out */
-    grp(null);
-    var t0=topPt(abT,.08,.12);enter(t0.y,true);add(t0);add(topPt(abT,.5,.12));add(topPt(abT,.92,.12));
-    add(topPt(ph,.2,0));add(topPt(ph,.8,0));leave(topPt(ph,.8,0).y);
-    for(i=G[G.length-1].i0;i<A.length;i++)A[i].f=.07; /* keep pace with the page so it leaves on the right, not off the top */
-    /* work: across the giant WORK while it is pinned; on phones, zigzag down the cards */
-    r=work.getBoundingClientRect();var wTop=r.top+sy,wLen=r.height-vh;
-    if(wide()){grp([wTop-vh*.1,wTop+wLen*.85]);var w0=topPt(wkWord,.05,.1);enter(w0.y,true);for(i=0;i<5;i++)add(topPt(wkWord,.08+i*.21,.1));leave(w0.y);}
-    else{grp(null);enter(topPt(cards[0],.15,0).y,true);for(i=0;i<cards.length;i++){add(topPt(cards[i],i%2?.85:.15,0));add(topPt(cards[i],i%2?.15:.85,0));}leave(topPt(cards[cards.length-1],.5,0).y);}
-    /* say hi: over LET'S and out, back in on TALK. and asleep on the full stop */
-    grp(null);var c0=A.length;
-    enter(topPt(C1[0],.5,.06).y,true);for(i=0;i<C1.length;i++)add(topPt(C1[i],.5,.06));leave(topPt(C1[C1.length-1],.5,.06).y);
-    enter(topPt(C2[0],.5,.06).y,false);for(i=0;i<C2.length;i++)add(topPt(C2[i],.5,.06));
-    A[A.length-1].end=1;
-    /* scroll keys */
-    for(i=0;i<G.length;i++)G[i].i1=(i+1<G.length?G[i+1].i0:A.length)-1;
+  /* ---- the route: one continuous trip down the page, traced from Hemangi's sketch ----
+     Points are [x as a share of the screen width, y as a share of the section's height], or spots on the type.
+     The head reaches each point as it passes the middle of the screen; f = how much scroll a sideways step costs. */
+  var SAYP=[[.68,.04],[.72,.2],[.9,.24],[.95,.3],[.8,.34],[.92,.39],[.97,.46],[.84,.49],[.94,.53],[.9,.58],[.76,.55],[.7,.63],[.6,.71],[.5,.79],[.44,.88],[.42,.97]],
+      WKP=[[.16,.03],[.13,.085],[.14,.135],[.31,.085],[.45,.07],[.61,.077],[.71,.11],[.74,.16],[.68,.19],[.61,.16],[.72,.14],[.82,.16],[.88,.2],[.85,.24],[.81,.21],[.95,.19],[.97,.28],[.92,.33],[.82,.36],[.61,.39],[.41,.41],[.31,.46],[.24,.55],[.2,.65],[.14,.78],[.09,.88],[.1,.97]],
+      CTP=[[.18,.05],[.35,.12],[.53,.17],[.61,.22],[.64,.28],[.6,.33],[.68,.31],[.8,.29],[.88,.38],[.91,.55]];
+  function secPt(sec,fx,fy){var r=sec.getBoundingClientRect();return {x:innerWidth*fx,y:r.top+r.height*fy};}
+  function route(){var vh=innerHeight,sy=scrollY,A=[],i,n=L1.length,maxS=document.documentElement.scrollHeight-vh;
+    function add(p,f,o){p.f=f;if(o)for(var q in o)p[q]=o[q];A.push(p);return p;}
+    /* home: asleep on the I, round its foot, back along the tops of GANATRA, down the left edge and along the bottom */
+    for(i=n-4;i<n-1;i++)add(topPt(L1[i],.5,.05),0,{pre:1});
+    add(topPt(L1[n-1],.5,.05),0,{start:1,key:0});
+    add(secPt(hero,.86,.42),.07);
+    for(i=L2.length-1;i>=0;i--)add(topPt(L2[i],.5,.05),.07);
+    [[.07,.55],[.08,.8],[.22,.97],[.4,.96],[.52,.93],[.62,.95]].forEach(function(p){add(secPt(hero,p[0],p[1]),.07);});
+    /* the statement: a sudden sprint through the loops (sideways steps cost almost no scroll) */
+    SAYP.forEach(function(p){add(secPt(say,p[0],p[1]),.02);});
+    /* about: down past the title and a lap round the photo */
+    add(secPt(about,.41,.07),.16);add(secPt(about,.39,.25),.16);
+    var pr=ph.getBoundingClientRect();
+    for(i=0;i<=8;i++){var an=-Math.PI/2+i/8*Math.PI*2.2;add({x:pr.left+pr.width*(.45+.28*Math.cos(an)),y:pr.top+pr.height*(.66+.16*Math.sin(an))},.16);}
+    add(secPt(about,.35,.85),.16);add(secPt(about,.25,.96),.16);
+    /* work: loops over the giant WORK, then the long swoop down while the cards fly in */
+    WKP.forEach(function(p){add(secPt(work,p[0],p[1]),.16);});
+    /* say hi: over LET'S, a hook round the S, down to TALK. and asleep on the full stop */
+    var c0=A.length;
+    CTP.forEach(function(p){add(secPt(ct,p[0],p[1]),.16);});
+    add(topPt(C2[C2.length-1],.5,.06),.16,{end:1});
+    /* scroll keys: each point arrives as it reaches mid-screen, never faster than f allows for sideways steps */
     var prev=null;
-    G.forEach(function(g){var j,a;
-      if(g.range){var cum=[],tot=0,last=null;
-        for(j=g.i0;j<=g.i1;j++){a=A[j];if(a.pre){cum.push(0);continue;}if(last)tot+=a.brk?60:Math.hypot(a.x-last.x,a.y-last.y);cum.push(tot);last=a;}
-        for(j=g.i0;j<=g.i1;j++){a=A[j];if(a.pre){a.k=-1e6+j;continue;}a.k=g.range[0]+(g.range[1]-g.range[0])*(tot?cum[j-g.i0]/tot:0);if(prev&&a.k<prev.k+1)a.k=prev.k+1;prev=a;}}
-      else for(j=g.i0;j<=g.i1;j++){a=A[j];var kk=a.y+sy-vh*.5;if(prev)kk=Math.max(kk,a.brk?prev.k+1:prev.k+Math.hypot(a.x-prev.x,a.y-prev.y)*(a.f||.16));a.k=kk;prev=a;}});
-    /* squeeze the last page so the walk ends on the full stop right at the bottom */
-    var maxS=document.documentElement.scrollHeight-vh,lastK=A[A.length-1].k;
-    if(lastK>maxS){var from=Math.min(A[c0].k,maxS-vh*.35),span=lastK-A[c0].k||1;
-      for(i=c0;i<A.length;i++)A[i].k=from+(A[i].k-A[c0].k)/span*(maxS-from);}
+    for(i=0;i<A.length;i++){var a=A[i];if(a.pre){a.k=-1e6+i;continue;}
+      var kk=a.key!=null?a.key:a.y+sy-vh*.5;if(prev)kk=Math.max(kk,prev.k+Math.max(1,Math.hypot(a.x-prev.x,a.y-prev.y)*a.f));a.k=kk;prev=a;}
+    /* squeeze the last stretch so the walk ends on the full stop right at the bottom */
+    var lastK=A[A.length-1].k;
+    if(lastK>maxS){var from=Math.min(A[c0].k,maxS-vh*.35),span=lastK-A[c0].k||1;for(i=c0;i<A.length;i++)A[i].k=from+(A[i].k-A[c0].k)/span*(maxS-from);}
     return A;}
 
   /* smooth the stops into one curve (lifted so the paws, not the belly, touch the type) */
@@ -588,13 +820,14 @@ button.card:hover .card-in,button.card:focus-visible .card-in{transform:translat
   function toeD(t,pd,s){var px=-pd.y*1.6*s,py=pd.x*1.6*s,d='';
     for(var q=-1;q<=1;q+=2)d+='M'+f1(t.x+pd.x*1.5*s+px*q)+','+f1(t.y+pd.y*1.5*s+py*q)+'l'+f1(pd.x*4*s)+','+f1(pd.y*4*s);return d;}
 
-  var cat={u:null,ps:-1,arc:0,gap:0,dir:1,mv:0,t:0,sec:'home',k:1,boost:1,walk:0,idle:0,tail:null,shove:null,lit:-1,face:1,wf:1,vw:0,fall:0,curl:1,mx:-1,my:-1},TN=12;
+  var cat={u:null,ps:-1,arc:0,gap:0,dir:1,mv:0,t:0,sec:'home',k:1,boost:1,walk:0,idle:0,tail:null,shove:null,lit:-1,face:1,wf:1,vw:0,fall:0,curl:1,run:0,mx:-1,my:-1},TN=12;
   addEventListener('pointermove',function(e){cat.mx=e.clientX;cat.my=e.clientY;},{passive:true});
   function catLoop(now){requestAnimationFrame(catLoop);
     if(root.classList.contains('loading'))return;
     nc.classList.add('on');
     var dt=Math.min(64,cat.t?now-cat.t:16);cat.t=now;
-    var tk=cat.sec==='work'&&!wide()?1.05:(SCL[cat.sec]||1);cat.k+=(tk-cat.k)*(1-Math.exp(-dt/450));
+    /* on the statement it swells as it sprints, like it's lunging at you */
+    var tk=(cat.sec==='work'&&!wide()?1.05:(SCL[cat.sec]||1))*(cat.sec==='say'?1+.8*cat.run:1);cat.k+=(tk-cat.k)*(1-Math.exp(-dt/(cat.sec==='say'?160:450)));
     var s=baseS()*Math.min(1.9,cat.k*cat.boost),lift=30*s,base=70*s,maxL=380*s,i=0,j,p,d;
     var A=route(),sy=scrollY;
     /* which stop the head is at; between pages it waits off-screen right */
@@ -614,6 +847,7 @@ button.card:hover .card-in,button.card:focus-visible .card-in{transform:translat
     else{cat.gap+=dA;cat.gap+=(base*(cat.idle>900?.8:1)*cat.dir-cat.gap)*(1-Math.exp(-dt/380));cat.gap=Math.max(-maxL,Math.min(maxL,cat.gap));}
     cat.mv+=(Math.min(1,Math.abs(dA)/1.5)-cat.mv)*.15;cat.walk+=Math.abs(dA);
     var spd=Math.abs(dA)/Math.max(1,dt);
+    cat.run+=(Math.min(1,Math.max(0,(spd-.5)/1.2))-cat.run)*(1-Math.exp(-dt/150));var run=reduce?0:cat.run;
     /* curled up asleep on the I at the start and on the full stop at the end */
     var atEnd=A[Math.round(uT)]&&(A[Math.round(uT)].start||A[Math.round(uT)].end)&&Math.abs(uT-Math.round(uT))<.02;
     cat.curl+=((atEnd&&cat.idle>500?1:0)-cat.curl)*(1-Math.exp(-dt/(cat.curl>.5?260:420)));if(fresh&&atEnd)cat.curl=1;
@@ -621,13 +855,9 @@ button.card:hover .card-in,button.card:focus-visible .card-in{transform:translat
     var hA2=Math.max(0,Math.min(C.len,hA)),tA=Math.max(0,Math.min(C.len,hA-cat.gap)),sg=cat.gap>=0?1:-1;
     var t=dirAt(C,hA2,hA2-sg*12*s)||{x:cat.face,y:0};
     if(t.x>.25)cat.face=1;else if(t.x<-.25)cat.face=-1;var face=cat.face;
-    /* which view: side-on walking across, splayed climbing up or down, flailing when it drops fast */
-    var ay=Math.abs(t.y),vwT=(ay<.6?0:ay>.9?1:(ay-.6)/.3)*(1-curl),fallT=t.y>.5?Math.min(1,Math.max(0,(spd-.5)/.8)):0;
-    /* the statement: each word that switches on stretches and shoves it (the yellow ones flip it over) */
-    var lit=0,sh=0,shT=null;for(j=0;j<words.length;j++)if(words[j].classList.contains('on'))lit=j+1;
-    if(cat.lit>=0&&lit>cat.lit&&cat.sec==='say'&&!reduce)cat.shove={t0:now,big:words[lit-1].classList.contains('hl')};
-    cat.lit=lit;
-    if(cat.shove){shT=(now-cat.shove.t0)/(cat.shove.big?950:600);if(shT>=1){cat.shove=null;shT=null;}else sh=Math.sin(Math.PI*shT);}
+    /* which view: side-on walking across, splayed when it climbs up or down */
+    var ay=Math.abs(t.y),vwT=(ay<.6?0:ay>.9?1:(ay-.6)/.3)*(1-curl),fallT=0;
+    var sh=0,shT=null;
     cat.vw+=(Math.max(vwT,sh)-cat.vw)*(1-Math.exp(-dt/160));cat.fall+=(Math.max(fallT,sh)-cat.fall)*(1-Math.exp(-dt/120));
     var vw=cat.vw,fall=cat.fall,amp=reduce?0:cat.mv,gph=cat.walk/(34*s),bob=-Math.abs(Math.sin(gph*Math.PI))*2.2*s*amp*(1-vw);
     /* body: the spine along the route, or rolled into a ring when it sleeps */
@@ -640,11 +870,11 @@ button.card:hover .card-in,button.card:focus-visible .card-in{transform:translat
     sh1.y+=bob;hp1.y+=bob;sh1=lp(sh1,pts[N-4],curl);hp1=lp(hp1,pts[5],curl);
     part.chest.setAttribute('cx',f1(sh1.x));part.chest.setAttribute('cy',f1(sh1.y+s));
     part.hip.setAttribute('cx',f1(hp1.x));part.hip.setAttribute('cy',f1(hp1.y-1.5*s));
-    /* legs: hip, knee, ankle, mitten paw. Lateral-sequence walk: near hind, near fore, far hind, far fore */
+    /* legs: hip, knee, ankle, mitten paw. Walking: near hind, near fore, far hind, far fore in turn. Running: a gallop, hinds then fores */
     var Hf={x:sh1.x,y:sh1.y+5*s},Hb={x:hp1.x,y:hp1.y+5*s},ln='',lf='',td='';
-    [[Hb,false,0,1],[Hf,true,.25,1],[Hb,false,.5,-1],[Hf,true,.75,-1]].forEach(function(L){
+    [[Hb,false,0,1],[Hf,true,.25+.25*run,1],[Hb,false,.5-.42*run,-1],[Hf,true,.75-.17*run,-1]].forEach(function(L){
       var H=L[0],far=L[3]<0,Hs=far?{x:H.x-face*3*s,y:H.y-2*s}:H,
-          a=sideLeg(Hs,L[1],gph+L[2],s,face,amp,(L[1]?gyF:gyB)-(far?2*s:0)),
+          a=sideLeg(Hs,L[1],gph+L[2],s,face,amp*(1+.9*run),(L[1]?gyF:gyB)-(far?2*s:0)),
           b=vertLeg(H,L[3],gph+L[2],s,t,Math.max(amp,.35),fall,now),J=[];
       for(var q=0;q<4;q++)J.push(lp(a[q],b[q],vw));
       var qd={x:-t.y*L[3],y:t.x*L[3]},pd=lp({x:face,y:0},qd,vw),pl=Math.hypot(pd.x,pd.y)||1;pd={x:pd.x/pl,y:pd.y/pl};
