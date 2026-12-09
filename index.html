@@ -121,7 +121,7 @@ html.loading .hero .ch{animation-play-state:paused}
 .wk-word{position:absolute;left:50%;top:50%;translate:-50% -50%;margin:0;font-size:31vw;white-space:nowrap;color:var(--w);pointer-events:none}
 .wk-lbl{position:absolute;left:var(--pad);top:78px;display:flex;flex-direction:column;gap:2px;z-index:3}
 .wk-hint{position:absolute;right:var(--pad);bottom:22px;z-index:3}
-.card{position:absolute;left:var(--l);top:var(--t);width:21vw;height:34vh;z-index:2;will-change:transform;text-align:left}
+.card{position:absolute;left:var(--l);top:var(--t);width:24vw;height:36vh;z-index:2;will-change:transform;text-align:left}
 .card-in{position:absolute;inset:0;display:flex;flex-direction:column;background:var(--w);border:2px solid var(--k);transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
 button.card:hover .card-in,button.card:focus-visible .card-in{transform:translate(-6px,-6px);box-shadow:6px 6px 0 var(--k)}
 .card-in img{flex:1;min-height:0;width:100%;object-fit:cover}
@@ -381,12 +381,6 @@ button.card:hover .card-in,button.card:focus-visible .card-in{transform:translat
 .mh4-nm .lbl{font-size:10px}
 .mh-bd{width:clamp(84px,9vw,120px);height:auto;border:2px solid var(--k);box-shadow:4px 4px 0 var(--k);margin-bottom:4px}
 .mh4-hint{display:flex;justify-content:center;align-items:center;gap:8px;margin:0;opacity:.75}
-.oak3{background:#e8e0d4}
-.oak3-ui{display:flex;gap:16px;align-items:center;flex-wrap:wrap;justify-content:center}
-.oak3-b{display:flex;gap:8px;flex-wrap:wrap}
-.oak3-p,.oak3-go{padding:10px 16px;border:2px solid var(--k);border-radius:999px;font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;transition:background-color .2s,color .2s}
-.oak3-p[aria-checked="true"],.oak3-go{background:var(--k);color:var(--w)}
-.oak3-go:hover,.oak3-go:focus-visible{background:#7a1a21}
 .mh-say{margin:10px 0 0;font-family:var(--ser);font-style:italic;font-size:clamp(24px,2.6vw,38px)}
 /* Tutti Frutti photo book */
 .bk{display:flex;flex-direction:column;align-items:center;gap:18px;padding:clamp(36px,5vw,64px) var(--pad);background:#e9e5de}
@@ -431,7 +425,7 @@ button.card:hover .card-in,button.card:focus-visible .card-in{transform:translat
   .wk-hint{position:static}
   .card{position:relative;left:auto;top:auto;width:100%;height:auto;aspect-ratio:4/4.6}
   .pj-cols{grid-template-columns:1fr}
-  .p3-c{height:72vh}.oak3-ui{flex-direction:column;align-items:flex-start}
+  .p3-c{height:72vh}
   
 }
 @media (prefers-reduced-motion:reduce){
@@ -513,7 +507,7 @@ button.card:hover .card-in,button.card:focus-visible .card-in{transform:translat
     <h2 id="work-h" class="sr">Work</h2>
     <div class="wk-pin" id="wk-pin">
       <p class="wk-word disp" id="wk-word" aria-hidden="true">Work</p>
-      <div class="wk-lbl lbl"><span>02 &middot; Selected work</span><span>7 projects</span></div>
+      <div class="wk-lbl lbl"><span>02 &middot; Selected work</span><span>6 projects</span></div>
       <div id="cards"></div>
       <span class="wk-hint lbl">Click a card to open it</span>
     </div>
@@ -608,20 +602,14 @@ button.card:hover .card-in,button.card:focus-visible .card-in{transform:translat
       brief:'Make a photo document book.',
       idea:'My dad’s company, Ganatra Foods, makes tutti frutti, so I spent time on the factory floor with a camera. The book is a close look at that world: the papaya, the colour, the sugar and the people.',
       made:'A 62-page photo book, from the cover of red cherries to the last page.',
-      g:[]},
-    oak:{n:'07',key:'oak',slug:'oak-and-awe',client:'Armenian brandy',title:'Oak & Awe.',hero:'oak-and-awe/proto-7.jpg',
-      q:'Crafted in the Ararat Valley.',role:'Student project · Packaging and branding',
-      brief:'Each of us was given a country and had to package a drink it’s known for. I got Armenia, famous for its brandy.',
-      idea:'Brandy for a young generation. The label borrows the stepped diamonds of Armenian rugs, but the rest is new: the name Oak & Awe, a hip flask instead of a bottle, and a box that slides open like a gift.',
-      made:'The Oak & Awe name and logo, the rug labels in three colourways, and a hip flask packed in a lidded box with a card waiting underneath.',
       g:[]}
 
   };
-  var ORDER=['wys','dtl','mbx','rap','mhr','ttf','oak'];
+  var ORDER=['wys','dtl','mbx','rap','mhr','ttf'];
   function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');}
 
   /* ---------- work cards: each lands in the collage from a different side ---------- */
-  var SPOT=[[3,15,-5,-135,8,-38],[27,9,3,-40,-125,24],[51,16,-3,40,-125,-20],[75,10,4,135,-6,34],[15,56,4,-130,62,-28],[39,52,-2,-40,135,18],[63,57,3,130,80,40]];
+  var SPOT=[[6,16,-5,-135,8,-38],[38,10,3,4,-125,24],[70,18,-3,135,-6,34],[12,56,4,-130,62,-28],[42,54,-2,-6,135,18],[72,58,5,130,80,40]];
   var ch='';
   ORDER.forEach(function(k,i){var p=P[k];
     ch+='<button class="card" data-p="'+k+'" style="--l:'+SPOT[i][0]+'%;--t:'+SPOT[i][1]+'%" aria-label="Open '+esc(p.title)+'"><span class="card-in">'+
@@ -653,7 +641,7 @@ button.card:hover .card-in,button.card:focus-visible .card-in{transform:translat
     /* work: WORK stretches, cards fly in */
     r=work.getBoundingClientRect();
     if(wide()){p=clamp(-r.top/(r.height-vh));wkWord.style.fontStretch=(50+100*ease(clamp(p*1.4))).toFixed(1)+'%';
-      for(var c=0;c<cards.length;c++){var s=SPOT[c],q=ease(clamp((p-.04-c*.095)/.2)),m=1-q;
+      for(var c=0;c<cards.length;c++){var s=SPOT[c],q=ease(clamp((p-.04-c*.12)/.2)),m=1-q;
         cards[c].style.transform='translate('+(s[3]*m).toFixed(2)+'vw,'+(s[4]*m).toFixed(2)+'vh) rotate('+(s[2]+s[5]*m).toFixed(2)+'deg)';}}
     else{wkWord.style.fontStretch='100%';
       for(var c2=0;c2<cards.length;c2++){var cr=cards[c2].getBoundingClientRect(),q2=ease(clamp((vh-cr.top)/(vh*.55))),side=c2%2?1:-1;
@@ -681,12 +669,12 @@ button.card:hover .card-in,button.card:focus-visible .card-in{transform:translat
     h+='<div class="pj-bar"><span><b>'+p.n+'</b>'+esc(p.title.replace('.',''))+'</span><button class="pj-x" id="pj-x">Close <i aria-hidden="true">&times;</i></button></div>';
     h+='<div class="pj-hero"><div class="cl lbl">'+p.n+' &middot; '+esc(p.client)+'</div><h2 id="pj-h" class="hd">'+esc(p.title)+'</h2><div class="q">'+esc(p.q)+'</div></div>';
     h+='<div class="pj-cols"><div><h4 class="lbl">'+STAR+'The brief</h4><p>'+esc(p.brief)+'</p></div><div><h4 class="lbl">'+STAR+'The idea</h4><p>'+esc(p.idea)+'</p></div><div><h4 class="lbl">'+STAR+(k==='mbx'?'How I made it':'What I made')+'</h4><p>'+esc(p.made)+'</p></div></div>';
-    h+='<div class="pj-role lbl">'+esc(p.role)+'</div>';if(k==='dtl')h+=bottleHTML();if(k==='wys')h+=railHTML();if(k==='mbx')h+=matchHTML();if(k==='rap')h+=rapHTML();if(k==='mhr')h+=mhHTML();if(k==='ttf')h+=bkHTML();if(k==='oak')h+=oakHTML();
+    h+='<div class="pj-role lbl">'+esc(p.role)+'</div>';if(k==='dtl')h+=bottleHTML();if(k==='wys')h+=railHTML();if(k==='mbx')h+=matchHTML();if(k==='rap')h+=rapHTML();if(k==='mhr')h+=mhHTML();if(k==='ttf')h+=bkHTML();
     if(p.g.length&&k!=='mbx'){h+='<div class="gal'+(/^(dtl|mhr|oak)$/.test(k)?' fit':'')+'">';
     p.g.forEach(function(g){h+='<figure><img src="'+W+g[0]+'" alt="'+esc(g[1])+'" loading="lazy" draggable="false"><figcaption><b>'+esc(g[2])+'</b>'+esc(g[3])+'</figcaption></figure>';});
     h+='</div>';}
     h+='<button class="pj-next" data-next="'+nx.key+'"><small class="lbl">Next project</small><span class="hd">'+esc(nx.title)+' &rarr;</span></button>';
-    pj.innerHTML=h;pj.dataset.p=k;pj.scrollTop=0;if(k==='dtl')bottleInit();if(k==='wys')railInit();if(k==='mbx')matchInit();if(k==='rap')rapInit();if(k==='mhr')mhInit();if(k==='ttf')bkInit();if(k==='oak')oakInit();
+    pj.innerHTML=h;pj.dataset.p=k;pj.scrollTop=0;if(k==='dtl')bottleInit();if(k==='wys')railInit();if(k==='mbx')matchInit();if(k==='rap')rapInit();if(k==='mhr')mhInit();if(k==='ttf')bkInit();
   }
   function openP(k,e){
     if(!P[k])return;last=document.activeElement;cur=k;
@@ -708,8 +696,6 @@ button.card:hover .card-in,button.card:focus-visible .card-in{transform:translat
     
     var fl=e.target.closest('.mh-fl-i');if(fl){var w5=document.querySelector('.mh5');if(w5)w5.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});return mhOpen(+fl.dataset.i);}
     if(e.target.closest('#mh4-x'))return mhClose();var mv=e.target.closest('.mh4-nv');if(mv)return mhOpen(MHo+(mv.classList.contains('mh4-pv')?-1:1));
-    var op=e.target.closest('.oak3-p');if(op)return oakColour(+op.dataset.i);
-    if(e.target.closest('#oak3-go')){if(OK)OK.next();return;}
     var bb=e.target.closest('.bk-btn');if(bb)return bkTurn(bb.classList.contains('bk-prev')?-1:1);
     var bsp=e.target.closest('#bk-sp');if(bsp)return bkClick(e,bsp);
     var rt=e.target.closest('.rr-tap');if(rt)return rrGo(RR.i+(rt.classList.contains('rr-prev')?-1:1));
@@ -1029,17 +1015,6 @@ button.card:hover .card-in,button.card:focus-visible .card-in{transform:translat
     document.querySelectorAll('.mh4-nm').forEach(function(b){b.classList.toggle('on',+b.dataset.i===i);});}
   function mhClose(){var lb=document.getElementById('mh4-lb');if(!lb)return;MHo=-1;lb.classList.remove('on');setTimeout(function(){if(MHo<0)lb.hidden=true;},350);
     document.querySelectorAll('.mh4-nm').forEach(function(b){b.classList.remove('on');});}
-  var OK=null;
-  function oakHTML(){
-    return '<div class="p3 oak3"><div class="p3-c" id="oak3"></div><div class="oak3-ui"><div class="oak3-b" role="radiogroup" aria-label="Pick a colourway">'+
-      ['Red','Navy','Red arrows'].map(function(n,i){return '<button class="oak3-p" role="radio" aria-checked="'+(i?'false':'true')+'" data-i="'+i+'">'+n+'</button>';}).join('')+'</div>'+
-      '<button class="oak3-go" id="oak3-go" type="button">Open the box</button></div><p class="lbl p3-hint" id="oak3-h">'+STAR+'Tap the box to open it</p></div>';}
-  function oakInit(){OK=null;var el=document.getElementById('oak3');if(!el)return;var last=-1;
-    p3d(function(m){m.oak(el,W+'oak-and-awe/',function(st,f){if(st===last)return;last=st;
-      var g=document.getElementById('oak3-go'),h=document.getElementById('oak3-h');if(!g)return;
-      g.textContent=['Open the box','Take the flask out','Close it up'][st];
-      h.lastChild.textContent=['Tap the box to open it','Tap the flask to lift it out','See where it sat. Tap to pack it again'][st];}).then(function(o){OK=o;});});}
-  function oakColour(i){if(!OK)return;OK.colour(i);document.querySelectorAll('.oak3-p').forEach(function(b){b.setAttribute('aria-checked',+b.dataset.i===i?'true':'false');});}
 
   /* ---------- Tutti Frutti: a photo book you turn page by page ---------- */
   var BK={s:0,busy:false,N:62,last:31};
