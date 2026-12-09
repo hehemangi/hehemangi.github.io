@@ -110,18 +110,28 @@ html.loading .hero .ch{animation-play-state:paused}
 .ph-link{margin:28px 0 0;text-align:center}
 .ph-link a{font-family:var(--ser);font-style:italic;font-size:20px;text-decoration:none;border-bottom:1.5px solid}
 .notes{display:grid;gap:18px}
-.note{margin:0;border:2px solid var(--k);padding:16px 18px 18px;background:var(--w);font-size:15px;opacity:0;transform:translateX(calc(var(--dx,-1)*60px)) rotate(calc(var(--dx,-1)*-3deg));transition:opacity .7s var(--ease),transform .9s var(--ease);transition-delay:calc(var(--o)*90ms)}
+.note{margin:0;border:2px solid var(--k);padding:20px 22px 22px;background:var(--w);font-size:clamp(19px,1.7vw,25px);line-height:1.35;opacity:0;transform:translateX(calc(var(--dx,-1)*60px)) rotate(calc(var(--dx,-1)*-3deg));transition:opacity .7s var(--ease),transform .9s var(--ease);transition-delay:calc(var(--o)*90ms)}
 .note.in{opacity:1;transform:rotate(var(--r,0deg))}
-.note b{display:inline-block;margin-bottom:8px;background:var(--k);color:var(--y);padding:3px 8px}
+.note b{display:inline-block;margin-bottom:12px;font-size:13px;line-height:1.4;background:var(--k);color:var(--y);padding:3px 8px}
+.note .xp{display:block}.note .xp+.xp{margin-top:10px}.note .xp b{all:unset;font-weight:700}.note .xp small{display:block;margin-top:2px;opacity:.65;font-size:12px}
 .note .bc{display:block;height:22px;margin-top:12px;background:repeating-linear-gradient(90deg,var(--k) 0 2px,transparent 2px 4px,var(--k) 4px 7px,transparent 7px 9px,var(--k) 9px 10px,transparent 10px 13px)}
 
 /* ================= 03 · work (yellow, cards fly in from every side) ================= */
-.work{position:relative;height:calc(100vh + 250vh)}
+.work{position:relative;height:calc(100vh + 540vh)}
 .wk-pin{position:sticky;top:0;height:100vh;overflow:hidden}
 .wk-word{position:absolute;left:50%;top:50%;translate:-50% -50%;margin:0;font-size:31vw;white-space:nowrap;color:var(--w);pointer-events:none}
 .wk-lbl{position:absolute;left:var(--pad);top:78px;display:flex;flex-direction:column;gap:2px;z-index:3}
 .wk-hint{position:absolute;right:var(--pad);bottom:22px;z-index:3}
 .card{position:absolute;left:var(--l);top:var(--t);width:24vw;height:36vh;z-index:2;will-change:transform;text-align:left}
+/* desktop: the cards sit one behind another and the scroll zooms through them */
+@media (min-width:761px) and (prefers-reduced-motion:no-preference){
+  .card{left:50%;top:52%;width:min(54vw,calc(64vh * 1.45));height:64vh;margin:-32vh 0 0 calc(min(54vw,calc(64vh * 1.45)) / -2);transform-origin:50% 50%;opacity:0}
+  .card-ft{padding:16px 20px 18px}
+  .card-ft .disp{font-size:clamp(28px,3.2vw,54px)}
+  .card-ft .lbl{font-size:12px}
+  .wk-n{position:absolute;right:var(--pad);top:78px;z-index:3;font-family:var(--disp);font-weight:800;font-stretch:130%;font-size:clamp(40px,5vw,84px);line-height:.8}
+}
+@media (max-width:760px),(prefers-reduced-motion:reduce){.wk-n{display:none}}
 .card-in{position:absolute;inset:0;display:flex;flex-direction:column;background:var(--w);border:2px solid var(--k);transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
 button.card:hover .card-in,button.card:focus-visible .card-in{transform:translate(-6px,-6px);box-shadow:6px 6px 0 var(--k)}
 .card-in img{flex:1;min-height:0;width:100%;object-fit:cover}
@@ -182,7 +192,7 @@ button.card:hover .card-in,button.card:focus-visible .card-in{transform:translat
 .gal.fit img{aspect-ratio:auto;height:auto;object-fit:contain}
 .gal figcaption{padding-top:8px;font-size:14px}
 .bt{display:grid;grid-template-columns:minmax(240px,420px) minmax(0,1fr);gap:clamp(24px,6vw,96px);align-items:center;padding:10px var(--pad) 46px;max-width:1160px}
-.bt-stage{position:relative;background:var(--y);height:min(78vh,660px);display:flex;justify-content:center;align-items:flex-end;overflow:hidden;perspective:900px}
+.bt-stage{position:relative;background:var(--w);height:min(78vh,660px);display:flex;justify-content:center;align-items:flex-end;overflow:hidden;perspective:900px}
 .bt-rig{position:relative;height:93%;aspect-ratio:420/1308;transition:transform .6s var(--ease);filter:drop-shadow(18px 4px 9px rgba(70,45,0,.38))}
 .bt-rig canvas,.bt-shine{position:absolute;inset:0;width:100%;height:100%;display:block}
 .bt-lbl{transform-origin:50% 72%}
@@ -408,6 +418,12 @@ button.card:hover .card-in,button.card:focus-visible .card-in{transform:translat
 .bk-btn:hover,.bk-btn:focus-visible{background:var(--k);color:var(--w)}
 .bk-n,#bk-n{min-width:170px;text-align:center}
 .bk-hint{display:flex;align-items:center;gap:8px;margin:0;opacity:.7}
+.pj-show{background:var(--y);padding:clamp(44px,6vw,88px) 0;border-top:2px solid var(--k)}
+.pj-show>*{box-sizing:border-box;width:100%;max-width:1240px;margin:0 auto;padding:0 var(--pad);background:none;box-shadow:none;border:0}
+.pj-show>*+*{margin-top:clamp(32px,4vw,56px)}
+.pj-show>.pj-hint{display:flex;justify-content:center;align-items:center;gap:8px;text-align:center;opacity:.75;margin-top:clamp(22px,3vw,34px)}
+.pj-show>.pj-hint .star{flex:none}
+.pj-show>.pj-hint+*{margin-top:clamp(44px,5vw,72px)}
 .pj-next{display:block;width:100%;text-align:left;padding:40px var(--pad) 56px;background:var(--k);color:var(--y)}
 
 .pj-next .hd{display:block;font-family:var(--disp);font-weight:800;text-transform:uppercase;font-size:clamp(40px,8vw,130px);font-stretch:130%;line-height:.85;margin-top:8px}
@@ -484,9 +500,8 @@ button.card:hover .card-in,button.card:focus-visible .card-in{transform:translat
     <h2 id="about-h" class="ab-t disp" data-stretch="about">Hi, <span class="ser">I&rsquo;m</span> Hemangi</h2>
     <div class="ab-grid">
       <div class="notes">
-        <p class="note" style="--o:1;--dx:-1;--r:-1.2deg"><b class="lbl">Contents</b><br>One graphic designer, made in Mumbai. Designs packaging, brands and ads, then writes the words that go on them.</p>
-        <p class="note" style="--o:3;--dx:-1;--r:.8deg"><b class="lbl">Ingredients</b><br>Things I&rsquo;ve lived, felt, or found deeply annoying. Feelings all over the work, 100%. Honestly? Not complaining.</p>
-        <p class="note" style="--o:5;--dx:-1;--r:-.6deg"><b class="lbl">Made with</b><br>Illustrator, Photoshop, InDesign, After Effects, Figma and Blender. And a pen, because almost everything starts as a sketch.</p>
+        <p class="note" style="--o:1;--dx:-1;--r:-1.2deg"><b class="lbl">Contents</b><br>Graphic designer from Mumbai. Packaging, brands, ads, and the words on them.</p>
+        <p class="note" style="--o:3;--dx:-1;--r:-.6deg"><b class="lbl">Made with</b><br>Illustrator, Photoshop, InDesign, After Effects, Figma, Blender. And a pen.</p>
       </div>
       <div>
         <div class="pill">
@@ -496,9 +511,8 @@ button.card:hover .card-in,button.card:focus-visible .card-in{transform:translat
         <p class="ph-link"><a href="https://neferchipss.github.io/hemangi-portfolio-26/" target="_blank" rel="noopener">Want the full story? Step into my picture house &rarr;</a></p>
       </div>
       <div class="notes">
-        <p class="note" style="--o:2;--dx:1;--r:1deg"><b class="lbl">How it was made</b><br>Got serious about packaging during an internship. Something about holding a thing you made with your hands and thinking: yeah, that&rsquo;s it.</p>
-        <p class="note" style="--o:4;--dx:1;--r:-1deg"><b class="lbl">Batch no. 2025</b><br>Junior Graphic Designer at Starting Monday (SMDB). Branding and identity projects with a creative team, from concept to delivery.<i class="bc" aria-hidden="true"></i></p>
-        <p class="note" style="--o:6;--dx:1;--r:1.4deg"><b class="lbl">Warning</b><br>Silently judges packaging in shops and menus in restaurants. Makes coffee like it&rsquo;s a ritual. Loves cats.</p>
+        <p class="note" style="--o:2;--dx:1;--r:-1deg"><b class="lbl">Experience</b><br><span class="xp"><b>Graphic design intern</b>, Starting Monday Design &amp; Branding Co. <small class="lbl">May&ndash;Jul 2025</small></span><span class="xp"><b>Freelance designer</b>, in-house brand of Elevate X <small class="lbl">Aug&ndash;Nov 2026</small></span><i class="bc" aria-hidden="true"></i></p>
+        <p class="note" style="--o:4;--dx:1;--r:1.4deg"><b class="lbl">Warning</b><br>Judges packaging in every shop. Loves cats and making coffee.</p>
       </div>
     </div>
   </section>
@@ -509,7 +523,8 @@ button.card:hover .card-in,button.card:focus-visible .card-in{transform:translat
       <p class="wk-word disp" id="wk-word" aria-hidden="true">Work</p>
       <div class="wk-lbl lbl"><span>02 &middot; Selected work</span><span>6 projects</span></div>
       <div id="cards"></div>
-      <span class="wk-hint lbl">Click a card to open it</span>
+      <span class="wk-n" id="wk-n" aria-hidden="true">01<small class="lbl"> / 06</small></span>
+      <span class="wk-hint lbl">Scroll to zoom through &middot; click a card to open it</span>
     </div>
   </section>
 
@@ -620,7 +635,7 @@ button.card:hover .card-in,button.card:focus-visible .card-in{transform:translat
   /* ---------- one scroll loop drives all the type ---------- */
   var hero=document.getElementById('home'),L1=hero.querySelectorAll('.ln1 .ch'),L2=hero.querySelectorAll('.ln2 .ch'),
       say=document.getElementById('say'),about=document.getElementById('about'),abT=about.querySelector('.ab-t'),
-      work=document.getElementById('work'),wkWord=document.getElementById('wk-word'),
+      work=document.getElementById('work'),wkWord=document.getElementById('wk-word'),wkN=document.getElementById('wk-n'),
       ct=document.getElementById('contact'),C1=ct.querySelectorAll('.ln1 .ch'),C2=ct.querySelectorAll('.ln2 .ch'),
       ln1=hero.querySelector('.ln1'),ln2=hero.querySelector('.ln2'),introDone=false;
   function startIntro(){setTimeout(function(){introDone=true;hero.classList.add('ready');tick();},2800);}
@@ -641,9 +656,19 @@ button.card:hover .card-in,button.card:focus-visible .card-in{transform:translat
     /* work: WORK stretches, cards fly in */
     r=work.getBoundingClientRect();
     if(wide()){p=clamp(-r.top/(r.height-vh));wkWord.style.fontStretch=(50+100*ease(clamp(p*1.4))).toFixed(1)+'%';
-      for(var c=0;c<cards.length;c++){var s=SPOT[c],q=ease(clamp((p-.04-c*.12)/.2)),m=1-q;
-        cards[c].style.transform='translate('+(s[3]*m).toFixed(2)+'vw,'+(s[4]*m).toFixed(2)+'vh) rotate('+(s[2]+s[5]*m).toFixed(2)+'deg)';}}
+      /* zoom-through: each card waits small behind the one in front, grows to full, then flies past the camera */
+      var N=cards.length,at=p*(N-.55),front=0;
+      for(var c=0;c<N;c++){var t=at-c,sc,op,cs=cards[c].style;
+        if(c===N-1&&t>.45)t=.45;
+        if(t<-1.6){sc=.2;op=0;}
+        else if(t<0){var u=ease(clamp((t+1.6)/1.6));sc=.2+.8*u;op=clamp((t+1.6)/.6);}
+        else if(t<.45){sc=1;op=1;front=c;}
+        else{var v=clamp((t-.45)/.55);sc=1+v*2.6;op=1-ease(clamp(v*2.4));}
+        cs.transform='scale('+sc.toFixed(3)+') rotate('+(SPOT[c][2]*.4*(1-Math.min(Math.abs(t),1))).toFixed(2)+'deg)';
+        cs.opacity=op.toFixed(3);cs.zIndex=20-c;cs.pointerEvents=op>.6&&sc<1.6?'auto':'none';cs.visibility=op<.01?'hidden':'visible';}
+      if(wkN)wkN.firstChild.nodeValue=('0'+(Math.min(N-1,Math.max(0,Math.floor(at+.5)))+1)).slice(-2);}
     else{wkWord.style.fontStretch='100%';
+      for(var c3=0;c3<cards.length;c3++){cards[c3].style.opacity='';cards[c3].style.zIndex='';cards[c3].style.visibility='';cards[c3].style.pointerEvents='';}
       for(var c2=0;c2<cards.length;c2++){var cr=cards[c2].getBoundingClientRect(),q2=ease(clamp((vh-cr.top)/(vh*.55))),side=c2%2?1:-1;
         cards[c2].style.transform='translateX('+(side*110*(1-q2)).toFixed(1)+'vw) rotate('+(side*14*(1-q2)+SPOT[c2][2]*.6).toFixed(2)+'deg)';}}
     /* say hi: LET'S squeezes, TALK. stretches */
@@ -669,10 +694,15 @@ button.card:hover .card-in,button.card:focus-visible .card-in{transform:translat
     h+='<div class="pj-bar"><span><b>'+p.n+'</b>'+esc(p.title.replace('.',''))+'</span><button class="pj-x" id="pj-x">Close <i aria-hidden="true">&times;</i></button></div>';
     h+='<div class="pj-hero"><div class="cl lbl">'+p.n+' &middot; '+esc(p.client)+'</div><h2 id="pj-h" class="hd">'+esc(p.title)+'</h2><div class="q">'+esc(p.q)+'</div></div>';
     h+='<div class="pj-cols"><div><h4 class="lbl">'+STAR+'The brief</h4><p>'+esc(p.brief)+'</p></div><div><h4 class="lbl">'+STAR+'The idea</h4><p>'+esc(p.idea)+'</p></div><div><h4 class="lbl">'+STAR+(k==='mbx'?'How I made it':'What I made')+'</h4><p>'+esc(p.made)+'</p></div></div>';
-    h+='<div class="pj-role lbl">'+esc(p.role)+'</div>';if(k==='dtl')h+=bottleHTML();if(k==='wys')h+=railHTML();if(k==='mbx')h+=matchHTML();if(k==='rap')h+=rapHTML();if(k==='mhr')h+=mhHTML();if(k==='ttf')h+=bkHTML();
-    if(p.g.length&&k!=='mbx'){h+='<div class="gal'+(/^(dtl|mhr|oak)$/.test(k)?' fit':'')+'">';
-    p.g.forEach(function(g){h+='<figure><img src="'+W+g[0]+'" alt="'+esc(g[1])+'" loading="lazy" draggable="false"><figcaption><b>'+esc(g[2])+'</b>'+esc(g[3])+'</figcaption></figure>';});
-    h+='</div>';}
+    h+='<div class="pj-role lbl">'+esc(p.role)+'</div>';
+    /* every project's showcase sits in the same yellow band, same width, hint centred underneath */
+    var sh='',hint='';if(k==='dtl')sh=bottleHTML();if(k==='wys')sh=railHTML();if(k==='mbx')sh=matchHTML();if(k==='rap')sh=rapHTML();if(k==='mhr')sh=mhHTML();if(k==='ttf')sh=bkHTML();
+    sh=sh.replace(/<p class="lbl [a-z0-9]+-hint">([\s\S]*?)<\/p>/,function(m,t){hint=t;return '';});
+    if(hint)sh+='<p class="lbl pj-hint">'+hint+'</p>';
+    if(p.g.length&&k!=='mbx'){sh+='<div class="gal'+(/^(dtl|mhr)$/.test(k)?' fit':'')+'">';
+    p.g.forEach(function(g){sh+='<figure><img src="'+W+g[0]+'" alt="'+esc(g[1])+'" loading="lazy" draggable="false"><figcaption><b>'+esc(g[2])+'</b>'+esc(g[3])+'</figcaption></figure>';});
+    sh+='</div>';}
+    h+='<section class="pj-show" aria-label="The work">'+sh+'</section>';
     h+='<button class="pj-next" data-next="'+nx.key+'"><small class="lbl">Next project</small><span class="hd">'+esc(nx.title)+' &rarr;</span></button>';
     pj.innerHTML=h;pj.dataset.p=k;pj.scrollTop=0;if(k==='dtl')bottleInit();if(k==='wys')railInit();if(k==='mbx')matchInit();if(k==='rap')rapInit();if(k==='mhr')mhInit();if(k==='ttf')bkInit();
   }
