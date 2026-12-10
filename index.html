@@ -514,7 +514,7 @@ button.card:hover .card-in,button.card:focus-visible .card-in{transform:translat
         <p class="ph-link"><a href="https://neferchipss.github.io/hemangi-portfolio-26/" target="_blank" rel="noopener">Want the full story? Step into my picture house &rarr;</a></p>
       </div>
       <div class="notes">
-        <p class="note" style="--o:2;--dx:1;--r:-1deg"><b class="lbl">Experience</b><br><span class="xp"><b>Graphic design intern</b>, Starting Monday Design &amp; Branding Co. <small class="lbl">May&ndash;Jul 2025</small></span><span class="xp"><b>Freelance designer</b>, in-house brand of Elevate X <small class="lbl">Aug&ndash;Nov 2026</small></span><i class="bc" aria-hidden="true"></i></p>
+        <p class="note" style="--o:2;--dx:1;--r:-1deg"><b class="lbl">Experience</b><br><span class="xp"><b>Graphic design intern</b>, Starting Monday Design &amp; Branding Co. <small class="lbl">May&ndash;Jul 2025</small></span><span class="xp"><b>Freelance designer</b>, in-house brand of Elevate X <small class="lbl">Aug&ndash;Nov 2026</small></span></p>
         <p class="note" style="--o:4;--dx:1;--r:1.4deg"><b class="lbl">Warning</b><br>Judges packaging in every shop. Loves cats and making coffee.</p>
       </div>
     </div>
@@ -645,6 +645,11 @@ button.card:hover .card-in,button.card:focus-visible .card-in{transform:translat
   function wide(){return innerWidth>760;}
   function letters(list,p,from,to,rev){var n=list.length;
     for(var i=0;i<n;i++){var j=rev?n-1-i:i,e=ease(clamp(p*1.7-j*.1));list[i].style.fontStretch=(from+(to-from)*e).toFixed(1)+'%';}}
+  /* "Hi, I'm Hemangi" is sized so that, fully stretched, it fills the width exactly and never runs off the edge */
+  function fitAb(){if(!wide()){abT.style.fontSize='';return;}var st=abT.style.fontStretch;abT.style.fontStretch='125%';abT.style.fontSize='100px';abT.style.display='inline-block';
+    var w=abT.getBoundingClientRect().width,avail=about.clientWidth-2*parseFloat(getComputedStyle(about).paddingLeft);
+    abT.style.display='';abT.style.fontStretch=st;abT.style.fontSize=Math.min(220,100*avail/w).toFixed(1)+'px';}
+  fitAb();addEventListener('resize',fitAb);if(document.fonts)document.fonts.ready.then(fitAb);
   var queued=false;
   function tick(){queued=false;var vh=innerHeight,r,p;
     if(reduce)return;
