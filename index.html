@@ -25,7 +25,8 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .mono,.lbl{font-family:var(--mono);font-size:9px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;line-height:1.4}
 .ser{font-family:var(--ser);font-style:italic;font-weight:400;text-transform:none;letter-spacing:0}
 .ch{display:inline-block;will-change:font-stretch}
-.fl{width:var(--sz,48px);height:var(--sz,48px);animation:spin 14s linear infinite}
+.fl{width:var(--sz,48px);height:var(--sz,48px);animation:fbeat 2.4s ease-in-out infinite}
+@keyframes fbeat{50%{transform:scale(1.14) rotate(-6deg)}}
 @keyframes spin{to{transform:rotate(360deg)}}
 
 /* ================= loader ================= */
@@ -68,7 +69,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 
 /* ================= 00 · hero (yellow) ================= */
 .hero{position:relative;min-height:100svh;padding:96px var(--pad) 28px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
-.name{margin:0;font-size:clamp(68px,17vw,300px)}
+.name{margin:0;font-size:clamp(34px,9vw,165px)}
 .hero .name{color:#fff}
 .name .ln{display:block;white-space:nowrap}
 .name .ln2{text-align:right}
@@ -84,6 +85,21 @@ html.loading .hero .ch{animation-play-state:paused}
 .badge text{font-family:var(--mono);font-size:9.6px;letter-spacing:.18em;text-transform:uppercase;fill:var(--y)}
 .badge b{font-family:var(--ser);font-style:italic;font-weight:400;font-size:clamp(28px,3vw,44px)}
 .hero .f1{position:absolute;right:calc(var(--pad) + 3vw);top:13%;--sz:clamp(36px,4vw,60px)}
+/* landing: three stepped lines, the last words take turns, stitched hearts scattered */
+.h-stage{position:relative;flex:1;display:flex;align-items:center;margin:4px 0 26px;min-height:0}
+.q3{position:relative;z-index:2;width:100%;display:flex;flex-direction:column;gap:.06em;font-size:clamp(44px,10.5vw,190px);pointer-events:none}
+.q3 .sw{display:inline-block;overflow:hidden;vertical-align:bottom;padding:.06em 0}
+.q3 .sw b{display:inline-block;font-weight:inherit;animation:rise 1.1s var(--ease) both;animation-delay:1.1s}
+.q3 .sw b.out{animation:none;transform:translateY(-110%);opacity:0;transition:transform .35s var(--ease),opacity .35s}
+.q3 .sw b.pre{animation:none;transform:translateY(110%);opacity:0}
+.q3 .sw b.go{animation:none;transition:transform .45s var(--ease),opacity .45s}
+html.loading .q3 .sw b{animation-play-state:paused}
+.q3 .ln{text-align:left}.q3 .ln2{text-align:center}.q3 .ln3{text-align:right}
+.ht{position:absolute;z-index:3;width:clamp(22px,2.6vw,40px);height:auto;fill:none;stroke:#ef4f8e;stroke-width:3.2;stroke-linecap:round;stroke-dasharray:5 3;transform:rotate(var(--r,0deg));animation:hbeat 2.4s ease-in-out infinite;animation-delay:var(--d,0s)}
+@keyframes hbeat{50%{transform:rotate(var(--r,0deg)) scale(1.15)}}
+.ht.h1{left:0;top:6%;--r:-14deg}.ht.h2{right:20%;top:8%;--r:12deg;--d:.4s}.ht.h3{left:32%;top:40%;--r:-8deg;--d:.8s}
+.ht.h4{right:12%;top:52%;--r:16deg;--d:1.2s}.ht.h5{left:2%;bottom:6%;--r:6deg;--d:1.6s}.ht.h6{right:30%;bottom:4%;--r:-12deg;--d:2s}
+@media (prefers-reduced-motion:reduce){.ht{animation:none}}
 .hero .f2{position:absolute;left:8%;top:47%;--sz:clamp(26px,2.6vw,40px);animation-direction:reverse}
 
 /* ================= 01 · statement (black, words light up as you scroll) ================= */
@@ -181,7 +197,14 @@ button.card:hover .card-in,button.card:focus-visible .card-in{transform:translat
 .pj-bar b{margin-right:12px}
 .pj-x{font-family:var(--mono);font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:var(--y)}
 .pj-x i{font-style:normal;font-size:18px;margin-left:6px}
-.pj-hero{padding:56px var(--pad) 24px;background:var(--y)}
+.pj-hero{position:relative;padding:56px var(--pad) 24px;background:var(--y)}
+.dad{position:absolute;right:calc(var(--pad) + 1vw);top:34px;width:clamp(120px,12vw,170px);aspect-ratio:1;border-radius:50%;background:var(--k);color:var(--y);display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(-12deg);box-shadow:5px 5px 0 #ef4f8e;z-index:2}
+.dad::after{content:'';position:absolute;inset:-5px;border-radius:50%;border:5px dotted var(--k);pointer-events:none}
+.dad svg{position:absolute;inset:0;width:100%;height:100%;animation:spin 18s linear infinite}
+.dad text{font-family:var(--mono);font-size:12.5px;letter-spacing:.12em;fill:var(--y)}
+.dad b{font-family:var(--disp);font-weight:800;font-stretch:125%;font-size:clamp(24px,2.4vw,34px);line-height:1}
+.dad small{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;margin-top:4px}
+@media (prefers-reduced-motion:reduce){.dad svg{animation:none}}
 .pj-hero .hd{font-family:var(--disp);font-weight:800;text-transform:uppercase;font-size:clamp(52px,11vw,190px);font-stretch:125%;line-height:.82;margin:14px 0 18px;letter-spacing:-.015em}
 .pj-hero .q{font-family:var(--ser);font-style:italic;font-size:clamp(22px,2.6vw,38px)}
 .pj-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;padding:40px var(--pad);border-bottom:2px solid var(--k)}
@@ -432,6 +455,8 @@ button.card:hover .card-in,button.card:focus-visible .card-in{transform:translat
 .pj-next .hd{display:block;font-family:var(--disp);font-weight:800;text-transform:uppercase;font-size:clamp(40px,8vw,130px);font-stretch:130%;line-height:.85;margin-top:8px}
 
 /* ================= small screens ================= */
+@media (max-width:760px){.q3{font-size:15vw}.ht.h3,.ht.h5,.ht.h6{display:none}}
+.wds{display:inline-block;white-space:nowrap}
 @media (max-width:760px){
   .nav{gap:14px}.logo{font-size:16px}
   .badge{top:auto;bottom:150px;right:var(--pad)}
@@ -457,7 +482,7 @@ button.card:hover .card-in,button.card:focus-visible .card-in{transform:translat
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <defs><symbol id="flw" viewBox="-50 -50 100 100"><path id="flp" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/><circle r="8" fill="none" stroke="currentColor" stroke-width="4"/></symbol></defs>
+  <defs><symbol id="flw" viewBox="-50 -50 100 100"><path d="M0 38C-28 18-42 4-42-14-42-30-30-40-17-40-8-40-2-34 0-26 2-34 8-40 17-40 30-40 42-30 42-14 42 4 28 18 0 38Z" fill="none" stroke="#ef4f8e" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="10 7"/></symbol></defs>
 </svg>
 
 <div class="ldr" id="ldr" aria-hidden="true">
@@ -485,10 +510,12 @@ button.card:hover .card-in,button.card:focus-visible .card-in{transform:translat
   <section id="home" class="hero" data-hc="var(--k)" aria-label="Hemangi Ganatra">
     <svg class="fl f1" aria-hidden="true"><use href="#flw"/></svg>
     <svg class="fl f2" aria-hidden="true"><use href="#flw"/></svg>
-    <h1 class="name disp"><span class="ln ln1" data-split>Hemangi</span><span class="ln ln2" data-split>Ganatra</span></h1>
+    <div class="h-stage">
+      <h1 class="name disp q3"><span class="sr">Hemangi Ganatra, graphic designer. Make love, make art, make out.</span><span class="ln ln1" aria-hidden="true"><span data-split>Make</span> <span class="sw"><b>love</b></span></span><span class="ln ln2" aria-hidden="true"><span data-split>Make</span> <span class="sw"><b>art</b></span></span><span class="ln ln3" aria-hidden="true"><span data-split>Make</span> <span class="sw"><b>out</b></span></span></h1>
+      <svg class="ht h1" viewBox="0 0 40 36" aria-hidden="true"><path d="M20 33C8 24 3 18 3 11.5 3 6.5 7 3 11.5 3 15 3 18 5 20 8.5 22 5 25 3 28.5 3 33 3 37 6.5 37 11.5 37 18 32 24 20 33Z"/></svg><svg class="ht h2" viewBox="0 0 40 36" aria-hidden="true"><path d="M20 33C8 24 3 18 3 11.5 3 6.5 7 3 11.5 3 15 3 18 5 20 8.5 22 5 25 3 28.5 3 33 3 37 6.5 37 11.5 37 18 32 24 20 33Z"/></svg><svg class="ht h3" viewBox="0 0 40 36" aria-hidden="true"><path d="M20 33C8 24 3 18 3 11.5 3 6.5 7 3 11.5 3 15 3 18 5 20 8.5 22 5 25 3 28.5 3 33 3 37 6.5 37 11.5 37 18 32 24 20 33Z"/></svg><svg class="ht h4" viewBox="0 0 40 36" aria-hidden="true"><path d="M20 33C8 24 3 18 3 11.5 3 6.5 7 3 11.5 3 15 3 18 5 20 8.5 22 5 25 3 28.5 3 33 3 37 6.5 37 11.5 37 18 32 24 20 33Z"/></svg><svg class="ht h5" viewBox="0 0 40 36" aria-hidden="true"><path d="M20 33C8 24 3 18 3 11.5 3 6.5 7 3 11.5 3 15 3 18 5 20 8.5 22 5 25 3 28.5 3 33 3 37 6.5 37 11.5 37 18 32 24 20 33Z"/></svg><svg class="ht h6" viewBox="0 0 40 36" aria-hidden="true"><path d="M20 33C8 24 3 18 3 11.5 3 6.5 7 3 11.5 3 15 3 18 5 20 8.5 22 5 25 3 28.5 3 33 3 37 6.5 37 11.5 37 18 32 24 20 33Z"/></svg>
+    </div>
     <div class="h-row">
       <div class="h-meta lbl"><span>Graphic designer</span></div>
-      <p class="h-line ser">I design packaging, brands and ads, and I write the words that go on them.</p>
     </div>
   </section>
 
@@ -552,11 +579,6 @@ button.card:hover .card-in,button.card:focus-visible .card-in{transform:translat
 
 <script>
 (function(){
-  /* doodle flower: six round petals */
-  var d='';for(var i=0;i<6;i++){var a=i*Math.PI/3,b=a+Math.PI/3,r=40,
-    x1=(r*Math.cos(a)).toFixed(1),y1=(r*Math.sin(a)).toFixed(1),x2=(r*Math.cos(b)).toFixed(1),y2=(r*Math.sin(b)).toFixed(1);
-    d+=(i?' ':'M'+x1+','+y1)+' A21,21 0 0 1 '+x2+','+y2;}
-  document.getElementById('flp').setAttribute('d',d+' Z');
   var STAR='<svg class="star" aria-hidden="true"><use href="#flw"/></svg>',W='work/';
   var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   function clamp(v){return v<0?0:v>1?1:v;}
@@ -564,7 +586,8 @@ button.card:hover .card-in,button.card:focus-visible .card-in{transform:translat
 
   /* split words into letters so each one can stretch on its own */
   document.querySelectorAll('[data-split]').forEach(function(el){var t=el.textContent;el.setAttribute('aria-label',t);
-    el.innerHTML=t.split('').map(function(c,i){return '<span class="ch" aria-hidden="true" style="--i:'+i+'">'+(c===' '?'&nbsp;':c)+'</span>';}).join('');});
+    /* letters are grouped per word, so a line can only break between words */
+    var i=0;el.innerHTML=t.split(' ').map(function(w){return '<span class="wds">'+w.split('').map(function(c){return '<span class="ch" aria-hidden="true" style="--i:'+(i++)+'">'+c+'</span>';}).join('')+'</span>';}).join('<span class="ch" aria-hidden="true" style="--i:'+(i++)+'">&nbsp;</span><wbr>');});
 
   /* statement: | plain word, ~ serif yellow word, * yellow word */
   var sayT=document.getElementById('say-t');
@@ -640,7 +663,7 @@ button.card:hover .card-in,button.card:focus-visible .card-in{transform:translat
       say=document.getElementById('say'),about=document.getElementById('about'),abT=about.querySelector('.ab-t'),
       work=document.getElementById('work'),wkWord=document.getElementById('wk-word'),wkN=document.getElementById('wk-n'),
       ct=document.getElementById('contact'),C1=ct.querySelectorAll('.ln1 .ch'),C2=ct.querySelectorAll('.ln2 .ch'),
-      ln1=hero.querySelector('.ln1'),ln2=hero.querySelector('.ln2'),introDone=false;
+      ln1=hero.querySelector('.ln1'),ln2=hero.querySelector('.ln2'),ln3=hero.querySelector('.ln3'),introDone=false;
   function startIntro(){setTimeout(function(){introDone=true;hero.classList.add('ready');tick();},2800);}
   function wide(){return innerWidth>760;}
   function letters(list,p,from,to,rev){var n=list.length;
@@ -654,8 +677,9 @@ button.card:hover .card-in,button.card:focus-visible .card-in{transform:translat
   function tick(){queued=false;var vh=innerHeight,r,p;
     if(reduce)return;
     /* hero: the first name squeezes in, the surname stretches out */
-    if(introDone){p=clamp(scrollY/(vh*.85));letters(L1,p,100,52,false);letters(L2,p,100,140,true);
-      ln1.style.transform='translateX('+(-p*6).toFixed(2)+'vw)';ln2.style.transform='translateX('+(p*4).toFixed(2)+'vw)';}
+
+    /* landing: MAKE LOVE squeezes, MAKE ART and MAKE OUT stretch as you scroll */
+    if(introDone&&ln3){p=ease(clamp(scrollY/(vh*.8)));ln1.style.fontStretch=(100-45*p).toFixed(1)+'%';ln2.style.fontStretch=(100+15*p).toFixed(1)+'%';ln3.style.fontStretch=(100+30*p).toFixed(1)+'%';}
     /* statement: words switch on one by one */
     r=say.getBoundingClientRect();p=clamp(-r.top/(r.height-vh));var k=words.length;
     for(var i=0;i<k;i++)words[i].classList.toggle('on',p*(k+1.5)>i+.6);
@@ -682,6 +706,11 @@ button.card:hover .card-in,button.card:focus-visible .card-in{transform:translat
     /* say hi: LET'S squeezes, TALK. stretches */
     r=ct.getBoundingClientRect();p=clamp((vh-r.top)/vh);letters(C1,p,55,120,false);letters(C2,p,55,125,true);
   }
+  /* the last words take turns: love, art, out move down a line every few seconds */
+  (function(){var sw=hero.querySelectorAll('.q3 .sw b'),words=['love','art','out'],k=0;if(!sw.length||reduce)return;
+    setInterval(function(){if(document.hidden||!introDone)return;k=(k+1)%3;
+      sw.forEach(function(b,i){b.classList.add('out');setTimeout(function(){b.textContent=words[(i+3-k)%3];b.classList.remove('out');b.classList.add('pre');
+        requestAnimationFrame(function(){requestAnimationFrame(function(){b.classList.remove('pre');b.classList.add('go');});});},360+i*90);});},2800);})();
   function onScroll(){if(!queued){queued=true;requestAnimationFrame(tick);}}
   addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);
 
@@ -700,7 +729,7 @@ button.card:hover .card-in,button.card:focus-visible .card-in{transform:translat
   function render(k){
     var p=P[k],nx=P[ORDER[(ORDER.indexOf(k)+1)%ORDER.length]],h='';
     h+='<div class="pj-bar"><span><b>'+p.n+'</b>'+esc(p.title.replace('.',''))+'</span><button class="pj-x" id="pj-x">Close <i aria-hidden="true">&times;</i></button></div>';
-    h+='<div class="pj-hero"><div class="cl lbl">'+p.n+' &middot; '+esc(p.client)+'</div><h2 id="pj-h" class="hd">'+esc(p.title)+'</h2><div class="q">'+esc(p.q)+'</div></div>';
+    h+='<div class="pj-hero">'+(k==='dtl'?'<div class="dad" role="img" aria-label="D&amp;AD New Blood award entry"><svg viewBox="0 0 200 200" aria-hidden="true"><defs><path id="dad-c" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs><text><textPath href="#dad-c">D&amp;AD NEW BLOOD &#9733; AWARD ENTRY &#9733; D&amp;AD NEW BLOOD &#9733; AWARD ENTRY &#9733;</textPath></text></svg><b>D&amp;AD</b><small>New Blood</small></div>':'')+'<div class="cl lbl">'+p.n+' &middot; '+esc(p.client)+'</div><h2 id="pj-h" class="hd">'+esc(p.title)+'</h2><div class="q">'+esc(p.q)+'</div></div>';
     h+='<div class="pj-cols"><div><h4 class="lbl">'+STAR+'The brief</h4><p>'+esc(p.brief)+'</p></div><div><h4 class="lbl">'+STAR+'The idea</h4><p>'+esc(p.idea)+'</p></div><div><h4 class="lbl">'+STAR+(k==='mbx'?'How I made it':'What I made')+'</h4><p>'+esc(p.made)+'</p></div></div>';
     h+='<div class="pj-role lbl">'+esc(p.role)+'</div>';
     /* every project's showcase sits in the same yellow band, same width, hint centred underneath */
