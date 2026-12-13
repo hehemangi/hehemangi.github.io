@@ -1,9 +1,10 @@
-1
 <!doctype html>
 <html lang="en" class="loading">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<script>/* phones get a warning label instead of the site; tablets and laptops (even in a narrow window) open it */
+if(matchMedia('(pointer:coarse)').matches&&Math.min(screen.width,screen.height)<600)document.documentElement.className='phone';</script>
 <title>Hemangi Ganatra, graphic designer</title>
 <meta name="description" content="Hemangi Ganatra designs packaging, brands and ads in Mumbai, and writes the words that go on them.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -17,6 +18,15 @@ body{overflow-x:clip}
 html.loading{overflow:hidden}
 body{margin:0;background:var(--y);color:var(--k);font:400 13px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
 body.locked{overflow:hidden}
+/* phone gate */
+.gate{display:none}
+html.phone body>*:not(.gate){display:none!important}
+html.phone .gate{display:flex;min-height:100svh;padding:24px;align-items:center;justify-content:center;background:var(--y)}
+.gate-l{width:100%;max-width:400px;background:var(--w);border:2px solid var(--k);box-shadow:7px 7px 0 var(--k);padding:22px 22px 24px;transform:rotate(-1.5deg)}
+.gate-l .lbl{display:inline-block;font-size:12px;background:var(--k);color:var(--y);padding:4px 10px}
+.gate-l h1{margin:22px 0 18px;font-size:clamp(38px,12.6vw,56px);line-height:.88}
+.gate-l p{margin:0;font-size:17px;line-height:1.4}
+.gate-l a{display:block;margin-top:24px;padding-top:14px;border-top:2px solid var(--k);font-size:15px;line-height:1.6;text-underline-offset:3px}
 img{display:block;max-width:100%}
 a{color:inherit}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
@@ -481,6 +491,14 @@ button.card:hover .card-in,button.card:focus-visible .card-in{transform:translat
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/","three/examples/jsm/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/","three-mesh-bvh":"https://cdn.jsdelivr.net/npm/three-mesh-bvh@0.8.3/build/index.module.js","three-gpu-pathtracer":"https://cdn.jsdelivr.net/npm/three-gpu-pathtracer@0.0.23/build/index.module.js"}}</script>
 </head>
 <body>
+<section class="gate" aria-label="Open this site on a laptop">
+  <div class="gate-l">
+    <span class="lbl">Warning</span>
+    <h1 class="disp">Contents larger than pocket.</h1>
+    <p>My work is too big for your phone. See you on a laptop.</p>
+    <a href="mailto:ganatrahemangi93@gmail.com">Can&rsquo;t wait? Say hi by email</a>
+  </div>
+</section>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs><symbol id="flw" viewBox="-50 -50 100 100"><path d="M0 38C-28 18-42 4-42-14-42-30-30-40-17-40-8-40-2-34 0-26 2-34 8-40 17-40 30-40 42-30 42-14 42 4 28 18 0 38Z" fill="none" stroke="#ef4f8e" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="10 7"/></symbol></defs>
 </svg>
@@ -542,7 +560,7 @@ button.card:hover .card-in,button.card:focus-visible .card-in{transform:translat
       </div>
       <div class="notes">
         <p class="note" style="--o:2;--dx:1;--r:-1deg"><b class="lbl">Experience</b><br><span class="xp"><b>Graphic design intern</b>, Starting Monday Design &amp; Branding Co. <small class="lbl">May&ndash;Jul 2025</small></span><span class="xp"><b>Freelance designer</b>, in-house brand of Elevate X <small class="lbl">Aug&ndash;Nov 2026</small></span></p>
-        <p class="note" style="--o:4;--dx:1;--r:1.4deg"><b class="lbl">Warning</b><br>Judges packaging in every shop. Loves cats and making coffee.</p>
+        <p class="note" style="--o:4;--dx:1;--r:1.4deg"><b class="lbl">Warning</b><br>Judges packaging in every shop and menus in every caf&eacute;. Currently obsessed with learning type. Loves cats and making coffee.</p>
       </div>
     </div>
   </section>
@@ -579,6 +597,7 @@ button.card:hover .card-in,button.card:focus-visible .card-in{transform:translat
 
 <script>
 (function(){
+  if(document.documentElement.classList.contains('phone'))return;
   var STAR='<svg class="star" aria-hidden="true"><use href="#flw"/></svg>',W='work/';
   var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   function clamp(v){return v<0?0:v>1?1:v;}
