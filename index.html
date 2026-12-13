@@ -231,6 +231,7 @@ button.card:hover .card-in,button.card:focus-visible .card-in{transform:translat
 .pj-hero .hd{font-family:var(--disp);font-weight:800;text-transform:uppercase;font-size:clamp(52px,11vw,190px);font-stretch:125%;line-height:.82;margin:14px 0 18px;letter-spacing:-.015em}
 .pj-hero .q{font-family:var(--ser);font-style:italic;font-size:clamp(22px,2.6vw,38px)}
 .pj-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;padding:40px var(--pad);border-bottom:2px solid var(--k)}
+.pj-cols.four{grid-template-columns:repeat(4,1fr)}
 .pj-cols h4{margin:0 0 10px;display:flex;align-items:center;gap:8px}
 .pj-cols p{margin:0;font-size:12.8px}
 .pj .star{width:16px;height:16px}
@@ -491,7 +492,7 @@ button.card:hover .card-in,button.card:focus-visible .card-in{transform:translat
   .wk-lbl{position:static}
   .wk-hint{position:static}
   .card{position:relative;left:auto;top:auto;width:100%;height:auto;aspect-ratio:4/4.6}
-  .pj-cols{grid-template-columns:1fr}
+  .pj-cols,.pj-cols.four{grid-template-columns:1fr}
   .p3-c{height:72vh}
   
 }
@@ -634,21 +635,22 @@ button.card:hover .card-in,button.card:focus-visible .card-in{transform:translat
     wys:{n:'01',key:'wys',slug:'wear-your-stage',client:'UNIQLO UT × Tour de France',title:'Wear Your Stage.',hero:'wear-your-stage/hero.webp',
       q:'“Every rider has a stage. What’s yours?”',role:'Student project · Advertising, merch and copy',
       brief:'Get India to care about the Tour de France, through one global fashion brand.',
-      idea:'People follow people before they follow a sport. So each UT tee tells one rider’s big stage, and you pick who to back.',
+      idea:'UNIQLO’s UT already puts stories on T-shirts. The Tour is full of moments nobody saw coming. So each tee tells one rider’s underdog moment through copy, in just a few words. Quiet dedication, worn out loud.',
       made:'The tees, labels, caps and store, plus a pick-your-rider idea and a monsoon ride in Mumbai.',
       g:[]},
     dtl:{n:'02',key:'dtl',slug:'drop-the-label',client:'Tuborg',title:'Drop the Label.',hero:'drop-the-label/hero.webp',
       q:'Green, Strong and Classic become…',role:'Student project · Packaging, advertising and copy',
-      brief:'Use Tuborg to take some pressure off young people who feel judged all the time.',
-      idea:'We size each other up in seconds, the way we read a label. So Tuborg drops its own.',
-      made:'Four new labels, a neck label and the launch posts.',
+      brief:'Design a brand experience that lets Tuborg free young people from the pressure of being judged all the time.',
+      research:'People form a first impression within seconds of meeting someone. It’s how we read a label.',
+      insight:'Gen Z won’t change just to be easier to like. They set boundaries, own their choices and stay unapologetically themselves.',
+      idea:'You can’t ask people to drop their labels and keep your own. So Tuborg goes first: four new labels about being yourself, plus a neck label and launch posts.',
       g:[['drop-the-label/post-drop-the-label.webp','Instagram post from Tuborg: five green bottles with #Drop the label.','Launch post','#DropTheLabel'],
          ['drop-the-label/post-come-as-you-are.webp','Instagram post from Tuborg: friends laughing with bottles, with the line Come as you are.','Launch post','Come as you are.'],
          ['drop-the-label/post-no-labels.webp','Instagram post from Tuborg: a crowd lifting a dancer, with the line No labels. Just vibes.','Launch post','No labels. Just vibes.']]},
     mbx:{n:'03',key:'mbx',slug:'the-matchbox-family',client:'Nostalgia on Fire',title:'The Matchbox Family.',hero:'matchbox-family/family.webp',
       q:'Pickled in love since 1952.',role:'Student project · Art direction, packaging and copy',
       brief:'Pick a direction from an old era and turn it into a set of matchboxes.',
-      idea:'I picked Indian kitchens from 1940 to 2000. Eight old kitchen things, each a flavour of love, with a two-word rhyme and a love line like an old Indian ad.',
+      idea:'Machines took over the Indian kitchen. So I went back to 1940–2000 for eight things they left behind, and gave each one its own flavour of love, a two-word rhyme and a line like an old Indian ad.',
       made:'No fixed references. Just old packaging, print, utensils and street signs.',
       g:[['matchbox-family/family.webp','All eight matchboxes laid out on an orange table, some half open with coloured match heads','All eight','together'],
          ['matchbox-family/trio-01-barni.webp','Barni Co. matchbox: back, front and open tray with red match heads','Barni Co.','Pickled in love since 1952.'],
@@ -664,13 +666,13 @@ button.card:hover .card-in,button.card:focus-visible .card-in{transform:translat
     rap:{n:'04',key:'rap',slug:'rapido-rolled',client:'Rapido',title:'Rapido Rolled.',hero:'rapido-rolled/cover.png',
       q:'Your year, rolled.',role:'Student project · Digital art direction, emotion-led UX and copy',
       brief:'Make a Wrapped, like Spotify’s, for any app. I picked Rapido, India’s bike-taxi app, which doesn’t run one.',
-      idea:'A year of commutes as tap-through stories in Rapido’s own voice: the friend who shows up fast and roasts you. One number and one joke per card, ending on a commute personality worth sharing.',
+      idea:'“23 of 69 captains rejected your request.” Rapido didn’t mean it as a joke, but everyone was talking about it. So I made that the voice. It roasts your year: rides taken, traffic skipped, your most visited place, captains who rejected you, and your commuter personality.',
       made:'Seven story cards, five commute personalities and a share card for each, built at 402×874 for the phone in Figma.',
       g:[]},
     mhr:{n:'05',key:'mhr',slug:'maharani',client:'Maharani',title:'Maharani.',hero:'maharani/bottles.webp',
       q:'Shake ko bulao.',role:'Student project · Branding, packaging and copy',
       brief:'Make a milkshake brand, and write its copy.',
-      idea:'Desi drinks, served like royalty. Three classic Indian flavours become Maharani milkshakes, each with a Hindi name, a queen on the label and copy in Hinglish.',
+      idea:'Kesar, pista, gulkand. These flavours were never commoners, so I gave them a queen. And you don’t order a maharani, you send for her: “Shake ko bulao.” Three flavours, each with a Hindi name, a queen on the label and copy in Hinglish.',
       made:'The Maharani logo, three bottle labels with illustrated ingredients, the flavour names and the line Shake ko bulao.',
       g:[]},
     ttf:{n:'06',key:'ttf',slug:'all-things-tutti-frutti',client:'Ganatra Foods',title:'All Things Tutti Frutti.',hero:'tutti-frutti/pages/01.jpg',
@@ -774,7 +776,9 @@ button.card:hover .card-in,button.card:focus-visible .card-in{transform:translat
     var p=P[k],nx=P[ORDER[(ORDER.indexOf(k)+1)%ORDER.length]],h='';
     h+='<div class="pj-bar"><span><b>'+p.n+'</b>'+esc(p.title.replace('.',''))+'</span><button class="pj-x" id="pj-x">Close <i aria-hidden="true">&times;</i></button></div>';
     h+='<div class="pj-hero">'+(k==='dtl'?'<div class="dad" role="img" aria-label="D&amp;AD New Blood award entry"><svg viewBox="0 0 200 200" aria-hidden="true"><defs><path id="dad-c" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs><text><textPath href="#dad-c">D&amp;AD NEW BLOOD &#9733; AWARD ENTRY &#9733; D&amp;AD NEW BLOOD &#9733; AWARD ENTRY &#9733;</textPath></text></svg><b>D&amp;AD</b><small>New Blood</small></div>':'')+'<div class="cl lbl">'+p.n+' &middot; '+esc(p.client)+'</div><h2 id="pj-h" class="hd">'+esc(p.title)+'</h2><div class="q">'+esc(p.q)+'</div></div>';
-    h+='<div class="pj-cols"><div><h4 class="lbl">'+STAR+'The brief</h4><p>'+esc(p.brief)+'</p></div><div><h4 class="lbl">'+STAR+'The idea</h4><p>'+esc(p.idea)+'</p></div><div><h4 class="lbl">'+STAR+(k==='mbx'?'How I made it':'What I made')+'</h4><p>'+esc(p.made)+'</p></div></div>';
+    /* most projects: brief, idea, making. one with research shows brief, research, insight, idea */
+    var cols=p.research?[['The brief',p.brief],['The research',p.research],['The insight',p.insight],['The idea',p.idea]]:[['The brief',p.brief],['The idea',p.idea],[k==='mbx'?'How I made it':'What I made',p.made]];
+    h+='<div class="pj-cols'+(cols.length>3?' four':'')+'">'+cols.map(function(c){return '<div><h4 class="lbl">'+STAR+c[0]+'</h4><p>'+esc(c[1])+'</p></div>';}).join('')+'</div>';
     h+='<div class="pj-role lbl">'+esc(p.role)+'</div>';
     /* every project's showcase sits in the same yellow band, same width, hint centred underneath */
     var sh='',hint='';if(k==='dtl')sh=bottleHTML();if(k==='wys')sh=railHTML();if(k==='mbx')sh=matchHTML();if(k==='rap')sh=rapHTML();if(k==='mhr')sh=mhHTML();if(k==='ttf')sh=bkHTML();
